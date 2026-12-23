@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("entitlements", ROOT / "Tools/signing/entitlements.py")
 ent = importlib.util.module_from_spec(spec); spec.loader.exec_module(ent)
-BUNDLE = "io.github.seastwood.nokcandu"
+BUNDLE = "io.github.seastwood.nokcanlaunch"
 
 def profile(app_id="TEAM123456." + BUNDLE, virtual=True, expires=datetime.datetime(2099, 1, 1), all_devices=True):
     e = {"com.apple.application-identifier": app_id, "com.apple.developer.team-identifier": "TEAM123456"}

@@ -1,0 +1,40 @@
+cask "nokcanlaunch" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  url "https://github.com/seastwood/Nokcanlaunch/releases/download/v#{version}/Nokcanlaunch-#{version}.dmg"
+  name "Nokcanlaunch"
+  desc "Installer and launcher for Windows and Mac games"
+  homepage "https://github.com/seastwood/Nokcanlaunch"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # Nokcanlaunch updates itself; `brew upgrade --cask --greedy` updates it through Homebrew instead.
+  auto_updates true
+  depends_on macos: :sonoma
+
+  app "Nokcanlaunch.app"
+
+  uninstall quit: "io.github.seastwood.nokcanlaunch"
+
+  # ~/Library/Application Support/Nokcandu is shared with Nokcandu (controller profiles) and holds the Wine
+  # engines and records of games already installed, so zap leaves it.
+  zap trash: [
+    "~/Library/Caches/io.github.seastwood.nokcanlaunch",
+    "~/Library/HTTPStorages/io.github.seastwood.nokcanlaunch",
+    "~/Library/Preferences/io.github.seastwood.nokcanlaunch.plist",
+    "~/Library/Saved Application State/io.github.seastwood.nokcanlaunch.savedState",
+  ]
+
+  caveats <<~EOS
+    Nokcanlaunch isn't notarized by Apple yet. The first time you open it, macOS says it
+    can't verify the app: click Done, then System Settings → Privacy & Security →
+    Open Anyway. This is needed once.
+
+    Windows games you made stay in ~/Applications/Nokcandu Games, and Wine engines in
+    ~/Library/Application Support/Nokcandu, after `brew uninstall --zap`.
+  EOS
+end

@@ -112,7 +112,7 @@ public enum BF1942DisplayFix {
         guard g.custom?.bf1942MenuCopy == true, state(g)?.recommended == true, let root = folder(g) else { return }
         guard let launcher = g.launcherURL, let expected = g.custom?.launcherSHA,
               (try? Hashing.sha256(file: launcher)) == expected else {
-            throw NokError("The launcher was edited outside Nokcandu. Its BF1942 copies were left untouched.")
+            throw NokError("The launcher was edited outside Nokcanlaunch. Its BF1942 copies were left untouched.")
         }
         let target = try checkedURL(root.appendingPathComponent(copyName), root: root)
         let alias = try checkedURL(root.appendingPathComponent(restartCopyName), root: root)

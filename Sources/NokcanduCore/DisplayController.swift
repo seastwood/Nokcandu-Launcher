@@ -127,11 +127,11 @@ if [ "${1:-}" = --windowed ] || { [ -z "${1:-}" ] && [ "$(cat "$MODE_FILE" 2>/de
             let url = g.launcherURL!
             let text = try String(contentsOf: url, encoding: .utf8)
             guard let patched = patchLauncher(text) else { throw NokError("Launcher layout not recognized; nothing changed.") }
-            try journal.write(Data(patched.utf8), to: url, reason: "Launcher reads Nokcandu display setting")
+            try journal.write(Data(patched.utf8), to: url, reason: "Launcher reads Nokcanlaunch display setting")
         case .nokcanduPatched:
             break
         case .unrecognized:
-            throw NokError("The game's launcher was changed outside Nokcandu, so it won't be edited. Use Diagnostics or restore it first.")
+            throw NokError("The game's launcher was changed outside Nokcanlaunch, so it won't be edited. Use Diagnostics or restore it first.")
         case .missing:
             throw NokError("The game's launcher is missing.")
         }

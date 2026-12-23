@@ -62,23 +62,19 @@ final class AppModel: ObservableObject {
     @Published var launchProblems: [String: String] = [:]
     @Published var showWhatsNew = false
     @Published var showSeveralGames = false
-    /// "profiles" is the Controls tab; its saved name predates the rename.
     typealias SidebarTab = AppFeature
     @Published private(set) var features = AppFeatures.current
     @Published private(set) var updatePreferences = UpdateNoticePreferences(defaults: .standard)
     @Published private(set) var updateNotices: [UpdateNotice] = []
     private var featureServicesReady = UserDefaults.standard.bool(forKey: "welcomeDone")
     var gamesEnabled: Bool { featureServicesReady && features.contains(.games) }
-    var remappingEnabled: Bool { featureServicesReady && features.contains(.profiles) }
-    var streamsEnabled: Bool { featureServicesReady && features.contains(.streams) }
-    @Published var sidebarTab: SidebarTab = SidebarTab(rawValue: UserDefaults.standard.string(forKey: "sidebarTab") ?? "") ?? .profiles {
+    @Published var sidebarTab: SidebarTab = SidebarTab(rawValue: UserDefaults.standard.string(forKey: "sidebarTab") ?? "") ?? .games {
         didSet {
             if let visible = features.selection(sidebarTab), visible != sidebarTab { sidebarTab = visible }
             if !Self.inert { UserDefaults.standard.set(sidebarTab.rawValue, forKey: "sidebarTab") }
         }
     }
     /// Selected in the Profiles tab: "pad:<id>", "keys:<id>" or "mac".
-    @Published var profileSelection: String? = "mac"
     @Published var librarySearch = ""
     @Published var focusSearch = false
     @Published var libraryFilter: LibraryFilter = .all
@@ -108,7 +104,7 @@ final class AppModel: ObservableObject {
     @Published var showStorage = false
     @Published var showProfiles = false
     @Published var profileFocus: Int?
-    /// The welcome opens once on a new installation, at the choice of Controls, Streams or Games.
+    /// The welcome opens once on a new installation, on the Games setup.
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "welcomeDone")
     enum WelcomePage { case choose, games }
     /// Which welcome page opens: Setup Checklist… goes straight to what Windows games need.
@@ -139,16 +135,14 @@ final class AppModel: ObservableObject {
 
     init() {
         if Self.inert { return }
-        if featureServicesReady { ControllerOwnershipCoordinator.shared.start() }
         if let visible = features.selection(sidebarTab) { sidebarTab = visible }
         if gamesEnabled { SharedSteam.refreshHostScriptsIfNeeded() }
-        if featureServicesReady { DesktopPad.shared.start(); PadDSUBridge.shared.configure(); ControllerOverlay.shared.start(); Routines.shared.watchShortcuts(); DualSenseEffects.shared.start() }
         Notifier.shared.start { [weak self] id in self?.selection = id }
         showWhatsNew = !showWelcome && WhatsNew.shouldShow()
         if let crash = NokcanduCrashReports.checkAtLaunch() {
             let when = crash.date.formatted(date: .abbreviated, time: .shortened)
             let more = crash.count > 1 ? " (\(crash.count) times since the last launch)" : ""
-            remember("Nokcandu quit unexpectedly on \(when)\(more). macOS kept a report: ~/Library/Logs/DiagnosticReports/\(crash.url.lastPathComponent). Attach it when you report the problem.", isError: true)
+            remember("Nokcanlaunch quit unexpectedly on \(when)\(more). macOS kept a report: ~/Library/Logs/DiagnosticReports/\(crash.url.lastPathComponent). Attach it when you report the problem.", isError: true)
         }
         refresh()
         installer.onLibraryReady = { [weak self] in self?.refresh() }
@@ -162,7 +156,7 @@ final class AppModel: ObservableObject {
         }
         let replacementFailure = AppRollback.root.appendingPathComponent("last-failure.txt")
         if let text = try? String(contentsOf: replacementFailure, encoding: .utf8) {
-            fail(NokError("Nokcandu version change: " + text))
+            fail(NokError("Nokcanlaunch version change: " + text))
             try? FileManager.default.removeItem(at: replacementFailure)
         }
         let lastAppCheck = UserDefaults.standard.object(forKey: "lastAppUpdateCheck") as? Date ?? .distantPast
@@ -282,7 +276,7 @@ final class AppModel: ObservableObject {
             libraryRevision += 1
             let firstLoad = !libraryLoaded
             // Windows games that can't run until Rosetta or the engine is back (a reinstalled macOS, a removed
-            // engine): open the setup checklist. Someone using only Controls or Streams never needs them.
+            // engine): open the setup checklist. Someone with only Mac games never needs them.
             if firstLoad, !showWelcome, games.contains(where: { $0.native == nil }) {
                 Task {
                     guard await Task.detached(operation: { Setup.needsAttention }).value, gamesEnabled, !showWelcome else { return }
@@ -290,10 +284,6 @@ final class AppModel: ObservableObject {
                 }
             }
             libraryLoaded = true
-            MacGameKeys.shared.start(games: games)
-            DesktopPad.shared.games = games
-            DesktopPad.shared.start()
-            ControllerRumbleRouter.shared.start()
             if firstLoad { discoverLibraries() }
             didRefresh()
         }
@@ -314,12 +304,6 @@ final class AppModel: ObservableObject {
     }
     func handleDrop(_ urls: [URL]) {
         let kind = DropToAdd.classify(urls)
-        // Controller profiles and routines need no Games; everything else adds a game.
-        switch kind {
-        case .controllerProfiles(let files): ProfileActions.importFiles(files, model: self); return
-        case .routines(let files): RoutineActions.importFiles(files, model: self); return
-        default: break
-        }
         guard gamesEnabled else { say("Enable Games in Settings → General to add games."); return }
         switch kind {
         case .installer(let u):
@@ -335,7 +319,6 @@ final class AppModel: ObservableObject {
             let n = LibraryDiscovery.add(folders)
             refresh()
             say(n > 0 ? "Added the games in \(folders.map(\.lastPathComponent).joined(separator: ", ")). Nothing was copied." : "Those games are already in your library.")
-        case .controllerProfiles, .routines: break
         case .unknown(let why): fail(NokError(why))
         }
     }
@@ -422,7 +405,7 @@ final class AppModel: ObservableObject {
             if StoreAccounts.refreshIcons(live) { await MainActor.run { self.games = GameLibrary.scan() } }
             HotCorners.recoverIfStale()
             let migratedLaunchers = HelperPatch.refresh(live)
-            SystemIntegration.cleanLaunchServices(); Storage.cleanStaleWork(); RawMouse.refreshLibraries(live); KeyRemap.refresh(environments: KeyRemap.environments(live), shared: KeyRemap.sharedFolders(live)); KeyRemap.refreshRoutes(live); PadProfiles.refresh(environments: KeyRemap.environments(live), shared: KeyRemap.sharedFolders(live)); PadProfiles.refreshRoutes(live); KeyRemap.environments(live).forEach { Controllers.refresh(contents: $0) }; Performance.refreshEnvFiles(live); BattleNet.refreshLaunchers(live); PCLaunchers.refreshLaunchers(live); BattleNet.refreshSteamLaunchers(live); AudioBuffer.fixMicrophones(live); WindowedPresentation.refresh(live)
+            SystemIntegration.cleanLaunchServices(); Storage.cleanStaleWork(); RawMouse.refreshLibraries(live); KeyRemap.refresh(environments: KeyRemap.environments(live), shared: KeyRemap.sharedFolders(live)); KeyRemap.refreshRoutes(live); KeyRemap.environments(live).forEach { Controllers.refresh(contents: $0) }; Performance.refreshEnvFiles(live); BattleNet.refreshLaunchers(live); PCLaunchers.refreshLaunchers(live); BattleNet.refreshSteamLaunchers(live); AudioBuffer.fixMicrophones(live); WindowedPresentation.refresh(live)
             // Helper files may have just been brought up to date: re-check what each app has installed.
             await MainActor.run { self.helpersMaintained = true; self.helperCheckNeeded = true; self.refreshRunStates() }
             if !migratedLaunchers.isEmpty || upgraded > 0 {
@@ -453,7 +436,7 @@ final class AppModel: ObservableObject {
                 let names = result.added.map { $0.deletingPathExtension().lastPathComponent }
                 let text = names.count <= 3 ? "Added \(ListFormatter.localizedString(byJoining: names)) to your game list." : "Added \(names.count) installed store games to your game list."
                 say(text, game: names.count == 1 ? result.added[0].path : nil)
-                Notifier.post(title: names.count == 1 ? "\(names[0]) is ready to play" : "New games in Nokcandu", body: text, gameID: names.count == 1 ? result.added[0].path : nil)
+                Notifier.post(title: names.count == 1 ? "\(names[0]) is ready to play" : "New games in Nokcanlaunch", body: text, gameID: names.count == 1 ? result.added[0].path : nil)
             }
             if !result.errors.isEmpty, result.errors != lastStoreDiscoveryErrors {
                 fail(NokError(result.errors.joined(separator: "\n")))
@@ -570,19 +553,11 @@ final class AppModel: ObservableObject {
         guard next != previous || !featureServicesReady else { return }
         featureServicesReady = true
         features = next; features.save(to: .standard)
-        ControllerOwnershipCoordinator.shared.start()
-        DesktopPad.shared.start()
         if let visible = features.selection(sidebarTab) { sidebarTab = visible }
         if !gamesEnabled {
             showInstaller = false; showStores = false; showSteamLibrary = false; showProfiles = false
             foundFolders = []; categoryPrompt = nil
         }
-        if !streamsEnabled { StreamsModel.shared.stopWatching() }
-        if previous.contains(.profiles) != next.contains(.profiles) { PadDSUBridge.shared.configure(); ControllerOverlay.shared.start() }
-        // Shared input processing remains available to profiles assigned to enabled games or streams.
-        DesktopPad.shared.games = games
-        DesktopPad.shared.evaluate(force: true)
-        if previous.contains(.profiles) != next.contains(.profiles) { SteamControllerUSB.shared.updateFeatureVisibility() }
         updateSummary = UpdateNoticeSummary(notices: updateNotices, features: features, preferences: updatePreferences)
         recountUpdates()
         if gamesEnabled && !previous.contains(.games) {
@@ -643,9 +618,7 @@ final class AppModel: ObservableObject {
                 return false
             }
             if playing && gamesEnabled { warnAboutPower() }
-            // A stream counts as playing: over Wi-Fi it suffers from AWDL's channel hopping just as an online game does.
-            let streaming = StreamsModel.shared.running != nil
-            Task.detached(priority: .utility) { NetworkSteady.setPlaying(playing || streaming) }
+            Task.detached(priority: .utility) { NetworkSteady.setPlaying(playing) }
             for (game, session) in states.2 where gamesEnabled && memoryWarned.insert("\(game.id)#\(session.pid)").inserted {
                 let text = "\(game.name) is using \(MemoryWatch.gigabytes(session.peak)) of this Mac's \(MemoryWatch.gigabytes(MemoryWatch.physicalMemory)) memory. Closing other apps helps; its page has more after you quit."
                 say(text, game: game.id)
@@ -777,15 +750,11 @@ final class AppModel: ObservableObject {
                 }
             } catch { fail(error); return }
             let g = GameLibrary.inspect(g.appURL) ?? g
-            // A controller profile needs every controller to go through Wine's SDL driver: set that up while the
-            // Windows environment is still closed (no-op when it's already right or running).
+            // A controller profile (the game's own, or Nokcandu's profile used everywhere) needs every controller to
+            // go through Wine's SDL driver: set that up while the Windows environment is still closed (no-op when
+            // it's already right or running).
             if let host = WineTools.hostContents(for: g) {
-                let games = self.games
-                await Task.detached(priority: .userInitiated) {
-                    PadProfiles.refresh(environments: KeyRemap.environments(games), shared: KeyRemap.sharedFolders(games))
-                    PadProfiles.refreshRoutes(games)
-                    Controllers.refresh(contents: host)
-                }.value
+                await Task.detached(priority: .userInitiated) { Controllers.refresh(contents: host) }.value
             }
             if let why = await WindowedPresentation.restartReason(for: g) {
                 let alert = NSAlert()
@@ -931,8 +900,6 @@ final class AppModel: ObservableObject {
     func openURL(_ url: URL) {
         // nokcandu://profile/123 from the profiles website
         if url.scheme == "nokcandu", url.host == "stores" { openStores(); return }
-        // A shared controller profile (Share → Copy Link).
-        if url.scheme == "nokcandu", url.host == PadProfileLink.host { ProfileActions.openLink(url, model: self); return }
         if url.scheme == "nokcandu" {
             guard gamesEnabled else { say("Enable Games in Settings → General to browse game recipes."); return }
             if url.host == "profile", let n = Int(url.lastPathComponent) { profileFocus = n } else { profileFocus = nil }
@@ -1094,7 +1061,7 @@ final class AppModel: ObservableObject {
         if !GameFolders.holdsApps(folder) { moveFiles(g, to: folder); return }
         if let b = GameMover.blocker(g) { fail(NokError(b)); return }
         moving.insert(g.id)
-        say("Moving \(g.name) to \(GameFolders.volumeName(folder))… You can keep using Nokcandu.")
+        say("Moving \(g.name) to \(GameFolders.volumeName(folder))… You can keep using Nokcanlaunch.")
         Task {
             let r = await Task.detached(priority: .userInitiated) { Result { try GameMover.move(g, to: folder) } }.value
             moving.remove(g.id)
@@ -1113,7 +1080,7 @@ final class AppModel: ObservableObject {
     func moveFiles(_ g: InstalledGame, to folder: URL?) {
         if let b = GameMover.filesBlocker(g) { fail(NokError(b)); return }
         moving.insert(g.id)
-        say(folder.map { "Moving \(g.name)'s files to \(GameFolders.volumeName($0))… You can keep using Nokcandu." }
+        say(folder.map { "Moving \(g.name)'s files to \(GameFolders.volumeName($0))… You can keep using Nokcanlaunch." }
             ?? "Bringing \(g.name)'s files back to this Mac…")
         Task {
             let r = await Task.detached(priority: .userInitiated) { Result { try GameMover.moveFiles(g, to: folder) } }.value
@@ -1150,8 +1117,8 @@ final class AppModel: ObservableObject {
         panel.canChooseFiles = true; panel.canChooseDirectories = false
         panel.allowedContentTypes = [.application]
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add to Nokcandu"
-        panel.message = "Choose a Mac game app. Nokcandu just opens it — the app isn't changed or moved."
+        panel.prompt = "Add to Nokcanlaunch"
+        panel.message = "Choose a Mac game app. Nokcanlaunch just opens it — the app isn't changed or moved."
         guard panel.runModal() == .OK, let u = panel.url else { return }
         do {
             let n = try NativeGames.add(u)
@@ -1261,15 +1228,15 @@ final class AppModel: ObservableObject {
     func reviewVolumeConflict(_ c: GamesVolumeConflict) {
         let alert = NSAlert()
         alert.messageText = "Another login item also opens \(c.imageNames)"
-        alert.informativeText = "\(c.label) (\(c.file.path.replacingOccurrences(of: NokPaths.home.path, with: "~"))) opens the same games volume Nokcandu opens. When both run at login, the volume can end up closed and its games show “Connect … to play”.\n\n"
-            + (c.canTurnOff ? "Turn Off stops it and renames its file to end in “\(AutoMount.turnedOffSuffix)”. Rename it back to restore it. Nokcandu keeps opening the volume by itself."
+        alert.informativeText = "\(c.label) (\(c.file.path.replacingOccurrences(of: NokPaths.home.path, with: "~"))) opens the same games volume Nokcanlaunch opens. When both run at login, the volume can end up closed and its games show “Connect … to play”.\n\n"
+            + (c.canTurnOff ? "Turn Off stops it and renames its file to end in “\(AutoMount.turnedOffSuffix)”. Rename it back to restore it. Nokcanlaunch keeps opening the volume by itself."
                             : "It's installed for all users, so removing it needs an administrator: delete that file, then restart.")
         if c.canTurnOff { alert.addButton(withTitle: "Turn Off") }
         alert.addButton(withTitle: c.canTurnOff ? "Keep It" : "OK")
         alert.addButton(withTitle: "Show in Finder")
         let answer = alert.runModal()
         if c.canTurnOff && answer == .alertFirstButtonReturn {
-            do { try AutoMount.turnOff(c); say("Turned off \(c.label). Nokcandu opens \(c.imageNames) by itself.") }
+            do { try AutoMount.turnOff(c); say("Turned off \(c.label). Nokcanlaunch opens \(c.imageNames) by itself.") }
             catch { banner = Banner(text: error.localizedDescription, isError: true); remember(error.localizedDescription, isError: true) }
             Task { await checkVolumeConflicts() }
         } else if answer == (c.canTurnOff ? .alertThirdButtonReturn : .alertSecondButtonReturn) {

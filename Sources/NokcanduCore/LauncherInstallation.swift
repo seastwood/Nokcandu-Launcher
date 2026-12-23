@@ -97,7 +97,7 @@ public enum LauncherInstallation {
         if location.otherFolders.contains(where: { overlap(root, $0) }) { return "Another launcher game uses this folder or a folder inside it. Its files will be kept." }
         for other in library where other.appURL != game.appURL && other.appURL != location.host.appURL && fm.fileExists(atPath: other.appURL.path) {
             if let folder = self.location(for: other)?.folder ?? GameMover.gameFilesFolder(other), overlap(root, folder) {
-                return "Another Nokcandu game uses this folder. Remove its shortcut first or manage the files in the launcher."
+                return "Another Nokcanlaunch game uses this folder. Remove its shortcut first or manage the files in the launcher."
             }
         }
         return nil

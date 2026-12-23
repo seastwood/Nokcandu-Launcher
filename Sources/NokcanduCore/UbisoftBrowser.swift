@@ -22,7 +22,7 @@ public enum UbisoftBrowser {
         if sha == patchedSHA { return data }
         guard sha == originalSHA, data.count >= offset + before.count,
               data.subdata(in:offset..<offset+before.count) == before else {
-            throw NokError("This Ubisoft browser version has not been verified for the display fix. Its files were kept. Update Nokcandu for support for this version.")
+            throw NokError("This Ubisoft browser version has not been verified for the display fix. Its files were kept. Update Nokcanlaunch for support for this version.")
         }
         var result=data;result.replaceSubrange(offset..<offset+before.count,with:after)
         guard Hashing.sha256(data:result) == patchedSHA else { throw NokError("Ubisoft browser verification failed; its files were kept.") }

@@ -101,7 +101,7 @@ public enum WineSelection {
         }
         if bits.contains(false), layout?.runs32BitX86 != true {
             return layout == nil
-                ? "\(target) hasn't been downloaded yet, so Nokcandu can't confirm it runs 32-bit Windows games, and this environment has one. Download it from Updates first."
+                ? "\(target) hasn't been downloaded yet, so Nokcanlaunch can't confirm it runs 32-bit Windows games, and this environment has one. Download it from Updates first."
                 : "\(target) can't run 32-bit Windows games yet (it has no 32-bit x86 emulator), and this environment has one."
         }
         if let layout, !layout.runs64BitX86 {

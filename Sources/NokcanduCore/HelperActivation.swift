@@ -6,7 +6,7 @@ public enum HelperActivation: String, Equatable {
     public var message: String? {
         switch self {
         case .ready, .current: return nil
-        case .restartRequired: return "A helper update is installed but this Windows session is using older or unverified code. Quit this game through Nokcandu and reopen it. For shared games, quit their launcher through Nokcandu too."
+        case .restartRequired: return "A helper update is installed but this Windows session is using older or unverified code. Quit this game through Nokcanlaunch and reopen it. For shared games, quit their launcher through Nokcanlaunch too."
         case .updateRequired: return "This game's audio/input helper needs updating. Run Repair while the game and its launcher are closed."
         case .unknown: return "The running helper version could not be checked. No restart or repair has been assumed complete."
         }

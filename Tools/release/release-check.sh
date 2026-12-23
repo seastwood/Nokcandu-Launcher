@@ -35,9 +35,9 @@ python3 -m unittest discover -s Tests/BuildScripts 2>&1 | tail -3
 [ "${PIPESTATUS[0]}" = 0 ] || fail "build-script tests failed"
 
 step "Release build and screen check"
-if swift build -c release --product Nokcandu >/tmp/nokcandu-release-build.log 2>&1; then
+if swift build -c release --product Nokcanlaunch >/tmp/nokcandu-release-build.log 2>&1; then
   BIN="$(swift build -c release --show-bin-path)"
-  if /usr/bin/perl -e "alarm 180; exec @ARGV" "$BIN/Nokcandu" --ui-check /tmp/nokcandu-ui-check.log; then tail -1 /tmp/nokcandu-ui-check.log
+  if /usr/bin/perl -e "alarm 180; exec @ARGV" "$BIN/Nokcanlaunch" --ui-check /tmp/nokcandu-ui-check.log; then tail -1 /tmp/nokcandu-ui-check.log
   else cat /tmp/nokcandu-ui-check.log 2>/dev/null; fail "screen check failed"; fi
 else
   tail -20 /tmp/nokcandu-release-build.log; fail "release build failed"

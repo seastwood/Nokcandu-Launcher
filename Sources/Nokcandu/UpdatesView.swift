@@ -42,7 +42,7 @@ struct UpdatesView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     appSection
                     HStack {
-                        Text(model.gamesEnabled ? "Red: Nokcandu · Orange: game components and games" : "Red: Nokcandu update").font(.caption).foregroundStyle(.secondary)
+                        Text(model.gamesEnabled ? "Red: Nokcanlaunch · Orange: game components and games" : "Red: Nokcanlaunch update").font(.caption).foregroundStyle(.secondary)
                         Spacer()
                         if model.updateCount > 0 { Button("Ignore Current Updates") { model.ignoreCurrentUpdates() } }
                     }
@@ -88,7 +88,7 @@ struct UpdatesView: View {
                 if let r = model.appUpdate {
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Nokcandu \(r.version) is available").font(.body.bold())
+                            Text("Nokcanlaunch \(r.version) is available").font(.body.bold())
                             Text("You have \(AppUpdate.currentVersion).").font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -101,14 +101,14 @@ struct UpdatesView: View {
                         Text(r.notes).font(.caption).foregroundStyle(.secondary).lineLimit(8).textSelection(.enabled)
                     }
                 } else {
-                    Text("Nokcandu \(AppUpdate.currentVersion) — up to date.").foregroundStyle(.secondary)
+                    Text("Nokcanlaunch \(AppUpdate.currentVersion) — up to date.").foregroundStyle(.secondary)
                 }
                 Text("Updates come from github.com/\(AppUpdate.repo) and are checked against GitHub's published checksum before installing. The current app is saved for recovery before replacement. Your games and settings stay in place.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 AppRollbackSection()
             }
             .padding(6).frame(maxWidth: .infinity, alignment: .leading)
-        } label: { Label("Nokcandu", systemImage: "app.badge") .font(.headline) }
+        } label: { Label("Nokcanlaunch", systemImage: "app.badge") .font(.headline) }
     }
 
     func updateApp(_ r: AppUpdate.Release) {
@@ -128,7 +128,7 @@ struct UpdatesView: View {
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Newest: \(e.description) with graphics/wrapper \(newestTemplate.description)").font(.body.bold())
-                            Text("Nokcandu's tested setup: \(EngineVersion.tested.description) with \(TemplateVersion.tested.description). Newer engines often fix games but can also break one that worked — that's why each app tries it separately and can roll back.")
+                            Text("Nokcanlaunch's tested setup: \(EngineVersion.tested.description) with \(TemplateVersion.tested.description). Newer engines often fix games but can also break one that worked — that's why each app tries it separately and can roll back.")
                                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             if busy == "download" {
                                 Text(log.last ?? "Downloading and testing…").font(.caption).foregroundStyle(.tint).lineLimit(1)
@@ -145,7 +145,7 @@ struct UpdatesView: View {
                         }
                     }
                     if failedTest {
-                        Label("\(e.description) didn't pass Nokcandu's test on this Mac — it can't start Windows programs with this wrapper yet. Your games stay on their current engine. Nokcandu checks daily for a fixed build.", systemImage: "xmark.octagon")
+                        Label("\(e.description) didn't pass Nokcanlaunch's test on this Mac — it can't start Windows programs with this wrapper yet. Your games stay on their current engine. Nokcanlaunch checks daily for a fixed build.", systemImage: "xmark.octagon")
                             .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                     }
                     Divider()
@@ -325,7 +325,7 @@ struct UpdatesView: View {
                     Label("An engine built for Apple silicon is available: \(n.joined(separator: ", ")).", systemImage: "sparkles")
                         .foregroundStyle(.green)
                 } else {
-                    Text("Nokcandu's usual Wine engines are Intel code that runs through Rosetta, and Apple has said full Rosetta ends with macOS 28. Engines built for Apple silicon, from other projects, are available as a preview: choose one in a game's Wine settings (see Other Wine engines above). Nokcandu also checks daily for an Apple silicon build of its usual engine.")
+                    Text("Nokcanlaunch's usual Wine engines are Intel code that runs through Rosetta, and Apple has said full Rosetta ends with macOS 28. Engines built for Apple silicon, from other projects, are available as a preview: choose one in a game's Wine settings (see Other Wine engines above). Nokcanlaunch also checks daily for an Apple silicon build of its usual engine.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     Text("Before upgrading to macOS 28, try your games on an Apple silicon engine.").font(.caption.bold())
                 }
@@ -340,7 +340,7 @@ struct UpdatesView: View {
                 Text("Steam and Battle.net update themselves when they start. Games bought on those stores update there too.")
                     .font(.caption).foregroundStyle(.secondary)
                 HStack {
-                    Text("\(RuntimeManager.cachedRuntimes().count) engine\(RuntimeManager.cachedRuntimes().count == 1 ? "" : "s") kept in Nokcandu's cache.")
+                    Text("\(RuntimeManager.cachedRuntimes().count) engine\(RuntimeManager.cachedRuntimes().count == 1 ? "" : "s") kept in Nokcanlaunch's cache.")
                         .font(.caption).foregroundStyle(.secondary)
                     Spacer()
                     Button("Remove Unused Engines") {

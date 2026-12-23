@@ -21,10 +21,10 @@ struct FolderOfGamesSheet: View {
                 .font(.callout).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             if let found {
                 if found.isEmpty {
-                    Text("No game folders found here. Nokcandu looks for a Windows program (.exe) in each folder, skipping setup programs, uninstallers and servers. Folders already in your library are left out.")
+                    Text("No game folders found here. Nokcanlaunch looks for a Windows program (.exe) in each folder, skipping setup programs, uninstallers and servers. Folders already in your library are left out.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("Each ticked game is added where it is: nothing is copied, and Nokcandu keeps the folders unchanged. Check the name and program; you can change both later.")
+                    Text("Each ticked game is added where it is: nothing is copied, and Nokcanlaunch keeps the folders unchanged. Check the name and program; you can change both later.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     List {
                         ForEach(Binding(get: { self.found ?? [] }, set: { self.found = $0 })) { $c in

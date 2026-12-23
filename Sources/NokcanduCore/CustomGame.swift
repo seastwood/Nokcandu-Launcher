@@ -238,7 +238,7 @@ public struct CustomGameConfig: Codable, Hashable {
         return GameRecipe(
             id: "custom-\(id)",
             displayName: name,
-            edition: "Added with Nokcandu · " + (store.map { "From \($0.store.title)" } ?? source.title),
+            edition: "Added with Nokcanlaunch · " + (store.map { "From \($0.store.title)" } ?? source.title),
             ownershipSource: steamAppID.map { "Steam app \($0)" } ?? source.title,
             validationDate: ISO8601DateFormatter().string(from: createdAt).prefix(10).description,
             appBundleName: "\(name).app",
@@ -449,7 +449,7 @@ public enum CustomGames {
 
         """
         for line in c.graphics.launcherExports { s += line + "\n" }
-        s += "# Performance switches set in Nokcandu (FPS counter, vsync, frame limit).\n"
+        s += "# Performance switches set in Nokcanlaunch (FPS counter, vsync, frame limit).\n"
         s += #"[ -f "$SUPPORT/nokcandu/perf.env" ] && . "$SUPPORT/nokcandu/perf.env""# + "\n"
         if c.legacyD3D9 == true {
             s += #"export WINEDLLPATH_D9VK="$SUPPORT/renderer/dxvk/wine""# + "\n"
@@ -644,7 +644,7 @@ public enum CustomGames {
         let launcher = game.contents.appendingPathComponent("MacOS/\(launcherName)")
         // Refuse to overwrite a launcher someone else edited.
         if !force, let current = try? Hashing.sha256(file: launcher), let old = CustomGameConfig.load(contents: game.contents)?.launcherSHA, current != old {
-            throw NokError("The launcher was edited outside Nokcandu, so it wasn't changed.")
+            throw NokError("The launcher was edited outside Nokcanlaunch, so it wasn't changed.")
         }
         try journal.write(Data(script.utf8), to: launcher, reason: "Launcher for \(c.graphics.title)")
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launcher.path)

@@ -109,8 +109,8 @@ struct GameWineSection: View {
                 if !progress.isEmpty { Text(progress).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
                 if source != nil || target?.external != nil {
                     HStack(spacing: 4) {
-                        Text("Apple silicon engine (preview): some Nokcandu features don't apply.").font(.caption).foregroundStyle(.orange)
-                        InfoButton("Apple silicon engines run Intel Windows programs with FEX instead of Rosetta. They come from other projects and are used exactly as built, so Nokcandu's raw mouse input, the audio buffer setting and the game's own name in the Dock aren't available with them. The resizable window works on the engines Nokcandu has its driver for.")
+                        Text("Apple silicon engine (preview): some Nokcanlaunch features don't apply.").font(.caption).foregroundStyle(.orange)
+                        InfoButton("Apple silicon engines run Intel Windows programs with FEX instead of Rosetta. They come from other projects and are used exactly as built, so Nokcanlaunch's raw mouse input, the audio buffer setting and the game's own name in the Dock aren't available with them. The resizable window works on the engines Nokcanlaunch has its driver for.")
                     }
                 }
             }

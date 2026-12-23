@@ -13,7 +13,7 @@ public enum NokcanduCrashReports {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: keys)) ?? []
         return files.compactMap { url -> (URL, Date)? in
             let name = url.lastPathComponent
-            guard name.hasPrefix("Nokcandu-"), name.hasSuffix(".ips") || name.hasSuffix(".crash"),
+            guard name.hasPrefix("Nokcanlaunch-"), name.hasSuffix(".ips") || name.hasSuffix(".crash"),
                   let date = (try? url.resourceValues(forKeys: Set(keys)))?.contentModificationDate, date > since else { return nil }
             return (url, date)
         }.sorted { $0.1 > $1.1 }.map { (url: $0.0, date: $0.1) }

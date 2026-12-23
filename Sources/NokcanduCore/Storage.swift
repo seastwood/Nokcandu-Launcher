@@ -242,10 +242,10 @@ public enum Storage {
         if engines.isEmpty { engines = [Item(title: "Engines cache", url: NokPaths.runtimes, bytes: size(NokPaths.runtimes), detail: "Verified Wine engines new games are copied from")] }
         let versions = AppRollback.root
         let parts: [(String, URL, String)] = [
-            ("Earlier Nokcandu versions", versions, "The newest \(AppRollback.keepVersions) kept so you can go back to one (Settings → Updates)"),
+            ("Earlier Nokcanlaunch versions", versions, "The newest \(AppRollback.keepVersions) kept so you can go back to one (Settings → Updates)"),
             ("Downloads", NokPaths.downloads, "Installers and engine downloads (safe to empty)"),
             ("Work folder", s.appendingPathComponent("Work"), "Leftovers from interrupted jobs (safe to empty)"),
-            ("Backups & undo history", NokPaths.backups, "Files Nokcandu replaced, kept so changes can be undone"),
+            ("Backups & undo history", NokPaths.backups, "Files Nokcanlaunch replaced, kept so changes can be undone"),
             ("Diagnostics reports", NokPaths.diagnostics, ""),
         ]
         return engines + parts.map { Item(title: $0.0, url: $0.1, bytes: size($0.1), detail: $0.2) }

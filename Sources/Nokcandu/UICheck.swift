@@ -2,13 +2,13 @@ import AppKit
 import SwiftUI
 import NokcanduCore
 
-/// `Nokcandu --ui-check <report file>`: lays out the main window at its smallest size in every sidebar tab, with
+/// `Nokcanlaunch --ui-check <report file>`: lays out the main window at its smallest size in every sidebar tab, with
 /// worst-case content (many games with very long names, warnings showing, a game selected), and checks that
 /// nothing needs more room than the window has. A view that does pushes the whole window's layout past its edges:
 /// the sidebar tabs, search field and footer end up off screen (a long login-item warning did this once).
 ///
 /// It runs with an inert model: no services start, no library is read, no setting is saved, and controllers
-/// aren't touched, so it can run while Nokcandu itself is open. build-app.sh --test runs it before installing.
+/// aren't touched, so it can run while Nokcanlaunch itself is open. build-app.sh --test runs it before installing.
 enum UICheck {
     static var reportPath: String? {
         let args = CommandLine.arguments
@@ -77,11 +77,7 @@ enum UICheck {
                 failures += problems.isEmpty ? 0 : 1
             }
         }
-        // The sidebar tabs: names while they fit, icons only in a narrower sidebar, and never narrower than the icons.
-        let tabProblems = checkTabs()
-        lines.append((tabProblems.isEmpty ? "ok    " : "FAIL  ") + "sidebar tabs, wide and narrow" + (tabProblems.isEmpty ? "" : ": " + tabProblems.joined(separator: "; ")))
-        failures += tabProblems.isEmpty ? 0 : 1
-        let total = scenarios.count + pages + 1
+        let total = scenarios.count + pages
         lines.append(failures == 0 ? "UI check passed (\(total) layouts)." : "UI check FAILED: \(failures) of \(total) layouts.")
         let text = lines.joined(separator: "\n") + "\n"
         if report == "/dev/stdout" { print(text, terminator: "") } else { try? text.write(toFile: report, atomically: true, encoding: .utf8) }
@@ -124,47 +120,9 @@ enum UICheck {
         return problems
     }
 
-    /// The sidebar's narrowest width (navigationSplitViewColumnWidth's minimum in LibraryView), less its padding.
-    static let narrowestTabs: CGFloat = 170 - 20
-
-    @MainActor static func checkTabs() -> [String] {
-        var problems: [String] = []
-        let c = SidebarTabControl()
-        c.segmentDistribution = .fillEqually
-        c.tabs = AppFeature.allCases.map { .init(title: SidebarTabs.title($0), symbol: $0.symbol, tooltip: $0.detail) }
-        if c.iconWidth > narrowestTabs { problems.append("icons alone need \(Int(c.iconWidth)) pt, the narrowest sidebar has \(Int(narrowestTabs))") }
-        if c.fullWidth <= c.iconWidth { problems.append("names add no width (\(Int(c.fullWidth)) pt)") }
-        // The sidebar's usual width (ideal 260, less padding) shows the names.
-        if c.fullWidth > 240 { problems.append("names need \(Int(c.fullWidth)) pt, more than the usual sidebar's 240") }
-        c.setFrameSize(NSSize(width: c.fullWidth + 20, height: 24))
-        if !c.showsTitles || (c.label(forSegment: 0) ?? "").isEmpty { problems.append("names hidden at \(Int(c.fullWidth + 20)) pt") }
-        c.setFrameSize(NSSize(width: c.fullWidth - 10, height: 24))
-        if c.showsTitles || !(c.label(forSegment: 0) ?? "").isEmpty { problems.append("names still shown at \(Int(c.fullWidth - 10)) pt, they need \(Int(c.fullWidth))") }
-        if c.image(forSegment: 0) == nil { problems.append("no icon in icons-only mode") }
-        c.setFrameSize(NSSize(width: c.fullWidth, height: 24))
-        if !c.showsTitles { problems.append("names not restored at \(Int(c.fullWidth)) pt") }
-        return problems
-    }
-
-    /// The stream profile page (every setting, VRR included) and the controller profile editor (with a gyro, so its
-    /// response graph shows), built from samples: nothing is read from or saved to the user's own.
-    @MainActor static func detailPages(games: [InstalledGame]) -> [(String, AnyView)] {
-        var host = StreamHost(id: "nokcandu-ui-check", name: "A Host With A Rather Long Name For Checking Layout")
-        host.apps = [StreamApp(id: 1, name: "Desktop")]
-        var stream = StreamProfile(id: "nokcandu-ui-check", hostID: host.id, name: "A Stream Profile With A Long Name")
-        stream.video.renderer = .metal; stream.video.vrr = true
-        var pad = PadProfiles.Profile(id: "nokcandu-ui-check", name: "A Controller Profile With A Very Long Name Indeed")
-        var g = PadProfiles.Gyro(output: .mouse)
-        g.curve = [.init(speed: 0, sensitivity: 6), .init(speed: 5, sensitivity: 6), .init(speed: 75, sensitivity: 12), .init(speed: 400, sensitivity: 12)]
-        g.tightening = 1.5; g.smoothing = 3; g.filter = true
-        pad.gyro = g
-        return [
-            ("stream profile page", AnyView(StreamProfileEditor(profile: stream, host: host))),
-            ("controller profile editor", AnyView(ControllerProfileEditor(profile: pad, own: false, gameName: "", all: [pad], embedded: true) { _ in })),
-            ("PlayStation risk notice", AnyView(PlayStationRiskNotice(onCancel: {}))),
-            ("PlayStation risk notice, read again", AnyView(PlayStationRiskNotice(onDone: {}).frame(width: 440))),
-        ]
-    }
+    /// Pages checked at the smallest window width on their own, built from samples. None at the moment: the game
+    /// pages are checked in the library above.
+    @MainActor static func detailPages(games: [InstalledGame]) -> [(String, AnyView)] { [] }
 
     /// Lays a page out in a real (never shown) window and reports anything wider than the window: a scroll view's
     /// content, or the page as a whole.

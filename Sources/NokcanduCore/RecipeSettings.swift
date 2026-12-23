@@ -79,7 +79,7 @@ nokcandu_recipe_wine() {
         guard supports(g), let recipe = g.recipe, let launcher = g.launcherURL else { throw NokError("This game has no shipped recipe.") }
         if GameLauncher.runState(of: g) != .notRunning { throw NokError("Quit \(g.name) before changing its launch settings.") }
         guard [.original, .nokcanduPatched].contains(DisplayController.launcherState(g)) else {
-            throw NokError("The launcher was edited outside Nokcandu, so your changes were kept. Restore the recipe launcher before applying these settings.")
+            throw NokError("The launcher was edited outside Nokcanlaunch, so your changes were kept. Restore the recipe launcher before applying these settings.")
         }
         if !settings.program.isEmpty {
             guard let path = BattleNet.unixPath(settings.program, prefix: g.prefix), FileManager.default.fileExists(atPath: path.path) else {

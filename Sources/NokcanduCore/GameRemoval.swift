@@ -74,7 +74,7 @@ public enum GameRemoval {
     /// Everything that would be removed with this game.
     public static func items(for g: InstalledGame, library: [InstalledGame] = [], includeGameFiles: Bool = true) -> [Item] {
         let fm = FileManager.default
-        var out = [Item(url: g.appURL, what: (g.hosted != nil || g.battleNet != nil || g.usesSharedSteam) ? "Nokcandu app (shortcut and its local settings)" : "The game app (including files and saves inside it)", bytes: size(g.appURL))]
+        var out = [Item(url: g.appURL, what: (g.hosted != nil || g.battleNet != nil || g.usesSharedSteam) ? "Nokcanlaunch app (shortcut and its local settings)" : "The game app (including files and saves inside it)", bytes: size(g.appURL))]
         // An app on another drive has a link in the standard folder (its Applications entry): that goes too.
         let anchor = GameMover.anchor(for: g)
         if (try? fm.destinationOfSymbolicLink(atPath: anchor.path)) != nil, anchor.resolvingSymlinksInPath() == g.appURL.resolvingSymlinksInPath() {
@@ -130,7 +130,7 @@ public enum GameRemoval {
         }
         if let kind = PCLaunchers.kind(of: g) {
             let dependents = library.filter { $0.hosted.map { NokPaths.sameApp($0.hostApp, g.appURL) } ?? false }
-            if !dependents.isEmpty { return "Your \(kind.title) games use this launcher. Remove their Nokcandu apps first." }
+            if !dependents.isEmpty { return "Your \(kind.title) games use this launcher. Remove their Nokcanlaunch apps first." }
         }
         return nil
     }

@@ -23,7 +23,7 @@ struct PendingSettingsSection: View {
             SettingsSection(title: "Pending Changes") {
                 Text(pending.isEmpty ? "Saved changes need attention. You can discard them to keep your current settings." : Array(Set(pending.map(\.title))).sorted().joined(separator: ", "))
                 Text(model.pendingActivities[game.id] == .unknown
-                     ? "Changes are saved. Nokcandu will apply them automatically once it can confirm this Windows environment is idle."
+                     ? "Changes are saved. Nokcanlaunch will apply them automatically once it can confirm this Windows environment is idle."
                      : "Changes are saved and apply automatically when all programs in this Windows environment close. Running games keep their current settings.")
                     .font(.caption).foregroundStyle(.secondary)
                 if let error { Text(error).font(.caption).foregroundStyle(.orange) }

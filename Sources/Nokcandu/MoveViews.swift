@@ -71,7 +71,7 @@ struct MoveGameSheet: View {
                                bytes: plan.appBytes - (plan.filesExternal ? 0 : plan.filesBytes),
                                detail: plan.isLauncher
                                 ? "Its Wine engine, Windows setup, sign-in and settings" + (plan.passengers.isEmpty ? "." : ", and the games installed inside it: \(plan.passengers.joined(separator: ", ")).")
-                                : "Wine engine, Windows setup (registry, settings, saves kept inside Windows) and Nokcandu's settings. Needs a Mac-formatted drive (APFS or Mac OS Extended).")
+                                : "Wine engine, Windows setup (registry, settings, saves kept inside Windows) and Nokcanlaunch's settings. Needs a Mac-formatted drive (APFS or Mac OS Extended).")
                     location("Now", plan.appLocation.deletingLastPathComponent())
                     if let b = plan.appBlocker {
                         SettingNote(b, warning: true)
@@ -264,7 +264,7 @@ extension AppModel {
         guard !moving.contains(g.id) else { return }
         moving.insert(g.id)
         moveStatus[g.id] = "Preparing…"
-        say("Moving \(g.name)… You can keep using Nokcandu.")
+        say("Moving \(g.name)… You can keep using Nokcanlaunch.")
         let library = games
         Task {
             let r = await Task.detached(priority: .userInitiated) {

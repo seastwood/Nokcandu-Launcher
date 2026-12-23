@@ -176,13 +176,13 @@ public enum CompatibilityFixes {
     public static func unavailable(_ fix: CompatibilityFix, for g: InstalledGame, graphics: GraphicsPreset? = nil) -> String? {
         if SharedGameCompatibility.isShared(g) { return SharedGameCompatibility.unavailable(fix, for: g, graphics: graphics) }
         guard g.custom != nil, !g.usesSharedSteam, g.battleNet == nil, g.hosted == nil,
-              g.native == nil else { return "Available for games with their own Nokcandu Windows environment." }
+              g.native == nil else { return "Available for games with their own Nokcanlaunch Windows environment." }
         guard let exe = managedProgram(g), PEFile.inspect(exe) != nil else {
             return "The selected program is missing or outside this game's C: folders. Choose it under Settings → Program."
         }
         if fix == .bf2DeploymentUI, let reason = BF2DeploymentUI.unavailable(g) { return reason }
         if fix == .bf1942SoftwareAudio, !BF1942AudioFix.supports(g) { return "Requires a standalone BF1942 installation with identifiable current-player sound settings." }
-        if fix == .nativeIPXNetworking, !NativeIPXNetworking.supports(g) { return "Requires Wine 11 and Nokcandu’s native packet module for a private 32-bit game." }
+        if fix == .nativeIPXNetworking, !NativeIPXNetworking.supports(g) { return "Requires Wine 11 and Nokcanlaunch’s native packet module for a private 32-bit game." }
         if fix == .ipxNetworking, !IPXNetworking.supports(g) { return "Requires a 32-bit legacy Winsock/DirectPlay game in its own Windows environment." }
         if fix == .ubisoftBrowser {
             guard UbisoftBrowser.supports(g) else { return "Only available for Ubisoft Connect." }
@@ -265,7 +265,7 @@ public enum CompatibilityFixes {
         let source = try await verifiedDownload("shader47-\(package.cab).cab",
             url: "https://download.microsoft.com/download/B/0/C/B0C80BA3-8AD6-4958-810B-6882485230B5/standalonesdk/Installers/\(package.cab).cab",
             sha: package.sha256, log: log)
-        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcandu's installer reader is missing. Update Nokcandu first.") }
+        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcanlaunch's installer reader is missing. Update Nokcanlaunch first.") }
         let r = try await Shell.runAsync(cab.path, ["-q", "-L", "-F", package.member, "-d", work.path, source.path], timeout: 120)
         let file = work.appendingPathComponent(package.member)
         guard r.ok, PEFile.inspect(file)?.is64Bit == arch else { throw NokError("Microsoft's shader library could not be extracted or has the wrong architecture.") }
@@ -277,7 +277,7 @@ public enum CompatibilityFixes {
         let redist = try await verifiedDownload("directx_Jun2010_redist.exe",
             url: "https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe",
             sha: "053f76dcbb28802e23341b6a787e3b0791c0fa5c8d4d011b1044172dbf89c73b", log: log)
-        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcandu is missing cabextract. Rebuild or update Nokcandu first.") }
+        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcanlaunch is missing cabextract. Rebuild or update Nokcanlaunch first.") }
         let arch = program(g).flatMap(PEFile.inspect)?.is64Bit == true ? "x64" : "x86"
         var files: [String: Data] = [:]
         for name in ["d3dx9_43", "d3dcompiler_43"] {
@@ -450,7 +450,7 @@ public enum CompatibilityFixes {
             if SharedGameCompatibility.isShared(g) { break }
             let arch = PEFile.inspect(exe)?.is64Bit == true ? "x86_64" : "x86"
             for (name, ext) in [("launcher", "exe"), ("window", "dll")] {
-                guard let source = NokPaths.bundledResource("borderless-\(arch).\(ext)") else { throw NokError("The borderless helper is missing. Rebuild or update Nokcandu first.") }
+                guard let source = NokPaths.bundledResource("borderless-\(arch).\(ext)") else { throw NokError("The borderless helper is missing. Rebuild or update Nokcanlaunch first.") }
                 files[g.prefix.appendingPathComponent("drive_c/nokcandu/borderless/\(name).\(ext)")] = try Data(contentsOf: source)
             }
         }

@@ -10,7 +10,7 @@ import Darwin
 /// Only byte-identical files are shared (checked by SHA-256), so engines Nokcandu adjusted per game (window or
 /// audio drivers) keep their own versions. The game's files, Windows setup and saves are never touched.
 public enum EngineShare {
-    static let folderName = ".Nokcandu Shared Engine Files"
+    static let folderName = ".Nokcanlaunch Shared Engine Files"
     /// Small files aren't worth a clone each.
     static let minimumSize: Int64 = 16 * 1024
 

@@ -27,15 +27,15 @@ struct CreditsSettings: View {
     static let groups: [Group] = [
         Group(title: "Running Windows games", projects: [
             Project(name: "Wine", by: "The Wine project and its contributors",
-                    what: "Runs Windows programs on the Mac. Nokcandu's resizable window is built into its Mac driver.",
+                    what: "Runs Windows programs on the Mac. Nokcanlaunch's resizable window is built into its Mac driver.",
                     license: "LGPL 2.1", site: "https://www.winehq.org",
                     donate: [("Donate", "https://www.winehq.org/donate")]),
             Project(name: "Sikarugir", by: "Gcenx and contributors",
-                    what: "The Wine engines and app wrapper every Nokcandu game runs in.",
+                    what: "The Wine engines and app wrapper every Nokcanlaunch game runs in.",
                     license: "LGPL 2.1 and others", site: "https://github.com/Sikarugir-App/Sikarugir",
                     donate: [("Ko-fi", "https://ko-fi.com/gcenx"), ("PayPal", "https://paypal.me/gcenx")]),
             Project(name: "Wine Mac driver work by CodeWeavers", by: "CodeWeavers, Inc. and Wine contributors",
-                    what: "Cross-process Metal surfaces and presentation notifications in Nokcandu's Wine 11 driver, from their LGPL Wine sources.",
+                    what: "Cross-process Metal surfaces and presentation notifications in Nokcanlaunch's Wine 11 driver, from their LGPL Wine sources.",
                     license: "LGPL 2.1", site: "https://gitlab.winehq.org/wine/wine"),
             Project(name: "Cross-process child window layers", by: "The macgameport project",
                     what: "The patch that lets a launcher's helper process draw into its window (Wine bug 60263).",
@@ -75,37 +75,11 @@ struct CreditsSettings: View {
             Project(name: "AreWeAntiCheatYet", by: "Its contributors",
                     what: "Which games' anti-cheat works outside Windows.", license: "MIT",
                     site: "https://areweanticheatyet.com"),
-            Project(name: "PadSight", by: "Talaria Software LLC; based on VSCView by John Klein (Nielk1)",
-                    what: "The Steam Controller (2015) outline the controller overlay draws.", license: "MIT",
-                    site: "https://github.com/80sFauxstalgia/padsight",
-                    notice: "Copyright (c) 2018-2021 John Klein\nCopyright (c) 2026 Talaria Software LLC\n\n" + mitPermission),
-            Project(name: "VSCView", by: "John Klein (Nielk1)",
-                    what: "Controller layouts PadSight's outline is based on.", license: "MIT",
-                    site: "https://github.com/Nielk1/VSCView"),
             Project(name: "rpc-bridge", by: "EnderIce2 and contributors",
                     what: "Discord Rich Presence for Windows games (optional).", license: "MIT",
                     site: "https://github.com/EnderIce2/rpc-bridge"),
             Project(name: "cabextract", by: "Stuart Caie",
                     what: "Unpacks Microsoft cabinet files.", license: "GPL", site: "https://www.cabextract.org.uk"),
-        ]),
-        Group(title: "Streams", projects: [
-            Project(name: "Moonlight", by: "Cameron Gutman and the Moonlight contributors",
-                    what: "moonlight-common-c, the streaming core Streams is built on: the GameStream protocol, pairing, video, sound and input.", license: "GPL 3",
-                    site: "https://moonlight-stream.org", donate: [("Donate", "https://moonlight-stream.org/#donate")]),
-            Project(name: "ENet", by: "Lee Salzman", what: "Reliable messages over UDP, inside the streaming core.", license: "MIT", site: "http://enet.bespin.org"),
-            Project(name: "nanors", by: "Sunshine and Moonlight contributors", what: "Error correction for the video stream.", license: "MIT",
-                    site: "https://github.com/sleepybishop/nanors"),
-            Project(name: "Mbed TLS", by: "Trusted Firmware", what: "Encryption and pairing with hosts.", license: "Apache 2.0",
-                    site: "https://www.trustedfirmware.org/projects/mbed-tls/"),
-            Project(name: "Opus", by: "Xiph.Org and contributors", what: "Decodes the stream's sound.", license: "BSD 3-Clause", site: "https://opus-codec.org"),
-            Project(name: "Sunshine", by: "LizardByte", what: "The host software Streams connects to (runs on the other computer).", license: "GPL 3",
-                    site: "https://github.com/SunshineStream/Sunshine"),
-            Project(name: "chiaki-ng", by: "Street Pea and contributors, continuing Chiaki by Florian Märkl",
-                    what: "The PlayStation Remote Play library PS5 and PS4 streams are built on: registration, waking, the stream, controller, haptics, adaptive triggers and voice chat.",
-                    license: "AGPL 3 (with an OpenSSL exception)", site: "https://github.com/chiaki-ng/chiaki-ng"),
-            Project(name: "nanopb", by: "Petteri Aimonen", what: "Reads and writes Remote Play's protocol messages.", license: "zlib", site: "https://jpa.kapsi.fi/nanopb/"),
-            Project(name: "Jerasure and GF-Complete", by: "James S. Plank and contributors", what: "Error correction for PlayStation streams.", license: "BSD 3-Clause",
-                    site: "https://github.com/ceph/jerasure"),
         ]),
         Group(title: "Game stores", projects: [
             Project(name: "gogdl", by: "Heroic Games Launcher",
@@ -119,9 +93,9 @@ struct CreditsSettings: View {
                     what: "Downloads Amazon Games titles.", license: "GPL 3",
                     site: "https://github.com/imLinguin/nile", donate: [("Ko-fi", "https://ko-fi.com/imlinguin")]),
         ]),
-        Group(title: "Used to build Nokcandu", projects: [
+        Group(title: "Used to build Nokcanlaunch", projects: [
             Project(name: "llvm-mingw", by: "Martin Storsjö",
-                    what: "Compiles the Windows half of Nokcandu's Wine driver.", license: "ISC; LLVM: Apache 2.0",
+                    what: "Compiles the Windows half of Nokcanlaunch's Wine driver.", license: "ISC; LLVM: Apache 2.0",
                     site: "https://github.com/mstorsjo/llvm-mingw"),
             Project(name: "Zig", by: "Zig Software Foundation",
                     what: "Builds the borderless-window helper.", license: "MIT",
@@ -135,7 +109,7 @@ struct CreditsSettings: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Nokcandu stands on the work of these open-source projects. If one of them helps you play, consider supporting it.")
+                Text("Nokcanlaunch stands on the work of these open-source projects. If one of them helps you play, consider supporting it.")
                     .foregroundStyle(.secondary)
                 ForEach(Self.groups) { g in
                     SettingsSection(title: g.title) {
@@ -145,7 +119,7 @@ struct CreditsSettings: View {
                         }
                     }
                 }
-                Text("Nokcandu also downloads some components that aren't open source, from their makers, when a game needs them: Apple's D3DMetal (part of the Sikarugir engine), NVIDIA PhysX, and Microsoft's DirectX and Visual C++ runtimes.")
+                Text("Nokcanlaunch also downloads some components that aren't open source, from their makers, when a game needs them: Apple's D3DMetal (part of the Sikarugir engine), NVIDIA PhysX, and Microsoft's DirectX and Visual C++ runtimes.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             .padding(20)

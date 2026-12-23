@@ -7,7 +7,7 @@ final class UpdateNoticesTests: XCTestCase {
     let cinematic = UpdateNotice(kind: .cinematic, target: "game-a", version: "0.80")
 
     func summary(_ notices: [UpdateNotice], games: Bool = true, ignored: Set<UpdateNotice> = []) -> UpdateNoticeSummary {
-        UpdateNoticeSummary(notices: notices, features: AppFeatures(enabled: games ? Set(AppFeature.allCases) : [.profiles, .streams]),
+        UpdateNoticeSummary(notices: notices, features: AppFeatures(enabled: games ? Set(AppFeature.allCases) : []),
                             preferences: UpdateNoticePreferences(ignored: ignored))
     }
     func testAppBadgeIsRedPriorityAndComponentsAreOrange() {
@@ -33,7 +33,7 @@ final class UpdateNoticesTests: XCTestCase {
         let suite = "nokcandu-update-notices-test-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        AppFeatures(enabled: [.streams]).save(to: defaults)
+        AppFeatures(enabled: []).save(to: defaults)
         var prefs = UpdateNoticePreferences(defaults: defaults)
         prefs.setIgnored(app, true); prefs.setIgnored(engine, true); prefs.save(to: defaults)
         var restored = UpdateNoticePreferences(defaults: defaults)
@@ -42,7 +42,7 @@ final class UpdateNoticesTests: XCTestCase {
         XCTAssertEqual(UpdateNoticePreferences(defaults: defaults).ignored, [app])
         restored.reset(); restored.save(to: defaults)
         XCTAssertTrue(UpdateNoticePreferences(defaults: defaults).ignored.isEmpty)
-        XCTAssertEqual(AppFeatures(defaults: defaults).visible, [.streams])
+        XCTAssertEqual(defaults.stringArray(forKey: AppFeatures.defaultsKey), [])
     }
     func testDuplicateNotificationsOnlyCountOnce() {
         XCTAssertEqual(summary([engine, engine, app, app]).count, 2)

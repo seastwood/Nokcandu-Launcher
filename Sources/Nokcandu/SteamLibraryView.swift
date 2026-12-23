@@ -163,7 +163,7 @@ struct SteamLibraryView: View {
     var setup: some View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Steam isn't set up yet", systemImage: "cloud").font(.headline)
-            Text("Nokcandu installs one Windows Steam in its own app (Steam.app). You sign in once — Steam Guard happens in Steam's own window — and every Steam game you add uses it.")
+            Text("Nokcanlaunch installs one Windows Steam in its own app (Steam.app). You sign in once — Steam Guard happens in Steam's own window — and every Steam game you add uses it.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Text("You'll need SteamSetup.exe from Steam's website and about 1.5 GB of free space, plus room for your games.")
                 .font(.callout).foregroundStyle(.secondary)
@@ -208,7 +208,7 @@ struct SteamLibraryView: View {
                 Picker("Show", selection: $filter) {
                     Text("All Games").tag("all")
                     Text("Installed").tag("installed")
-                    Text("In Nokcandu").tag("added")
+                    Text("In Nokcanlaunch").tag("added")
                     if !m.collections.isEmpty {
                         Divider()
                         ForEach(m.collections) { c in
@@ -224,7 +224,7 @@ struct SteamLibraryView: View {
             }
             .padding(.horizontal).padding(.vertical, 8)
             if let c = selectedCollection, c.dynamic {
-                Text("“\(c.name)” is a dynamic collection. Steam decides its games from filters, which Nokcandu can't read yet.")
+                Text("“\(c.name)” is a dynamic collection. Steam decides its games from filters, which Nokcanlaunch can't read yet.")
                     .font(.caption).foregroundStyle(.secondary).padding(.horizontal).frame(maxWidth: .infinity, alignment: .leading)
             } else if let c = selectedCollection, c.appIDs.isEmpty {
                 Text("“\(c.name)” is empty in this Steam's copy. Collections sync from your Steam account; if you just changed it elsewhere, give Steam a minute and press refresh.")
@@ -282,7 +282,7 @@ struct SteamLibraryView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(g.name).font(.headline).lineLimit(1)
                 HStack(spacing: 6) {
-                    if added != nil { badge("In Nokcandu", .green) }
+                    if added != nil { badge("In Nokcanlaunch", .green) }
                     switch g.download {
                     case .downloading:
                         badge((g.installed ? "Updating in Steam" : "Downloading in Steam") + (g.downloadFraction.map { " · \(Int($0 * 100))%" } ?? "…"), .orange)
@@ -305,7 +305,7 @@ struct SteamLibraryView: View {
                 Button("Play") { app.play(added) }
                 Button("Show") { app.selection = added.id; dismiss() }.buttonStyle(.link)
             } else if g.installed {
-                Button("Add to Nokcandu") { proceed(g, checkedMac: false) }.buttonStyle(.borderedProminent)
+                Button("Add to Nokcanlaunch") { proceed(g, checkedMac: false) }.buttonStyle(.borderedProminent)
             } else {
                 Button(m.waiting[g.appID] != nil || g.download != nil ? "Open in Steam" : "Install in Steam") { proceed(g, checkedMac: false) }
             }
@@ -329,7 +329,7 @@ struct SteamLibraryView: View {
                 if g.installed {
                     let url = try await Task.detached(priority: .userInitiated) { try SharedSteam.addGame(g) }.value
                     app.refresh()
-                    app.say("\(g.name) added. Open it from Nokcandu or \(url.deletingLastPathComponent().lastPathComponent).")
+                    app.say("\(g.name) added. Open it from Nokcanlaunch or \(url.deletingLastPathComponent().lastPathComponent).")
                 } else {
                     try SharedSteam.install(appID: g.appID)
                     m.waiting[g.appID] = Date()

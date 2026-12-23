@@ -15,8 +15,8 @@ struct AppRollbackSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Divider()
-            Text("Return to Another Nokcandu Version").font(.body.bold())
-            Text("Only Nokcandu is replaced. Games, saves, installed Wine versions and saved settings stay in place. Nokcandu restarts; running games can stay open. Older app versions may not understand newer settings.")
+            Text("Return to Another Nokcanlaunch Version").font(.body.bold())
+            Text("Only Nokcanlaunch is replaced. Games, saves, installed Wine versions and saved settings stay in place. Nokcanlaunch restarts; running games can stay open. Older app versions may not understand newer settings.")
                 .font(.caption).foregroundStyle(.secondary)
             if !saved.isEmpty || !releases.isEmpty {
                 Picker("App version", selection: $selected) {
@@ -46,12 +46,12 @@ struct AppRollbackSection: View {
                     catch { model.fail(error) }
                 }
             }
-            Text("If Nokcandu won't open, quit it and open Restore Nokcandu.command inside a saved version's folder. Keep these recovery copies until you no longer need them; they use space on this Mac.")
+            Text("If Nokcanlaunch won't open, quit it and open Restore Nokcanlaunch.command inside a saved version's folder. Keep these recovery copies until you no longer need them; they use space on this Mac.")
                 .font(.caption).foregroundStyle(.secondary)
             if let message { Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
         }
         .task { await reload() }
-        .confirmationDialog("Replace Nokcandu and restart it?", isPresented: $confirm) {
+        .confirmationDialog("Replace Nokcanlaunch and restart it?", isPresented: $confirm) {
             Button("Use Selected Version & Restart") { restore() }
             Button("Cancel", role: .cancel) { }
         } message: { Text("The current app is saved first so you can return to it. Games and saves are preserved.") }

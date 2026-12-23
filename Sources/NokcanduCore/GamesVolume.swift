@@ -100,7 +100,7 @@ public enum GamesVolume {
         guard let name = validName(name) else { throw NokError("Choose a name without slashes or colons.") }
         let image = drive.appendingPathComponent(name + ".sparsebundle", isDirectory: true)
         guard !FileManager.default.fileExists(atPath: image.path) else { throw NokError("\(drive.lastPathComponent) already has \(image.lastPathComponent). Use it instead, or pick another name.") }
-        guard FileManager.default.isWritableFile(atPath: drive.path) else { throw NokError("Nokcandu can't write to \(drive.lastPathComponent).") }
+        guard FileManager.default.isWritableFile(atPath: drive.path) else { throw NokError("Nokcanlaunch can't write to \(drive.lastPathComponent).") }
         if FileManager.default.fileExists(atPath: "/Volumes/" + name) { throw NokError("A drive called “\(name)” is already connected. Pick another name.") }
         let gigabytes = max(10, maxBytes / 1_000_000_000)
         progress("Creating \(name)…")
@@ -353,6 +353,6 @@ extension AutoMount {
         let off = conflict.file.deletingLastPathComponent().appendingPathComponent(conflict.file.lastPathComponent + turnedOffSuffix)
         try? FileManager.default.removeItem(at: off)
         do { try FileManager.default.moveItem(at: conflict.file, to: off) }
-        catch { throw NokError("Nokcandu couldn't turn off \(conflict.label): \(error.localizedDescription)") }
+        catch { throw NokError("Nokcanlaunch couldn't turn off \(conflict.label): \(error.localizedDescription)") }
     }
 }

@@ -404,7 +404,7 @@ struct GameResolutionSection: View {
                     Divider()
                 }
                 SettingRow(title: "Mac screen resolution",
-                           info: "Changes your Mac's display while the game runs and restores it afterward. Desktop keeps your current screen resolution. Nokcandu doesn't edit the game's own settings, but many games (like Counter-Strike 2) only offer resolutions that fit the screen, so pick the size here first, then choose it in the game.\(game.usesSharedSteam ? " Changing it needs Steam closed." : "")") {
+                           info: "Changes your Mac's display while the game runs and restores it afterward. Desktop keeps your current screen resolution. Nokcanlaunch doesn't edit the game's own settings, but many games (like Counter-Strike 2) only offer resolutions that fit the screen, so pick the size here first, then choose it in the game.\(game.usesSharedSteam ? " Changing it needs Steam closed." : "")") {
                     Picker("Mac screen resolution", selection: Binding(get: { selection }, set: choose)) {
                         Text("Desktop (don't switch)").tag("desktop")
                         if let c = current, !options.contains(where: { $0.pixels == c }) { Text("\(c[0]) × \(c[1])").tag("\(c[0])x\(c[1])") }
@@ -631,7 +631,7 @@ struct RemoveGameSection: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Remove \(game.name)").font(.body.bold())
-                    Text("Choose whether to remove only the Nokcandu app or also its separately stored game files. Review the drive and folder before anything moves to the Trash.")
+                    Text("Choose whether to remove only the Nokcanlaunch app or also its separately stored game files. Review the drive and folder before anything moves to the Trash.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
@@ -645,7 +645,7 @@ struct RemoveGameSection: View {
                     Text("Remove \(game.name)?").font(.title2.bold())
                     if let folder = plan.gameFolder {
                         Picker("Remove", selection: $removeFiles) {
-                            Text("Nokcandu app only").tag(false)
+                            Text("Nokcanlaunch app only").tag(false)
                             Text("App and game files").tag(true)
                         }.pickerStyle(.radioGroup).disabled(working)
                         VStack(alignment: .leading, spacing: 5) {
@@ -660,7 +660,7 @@ struct RemoveGameSection: View {
                         if removeFiles {
                             Text("\(plan.launcherName ?? "The launcher") and its Windows games will be fully closed before removing the files. Save your progress first.")
                         } else {
-                            Text("Only the small Nokcandu app and its records will be removed. If the game files are still installed, the game stays in \(plan.launcherName ?? "the launcher")’s list and can be added again.")
+                            Text("Only the small Nokcanlaunch app and its records will be removed. If the game files are still installed, the game stays in \(plan.launcherName ?? "the launcher")’s list and can be added again.")
                         }
                     } else {
                         Text("Game files and saves stored inside the app go with the app. Saves outside the listed locations and your saved profiles stay.")
@@ -788,7 +788,7 @@ struct GameFoldersBox: View {
                         Button("Show") { model.reveal(f.url) }.disabled(!f.available)
                         if !f.standard {
                             Button("Remove") { GameFolders.remove(f.url); reload() }
-                                .help("Stops showing this folder in Nokcandu. The games in it stay on disk.")
+                                .help("Stops showing this folder in Nokcanlaunch. The games in it stay on disk.")
                         }
                     }
                 }
@@ -801,7 +801,7 @@ struct GameFoldersBox: View {
                     VStack(alignment: .trailing) {
                         Button("Add Folder…", action: add)
                         Button("Find Games in a Folder…", action: find)
-                            .help("Looks through a folder or drive for games made with Nokcandu (after reinstalling Nokcandu, or games copied from another Mac) and adds the folders that hold them. Nothing is copied.")
+                            .help("Looks through a folder or drive for games made with Nokcanlaunch (after reinstalling Nokcanlaunch, or games copied from another Mac) and adds the folders that hold them. Nothing is copied.")
                     }
                 }
             }.padding(6)
@@ -829,14 +829,14 @@ struct GameFoldersBox: View {
         p.canChooseDirectories = true; p.canChooseFiles = false
         p.directoryURL = URL(fileURLWithPath: "/Volumes")
         p.prompt = "Find Games"
-        p.message = "Choose a folder or drive to look through for games made with Nokcandu."
+        p.message = "Choose a folder or drive to look through for games made with Nokcanlaunch."
         guard p.runModal() == .OK, let root = p.url else { return }
         let library = model.games
         Task {
             let found = await Task.detached(priority: .userInitiated) {
                 LibraryDiscovery.folders(in: root, depth: 4, library: Set(library.map { $0.appURL.resolvingSymlinksInPath().standardizedFileURL.path }))
             }.value
-            if found.isEmpty { model.say("No games made with Nokcandu were found in \(root.lastPathComponent) that aren't already in your library."); return }
+            if found.isEmpty { model.say("No games made with Nokcanlaunch were found in \(root.lastPathComponent) that aren't already in your library."); return }
             LibraryDiscovery.add(found.map(\.folder))
             let n = found.reduce(0) { $0 + $1.games }
             model.say("Added \(n) game\(n == 1 ? "" : "s") from \(found.count) folder\(found.count == 1 ? "" : "s"). Nothing was copied.")
@@ -965,7 +965,7 @@ struct ResizableWindowSection: View {
             }
             if size != nil { SettingNote("Works best with the game set to full screen in its own settings.") }
             if let reason { SettingNote(reason) }
-            else if WindowedPresentation.isPreview(for: game) { SettingNote("Preview on Apple silicon engines: Nokcandu's Mac driver (winenokmac) is in place, but games aren't confirmed to show their picture in the window yet. Turn it off if the game stays black.") }
+            else if WindowedPresentation.isPreview(for: game) { SettingNote("Preview on Apple silicon engines: Nokcanlaunch's Mac driver (winenokmac) is in place, but games aren't confirmed to show their picture in the window yet. Turn it off if the game stays black.") }
             if working { ProgressView().controlSize(.small) }
             if !status.isEmpty { SettingNote(status) }
             Color.clear.frame(height: 0).onAppear { size = WindowedPresentation.setting(for: game) }

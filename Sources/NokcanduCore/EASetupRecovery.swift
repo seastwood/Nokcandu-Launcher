@@ -96,7 +96,7 @@ public enum EASetupRecovery {
         throw NokError("This game folder isn't available inside EA's Windows environment. Add its drive under Game Drives first.")
     }
     public static func plan(folder selected: URL, host: InstalledGame, preferredLocale: String = Locale.current.identifier, installRoot: URL? = nil) throws -> Plan {
-        guard PCLaunchers.kind(of: host) == .ea else { throw NokError("Choose your EA app in Nokcandu first.") }
+        guard PCLaunchers.kind(of: host) == .ea else { throw NokError("Choose your EA app in Nokcanlaunch first.") }
         let folder = selected.standardizedFileURL, installer = folder.appendingPathComponent("__Installer")
         let fm = FileManager.default
         guard let children = try? fm.contentsOfDirectory(at: installer, includingPropertiesForKeys: nil) else {
@@ -159,7 +159,7 @@ public enum EASetupRecovery {
         if FileManager.default.fileExists(atPath: helper.path) {
             let fixed = try await Shell.runAsync(host.support.appendingPathComponent("wine/bin/wine").path,
                 [helper.path], env: WineTools.environment(contents: host.contents), timeout: 30)
-            guard fixed.ok else { throw NokError("EA setup finished, but its compatibility settings could not be refreshed. Restart EA from Nokcandu.") }
+            guard fixed.ok else { throw NokError("EA setup finished, but its compatibility settings could not be refreshed. Restart EA from Nokcanlaunch.") }
         }
         if !plan.isDLC, PhysXRuntime.required(in: plan.folder) {
             try await PhysXRuntime.install(for: host)

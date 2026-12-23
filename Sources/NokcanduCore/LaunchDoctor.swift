@@ -72,6 +72,6 @@ public enum LaunchDoctor {
             }
         }
         steps.append("The last launch log shows nothing blocking it")
-        return Finding(title: "Nothing wrong found", detail: "Everything Nokcandu can check looks fine. Press Play and watch the line under it; if the game still doesn't appear, Diagnostics has its full launch log, and Report a Problem sends it with your game's details.", action: .diagnostics, actionTitle: "Open Diagnostics", steps: steps)
+        return Finding(title: "Nothing wrong found", detail: "Everything Nokcanlaunch can check looks fine. Press Play and watch the line under it; if the game still doesn't appear, Diagnostics has its full launch log, and Report a Problem sends it with your game's details.", action: .diagnostics, actionTitle: "Open Diagnostics", steps: steps)
     }
 }

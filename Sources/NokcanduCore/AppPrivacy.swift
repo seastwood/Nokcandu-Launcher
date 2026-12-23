@@ -41,7 +41,7 @@ public enum AppPrivacy {
             var state = try JSONDecoder().decode(LauncherEntry.State.self, from: record)
             let helper = app.appendingPathComponent("Contents/MacOS/" + LauncherEntry.name)
             guard before == state.installed, try Hashing.sha256(file: helper) == state.helperSHA else {
-                throw NokError("This app's entry metadata was edited outside Nokcandu. It was preserved; restore its managed entry before changing microphone access.")
+                throw NokError("This app's entry metadata was edited outside Nokcanlaunch. It was preserved; restore its managed entry before changing microphone access.")
             }
             state.installed = after
             if let original = try PropertyListSerialization.propertyList(from: state.original, format: nil) as? [String: Any] {

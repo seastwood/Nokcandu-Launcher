@@ -1,6 +1,6 @@
 name: Release
 # Push a tag like v0.9.0 (matching the VERSION file) to build the DMG and publish a GitHub Release.
-# Nokcandu's built-in updater picks up the newest non-draft release and its .dmg asset.
+# Nokcanlaunch's built-in updater picks up the newest non-draft release and its .dmg asset.
 on:
   workflow_dispatch:
   push:
@@ -141,7 +141,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
-          name: Nokcandu-test-build
+          name: Nokcanlaunch-test-build
           path: |
             build/*.dmg
             build/*.dmg.sha256
@@ -160,5 +160,5 @@ jobs:
           # by the app's updater (it asks for the latest release, which excludes pre-releases).
           PRE=""
           case "$V" in *-*) PRE="--prerelease";; esac
-          gh release create "${GITHUB_REF_NAME}" "build/Nokcandu-$V.dmg" "build/Nokcandu-$V.dmg.sha256" "build/Nokcandu-native-ipx-source-$V.tar.gz" "build/Nokcandu-native-ipx-source-$V.tar.gz.sha256" \
-            --title "Nokcandu $V" --notes-file "$NOTES" --verify-tag $PRE
+          gh release create "${GITHUB_REF_NAME}" "build/Nokcanlaunch-$V.dmg" "build/Nokcanlaunch-$V.dmg.sha256" "build/Nokcandu-native-ipx-source-$V.tar.gz" "build/Nokcandu-native-ipx-source-$V.tar.gz.sha256" \
+            --title "Nokcanlaunch $V" --notes-file "$NOTES" --verify-tag $PRE

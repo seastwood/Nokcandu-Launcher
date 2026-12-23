@@ -127,7 +127,7 @@ public final class ChangeJournal {
         public var summary: String {
             var lines: [String] = []
             if !restored.isEmpty { lines.append("Restored \(restored.count) file(s).") }
-            if !removed.isEmpty { lines.append("Moved \(removed.count) Nokcandu-created item(s) to the Trash.") }
+            if !removed.isEmpty { lines.append("Moved \(removed.count) Nokcanlaunch-created item(s) to the Trash.") }
             for s in skipped { lines.append("Left \((s.path as NSString).lastPathComponent) alone: \(s.why)") }
             return lines.isEmpty ? "Nothing to undo." : lines.joined(separator: "\n")
         }
@@ -146,7 +146,7 @@ public final class ChangeJournal {
             if last.settingsKeys == nil, let expected = last.shaAfter {
                 let current = fm.fileExists(atPath: path) ? (try? Hashing.sha256(file: url)) : nil
                 if current != expected {
-                    report.skipped.append((path, "it changed after Nokcandu edited it."))
+                    report.skipped.append((path, "it changed after Nokcanlaunch edited it."))
                     remaining.append(contentsOf: forPath)
                     continue
                 }

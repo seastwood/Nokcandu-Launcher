@@ -1,38 +1,36 @@
 #!/bin/bash
-# Builds Nokcandu.app (release) and packages it as build/Nokcandu-<version>.dmg (+ .sha256).
+# Builds Nokcanlaunch.app (release) and packages it as build/Nokcanlaunch-<version>.dmg (+ .sha256).
 #   ./make-dmg.sh            build, test and package
 #   SKIP_TESTS=1 ./make-dmg.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="$(tr -d '[:space:]' < VERSION)"
 if [ "${SKIP_TESTS:-0}" = 1 ]; then ./build-app.sh; else ./build-app.sh --test; fi
-STAGE="$(mktemp -d)/Nokcandu"
+STAGE="$(mktemp -d)/Nokcanlaunch"
 mkdir -p "$STAGE"
-ditto build/Nokcandu.app "$STAGE/Nokcandu.app"
+ditto build/Nokcanlaunch.app "$STAGE/Nokcanlaunch.app"
 ln -s /Applications "$STAGE/Applications"
 cat > "$STAGE/First open — read me.txt" <<'TXT'
-Installing Nokcandu
-1. Drag Nokcandu into Applications.
-2. Open Nokcandu from Applications.
+Installing Nokcanlaunch
+1. Drag Nokcanlaunch into Applications.
+2. Open Nokcanlaunch from Applications.
 
-Nokcandu isn't signed with a paid Apple Developer certificate yet, so the first time macOS says it
-"can't verify" Nokcandu. To open it anyway:
+Nokcanlaunch isn't signed with a paid Apple Developer certificate yet, so the first time macOS says it
+"can't verify" Nokcanlaunch. To open it anyway:
   • Click Done (not Move to Trash).
-  • Open System Settings → Privacy & Security, scroll down, and click "Open Anyway" next to Nokcandu.
+  • Open System Settings → Privacy & Security, scroll down, and click "Open Anyway" next to Nokcanlaunch.
   • Confirm with your password or Touch ID.
-You only need to do this once. Nokcandu updates itself after that.
+You only need to do this once. Nokcanlaunch updates itself after that.
 
 Requirements: a Mac with Apple silicon (M1 or later), macOS 14 or newer.
-Choose Games, Remapping and/or Streaming on the welcome screen. Change your choices later in
-Settings → General → Features. Hiding a feature keeps its games, profiles and paired PCs saved.
-Windows games need Rosetta 2 and a downloaded Wine engine; remapping and streaming don't require
-that setup. Enable Games to set up Windows games when you need them.
+Windows games need Rosetta 2 and a downloaded Wine engine; the welcome screen sets them up.
+For controller profiles in your games, use Nokcanlaunch alongside Nokcanlaunch.
 
-Source code, help and updates: https://github.com/seastwood/Nokcandu
+Source code, help and updates: https://github.com/seastwood/Nokcanlaunch
 TXT
-DMG="build/Nokcandu-$VERSION.dmg"
+DMG="build/Nokcanlaunch-$VERSION.dmg"
 rm -f "$DMG"
-hdiutil create -volname "Nokcandu $VERSION" -srcfolder "$STAGE" -ov -format UDZO -fs APFS "$DMG" >/dev/null
+hdiutil create -volname "Nokcanlaunch $VERSION" -srcfolder "$STAGE" -ov -format UDZO -fs APFS "$DMG" >/dev/null
 rm -rf "$(dirname "$STAGE")"
 # Notarize when Apple credentials are available (Developer ID builds); otherwise the DMG is left as is.
 if [ -n "${NOTARY_APPLE_ID:-}" ] && [ -n "${NOTARY_TEAM_ID:-}" ] && [ -n "${NOTARY_PASSWORD:-}" ] && [ -n "${NOKCANDU_SIGN_IDENTITY:-}" ]; then

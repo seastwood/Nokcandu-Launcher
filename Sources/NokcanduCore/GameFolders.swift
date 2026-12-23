@@ -78,7 +78,7 @@ public enum GameFolders {
     /// ordinary Unix permissions, so drives formatted ExFAT/FAT (common on new USB drives) won't work.
     public static func problem(with u: URL) -> String? {
         guard isAvailable(u) else { return "That folder isn't available." }
-        guard FileManager.default.isWritableFile(atPath: u.path) else { return "Nokcandu can't write to that folder." }
+        guard FileManager.default.isWritableFile(atPath: u.path) else { return "Nokcanlaunch can't write to that folder." }
         let v = try? u.resourceValues(forKeys: [.volumeSupportsSymbolicLinksKey, .volumeLocalizedFormatDescriptionKey, .volumeIsReadOnlyKey])
         if v?.volumeIsReadOnly == true { return "That drive is read-only." }
         return nil
@@ -148,12 +148,12 @@ public enum GameMover {
     /// Why this game can't be moved, or nil. Steam, Battle.net and the games that run inside them stay
     /// in the standard folder because other apps point at them.
     public static func blocker(_ g: InstalledGame) -> String? {
-        if g.native != nil { return "Mac games stay where they are — Nokcandu only opens them. Move the app in Finder, then add it again." }
+        if g.native != nil { return "Mac games stay where they are — Nokcanlaunch only opens them. Move the app in Finder, then add it again." }
         if g.isSteamHost { return "Steam stays in the standard folder — your Steam games run inside it." }
         if g.usesSharedSteam { return "Steam games are stored inside Steam, so they move with it, not on their own." }
         if BattleNet.isHost(g) { return "Battle.net stays in the standard folder — your Blizzard games run inside it." }
         if g.battleNet != nil { return "Blizzard games are stored inside Battle.net, so they can't be moved on their own." }
-        if let h = g.hosted { return "Use \(h.launcher.title)’s storage controls to move its installed game files. This small Nokcandu app is only a shortcut." }
+        if let h = g.hosted { return "Use \(h.launcher.title)’s storage controls to move its installed game files. This small Nokcanlaunch app is only a shortcut." }
         if let k = PCLaunchers.kind(of: g) { return "\(k.title) stays in the standard folder — your \(k.title) games run inside it." }
         if GameLauncher.runState(of: g) != .notRunning { return "Quit the game first." }
         return nil
@@ -228,13 +228,13 @@ public enum GameMover {
     }
 
     public static func filesBlocker(_ g: InstalledGame) -> String? {
-        if g.native != nil { return "Mac games stay where they are — Nokcandu only opens them." }
+        if g.native != nil { return "Mac games stay where they are — Nokcanlaunch only opens them." }
         if g.usesSharedSteam { return "Steam games are stored by Steam — add a Steam library folder on that drive in Steam's own Settings → Storage." }
         if g.isSteamHost || BattleNet.isHost(g) || g.battleNet != nil || g.hosted != nil || PCLaunchers.kind(of: g) != nil {
             return "Launchers choose where games go themselves: pick the drive in Steam's or Battle.net's own install options."
         }
         if GameLauncher.runState(of: g) != .notRunning { return "Quit the game first." }
-        if gameFilesFolder(g) == nil { return "Nokcandu can't tell which folder holds this game's files." }
+        if gameFilesFolder(g) == nil { return "Nokcanlaunch can't tell which folder holds this game's files." }
         return nil
     }
 

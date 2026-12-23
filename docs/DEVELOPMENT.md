@@ -2,7 +2,7 @@
 
 For current troubleshooting conclusions and implementation knowledge, start with the [documentation index](index.md). The milestone sections below retain historical development context; they are not a complete current feature inventory.
 
-Nokcandu began as a small Mac app that turned owned Windows games into normal Mac apps using tested, reviewed Wine recipes.
+Nokcanlaunch is the game launcher split from Nokcandu in December 2026 (see [separation from Nokcandu](separation-from-nokcandu.md)). Nokcandu began as a small Mac app that turned owned Windows games into normal Mac apps using tested, reviewed Wine recipes.
 The first version shipped the two proven recipes — **Worms Armageddon (disc)** and **Generals Zero Hour (Steam + GeneralsOnline)**.
 
 ## Build

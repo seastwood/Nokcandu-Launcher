@@ -51,7 +51,7 @@ struct ReportProblemView: View {
         let text = report.replacingOccurrences(of: "(describe the problem)", with: ProblemReport.redact(what))
         let title = (game.map { "\($0.name): " } ?? "") + (what.split(separator: "\n").first.map { String($0.prefix(80)) } ?? "Problem")
         do {
-            let file = try ProblemReport.save(text, name: game?.name ?? "Nokcandu")
+            let file = try ProblemReport.save(text, name: game?.name ?? "Nokcanlaunch")
             NSPasteboard.general.clearContents(); NSPasteboard.general.setString(text, forType: .string)
             NSWorkspace.shared.open(ProblemReport.issueLink(title: title, body: text))
             NSWorkspace.shared.activateFileViewerSelecting([file])

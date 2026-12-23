@@ -1,6 +1,6 @@
 # Signing, motion pause, routing and sidebar follow-up — November 10, 2026
 
-Continuation of the [controller overhaul](controller-overhaul-2026-11-10.md). User authorized installing builds; specific permission restoration was also authorized. Do not treat that as authority to force-close games or delete drive aliases/save data.
+Continuation of the [controller overhaul](https://github.com/seastwood/Nokcandu/blob/main/docs/investigations/controller-overhaul-2026-11-10.md). User authorized installing builds; specific permission restoration was also authorized. Do not treat that as authority to force-close games or delete drive aliases/save data.
 
 ## Progress checklist
 

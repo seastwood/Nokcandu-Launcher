@@ -1,4 +1,0 @@
-module NokcanduRemotePlay {
-    header "NokcanduRemotePlay.h"
-    export *
-}

@@ -17,8 +17,8 @@ final class AppRollbackTests: XCTestCase {
         try NokPaths.ensure(url.appendingPathComponent("Contents/Resources"))
         let source = root.appendingPathComponent("main.c")
         try Data("int main(void) { return \(code); }".utf8).write(to: source)
-        XCTAssertTrue(try Shell.run("/usr/bin/clang", [source.path, "-o", url.appendingPathComponent("Contents/MacOS/Nokcandu").path]).ok)
-        let plist: [String: Any] = ["CFBundleIdentifier": bundle, "CFBundleExecutable": "Nokcandu", "CFBundleShortVersionString": version, "CFBundleVersion": "test-\(code)", "CFBundlePackageType": "APPL"]
+        XCTAssertTrue(try Shell.run("/usr/bin/clang", [source.path, "-o", url.appendingPathComponent("Contents/MacOS/Nokcanlaunch").path]).ok)
+        let plist: [String: Any] = ["CFBundleIdentifier": bundle, "CFBundleExecutable": "Nokcanlaunch", "CFBundleShortVersionString": version, "CFBundleVersion": "test-\(code)", "CFBundlePackageType": "APPL"]
         try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0).write(to: url.appendingPathComponent("Contents/Info.plist"))
         XCTAssertTrue(try Shell.run("/usr/bin/codesign", ["--force", "--sign", "-", url.path]).ok)
         return url
@@ -48,7 +48,7 @@ final class AppRollbackTests: XCTestCase {
     func testChangedStageAndChangedCurrentRefuseWithoutSwap() throws {
         let current = try app("Current", version: "2"), old = try app("Old", version: "1", code: 1)
         let plan = try AppRollback.prepare(source: old, current: current, archiveRoot: archives, waitingPID: 0)
-        try Data("corrupt".utf8).write(to: plan.staged.appendingPathComponent("Contents/MacOS/Nokcandu"))
+        try Data("corrupt".utf8).write(to: plan.staged.appendingPathComponent("Contents/MacOS/Nokcanlaunch"))
         XCTAssertThrowsError(try AppRollback.replace(plan, relaunch: false))
         XCTAssertEqual(try AppRollback.info(current).0, "2")
         XCTAssertTrue(FileManager.default.fileExists(atPath: plan.backup.app(in: archives).path))
@@ -65,7 +65,7 @@ final class AppRollbackTests: XCTestCase {
         let current = try app("Nokcandu's App", version: "2")
         let a = try AppRollback.archive(current, in: archives), b = try AppRollback.archive(current, in: archives)
         XCTAssertEqual(a.id, b.id)
-        let command = a.folder(in: archives).appendingPathComponent("Restore Nokcandu.command")
+        let command = a.folder(in: archives).appendingPathComponent("Restore Nokcanlaunch.command")
         XCTAssertTrue(FileManager.default.fileExists(atPath: command.path))
         XCTAssertTrue(try Shell.run("/bin/bash", ["-n", command.path]).ok)
         XCTAssertTrue(try String(contentsOf: command).contains(CustomGames.shellQuote(current.path)))
@@ -76,7 +76,7 @@ final class AppRollbackTests: XCTestCase {
         try NokPaths.ensure(plan.displaced)
         XCTAssertThrowsError(try AppRollback.replace(plan, relaunch: false))
         try FileManager.default.removeItem(at: plan.displaced)
-        try Data("corrupt".utf8).write(to: plan.backup.app(in: archives).appendingPathComponent("Contents/MacOS/Nokcandu"))
+        try Data("corrupt".utf8).write(to: plan.backup.app(in: archives).appendingPathComponent("Contents/MacOS/Nokcanlaunch"))
         XCTAssertThrowsError(try AppRollback.replace(plan, relaunch: false))
         XCTAssertEqual(try AppRollback.info(current).0, "2")
     }
@@ -87,11 +87,11 @@ final class AppRollbackTests: XCTestCase {
         let missing = try Shell.run(tool.path, ["--install-app", good.path, current.path, "--archive-root", archives.path], timeout: 30)
         XCTAssertTrue(missing.ok, missing.combined)
         XCTAssertEqual(try AppRollback.info(current).0, "1")
-        try Data("corrupt".utf8).write(to: current.appendingPathComponent("Contents/MacOS/Nokcandu"))
+        try Data("corrupt".utf8).write(to: current.appendingPathComponent("Contents/MacOS/Nokcanlaunch"))
         let damaged = try Shell.run(tool.path, ["--install-app", good.path, current.path, "--archive-root", archives.path], timeout: 30)
         XCTAssertTrue(damaged.ok, damaged.combined)
         XCTAssertEqual(try AppRollback.info(current).0, "1")
-        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: root.path).contains { $0.hasPrefix(".Nokcandu-damaged-") })
+        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: root.path).contains { $0.hasPrefix(".Nokcanlaunch-damaged-") })
     }
     func testIndependentHelperRestoresAndArchivesCurrentWithRecoveryCommand() throws {
         let current = try app("Current", version: "2"), old = try app("Old", version: "1", code: 1)
@@ -99,7 +99,7 @@ final class AppRollbackTests: XCTestCase {
         XCTAssertTrue(result.ok, result.combined)
         let saved = try XCTUnwrap(AppRollback.saved(in: archives).first)
         XCTAssertEqual(saved.version, "2")
-        XCTAssertTrue(FileManager.default.isExecutableFile(atPath: saved.folder(in: archives).appendingPathComponent("Restore Nokcandu.command").path))
+        XCTAssertTrue(FileManager.default.isExecutableFile(atPath: saved.folder(in: archives).appendingPathComponent("Restore Nokcanlaunch.command").path))
         XCTAssertEqual(try AppRollback.info(current).0, "1")
     }
 

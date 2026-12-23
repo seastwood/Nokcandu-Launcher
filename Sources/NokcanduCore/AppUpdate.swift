@@ -1,10 +1,10 @@
 import Foundation
 
-/// Nokcandu keeping itself current: checks the project's GitHub Releases, downloads the new DMG,
+/// Nokcanlaunch keeping itself current: checks the project's GitHub Releases, downloads the new DMG,
 /// verifies it against GitHub's published SHA-256 and against the running app's signer, swaps the app in place
 /// and relaunches.
 public enum AppUpdate {
-    public static let repo = "seastwood/Nokcandu"
+    public static let repo = "seastwood/Nokcanlaunch"
     public static var releasesPage: URL { URL(string: "https://github.com/\(repo)/releases")! }
 
     public struct Release: Codable, Equatable {
@@ -42,13 +42,13 @@ public enum AppUpdate {
     /// The newest published release, or nil if this copy is current (or the repo has no releases yet).
     public static func check() async throws -> Release? {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!)
-        req.setValue("Nokcandu/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Nokcanlaunch/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 30
         let (data, resp) = try await URLSession.shared.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if code == 404 { return nil }
-        guard code == 200 else { throw NokError("GitHub answered \(code) when checking for Nokcandu updates.") }
+        guard code == 200 else { throw NokError("GitHub answered \(code) when checking for Nokcanlaunch updates.") }
         let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
         let r = try dec.decode(GHRelease.self, from: data)
         let version = r.tag_name.hasPrefix("v") ? String(r.tag_name.dropFirst()) : r.tag_name
@@ -60,11 +60,11 @@ public enum AppUpdate {
     /// Published stable app releases with verifiable DMG downloads, for explicit version selection.
     public static func availableVersions() async throws -> [Release] {
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases?per_page=100")!)
-        request.setValue("Nokcandu/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Nokcanlaunch/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.timeoutInterval = 30
         let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw NokError("Could not load Nokcandu releases. Saved versions remain available offline.") }
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw NokError("Could not load Nokcanlaunch releases. Saved versions remain available offline.") }
         let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
         return try decoder.decode([GHRelease].self, from: data).compactMap { r in
             guard !r.draft, !r.prerelease, let dmg = r.assets.first(where: { $0.name.hasSuffix(".dmg") }),
@@ -78,7 +78,7 @@ public enum AppUpdate {
     public static func install(_ r: Release, log: @escaping @Sendable (String) -> Void, quit: @escaping @Sendable () -> Void) async throws {
         let fm = FileManager.default
         let current = Bundle.main.bundleURL
-        guard current.pathExtension == "app" else { throw NokError("Nokcandu isn't running from an app bundle.") }
+        guard current.pathExtension == "app" else { throw NokError("Nokcanlaunch isn't running from an app bundle.") }
         let dmg = try await Updates.download(r.dmg, log: log)
         let mount = NokPaths.support.appendingPathComponent("Work/update-mount-\(UUID().uuidString)")
         try NokPaths.ensure(mount)
@@ -86,12 +86,12 @@ public enum AppUpdate {
         let attached = try await Shell.runAsync("/usr/bin/hdiutil", ["attach", dmg.path, "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path], timeout: 120)
         guard attached.ok else { try? fm.removeItem(at: mount); throw NokError("Couldn't open the update's disk image.") }
         defer { _ = try? Shell.run("/usr/bin/hdiutil", ["detach", mount.path, "-force"], timeout: 60); try? fm.removeItem(at: mount) }
-        let source = mount.appendingPathComponent("Nokcandu.app")
+        let source = mount.appendingPathComponent("Nokcanlaunch.app")
         let info = NSDictionary(contentsOf: source.appendingPathComponent("Contents/Info.plist"))
         guard info?["CFBundleShortVersionString"] as? String == r.version else { throw NokError("The app's version doesn't match its release.") }
         // The same signer as the app that is running: the checksum only says the download is what was uploaded.
         try AppSigner.check(update: source, current: current)
-        log("Saving the current app and preparing Nokcandu \(r.version)…")
+        log("Saving the current app and preparing Nokcanlaunch \(r.version)…")
         let plan = try await Task.detached { try AppRollback.prepare(source: source, current: current) }.value
         try AppRollback.launch(plan, quit: quit)
     }

@@ -39,7 +39,7 @@ public struct DiagReport {
     }
 
     public func text() -> String {
-        var out = "Nokcandu diagnostics — \(game.name)\n\(ISO8601DateFormatter().string(from: date))\n"
+        var out = "Nokcanlaunch diagnostics — \(game.name)\n\(ISO8601DateFormatter().string(from: date))\n"
         out += "App: \(game.appURL.path)\nRecipe: \(game.recipe?.id ?? "none (not managed)")\n"
         out += "macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)\n\n"
         for layer in DiagLayer.allCases {
@@ -80,7 +80,7 @@ public enum Diagnostics {
             if let known = g.recipe?.knownLauncherHashes[sha] {
                 add(.app, "Launcher", .ok, known)
             } else if g.recipe?.display != nil, DisplayController.launcherState(g) == .nokcanduPatched {
-                add(.app, "Launcher", .ok, "Validated launcher + Nokcandu display setting")
+                add(.app, "Launcher", .ok, "Validated launcher + Nokcanlaunch display setting")
             } else if g.recipe != nil {
                 add(.app, "Launcher", .warning, "Differs from the validated launcher (sha256 \(sha.prefix(12))…). Updates or manual edits can cause this.")
             } else {
@@ -101,7 +101,7 @@ public enum Diagnostics {
         if fm.isExecutableFile(atPath: wine.path) {
             let v = g.wineVersion ?? "unknown"
             if let u = EngineUpdate.state(for: g) {
-                add(.runtime, "Wine engine", .info, "\(v) — updated by you (\(u.status == .trying ? "trying" : "kept")); Nokcandu tested \(EngineVersion.tested)")
+                add(.runtime, "Wine engine", .info, "\(v) — updated by you (\(u.status == .trying ? "trying" : "kept")); Nokcanlaunch tested \(EngineVersion.tested)")
             } else if let want = g.recipe?.runtime.wineVersionString {
                 add(.runtime, "Wine engine", v == want ? .ok : .warning, v == want ? "\(g.recipe!.runtime.engine) (\(v))" : "Found \(v); recipe expects \(want)")
             } else {
@@ -173,7 +173,7 @@ public enum Diagnostics {
             add(.display, "Mode", s.consistent ? .ok : .warning,
                 "\(s.mode.title); desktop \(s.desktop); Options.ini \(s.optionsResolution ?? "n/a"); launcher.json windowed=\(s.launcherJSONWindowed.map { String($0) } ?? "n/a")")
         } else {
-            add(.display, "Mode", .info, "Game uses its own display settings (not managed by Nokcandu).")
+            add(.display, "Mode", .info, "Game uses its own display settings (not managed by Nokcanlaunch).")
         }
 
         // Disc
@@ -216,10 +216,10 @@ public enum Diagnostics {
         func add(_ l: DiagLayer, _ t: String, _ s: DiagStatus, _ d: String) { c.append(DiagCheck(layer: l, title: t, status: s, detail: d)) }
         let cfg = g.custom!
         if let l = g.launcherURL, let sha = try? Hashing.sha256(file: l) {
-            add(.app, "Launcher", sha == cfg.launcherSHA ? .ok : .warning, sha == cfg.launcherSHA ? "Nokcandu-generated (starts app \(cfg.steamAppID ?? 0) through shared Steam)" : "Changed outside Nokcandu")
+            add(.app, "Launcher", sha == cfg.launcherSHA ? .ok : .warning, sha == cfg.launcherSHA ? "Nokcandu-generated (starts app \(cfg.steamAppID ?? 0) through shared Steam)" : "Changed outside Nokcanlaunch")
         } else { add(.app, "Launcher", .failure, "Missing") }
         add(.app, "Icon", g.iconURL != nil ? .ok : .warning, g.iconURL?.lastPathComponent ?? "No icon")
-        add(.runtime, "Shared Steam app", SharedSteam.isSetUp ? .ok : .failure, SharedSteam.isSetUp ? SharedSteam.appURL.path : "Not set up — open Steam Library in Nokcandu")
+        add(.runtime, "Shared Steam app", SharedSteam.isSetUp ? .ok : .failure, SharedSteam.isSetUp ? SharedSteam.appURL.path : "Not set up — open Steam Library in Nokcanlaunch")
         if let id = cfg.steamAppID {
             let game = SharedSteam.installedGames().first { $0.appID == id }
             add(.app, "Installed in Steam", game?.installed == true ? .ok : .failure,
@@ -246,7 +246,7 @@ public enum Diagnostics {
         let host = GameLibrary.inspect(URL(fileURLWithPath: link.hostApp))
         add(.runtime, link.launcher.title, WineTools.hostContents(for: game) != nil ? .ok : .failure, link.hostApp)
         if let launcher = game.launcherURL, let sha = try? Hashing.sha256(file: launcher) {
-            add(.app, "Launcher", sha == HostedSettings.load(game).launcherSHA ? .ok : .warning, sha == HostedSettings.load(game).launcherSHA ? "Generated launcher with per-game settings" : "Changed outside Nokcandu or needs migration")
+            add(.app, "Launcher", sha == HostedSettings.load(game).launcherSHA ? .ok : .warning, sha == HostedSettings.load(game).launcherSHA ? "Generated launcher with per-game settings" : "Changed outside Nokcanlaunch or needs migration")
         } else { add(.app, "Launcher", .failure, "Missing") }
         if let host, let exe = link.exe, let file = BattleNet.unixPath(exe, prefix: host.prefix) {
             add(.app, "Game program", fm.fileExists(atPath: file.path) ? .ok : .failure, file.path)
@@ -263,7 +263,7 @@ public enum Diagnostics {
         let link = g.battleNet!
         if let l = g.launcherURL, let sha = try? Hashing.sha256(file: l) {
             let want = Hashing.sha256(data: Data(BattleNet.launcherScript(link).utf8))
-            add(.app, "Launcher", sha == want ? .ok : .warning, sha == want ? "Starts \(link.code) through Battle.net" : "Changed outside Nokcandu")
+            add(.app, "Launcher", sha == want ? .ok : .warning, sha == want ? "Starts \(link.code) through Battle.net" : "Changed outside Nokcanlaunch")
         } else { add(.app, "Launcher", .failure, "Missing") }
         let hostURL = URL(fileURLWithPath: link.hostApp)
         let host = GameLibrary.inspect(hostURL)
@@ -284,15 +284,15 @@ public enum Diagnostics {
     static func audioDriverChecks(_ g: InstalledGame) -> [DiagCheck] {
         guard let h = WineTools.hostContents(for: g) else { return [] }
         if EngineLayout(contents: h).isSealed {
-            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .info, detail: "This engine is kept exactly as its makers built it, so Nokcandu's microphone fix and audio buffer setting don't apply to it")]
+            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .info, detail: "This engine is kept exactly as its makers built it, so Nokcanlaunch's microphone fix and audio buffer setting don't apply to it")]
         }
         switch AudioBuffer.status(host: h) {
         case .fixed:
             return [DiagCheck(layer: .runtime, title: "Audio driver", status: .ok, detail: "Microphone fix and audio buffer setting apply to this engine")]
         case .needsFix:
-            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .warning, detail: "Microphone fix not applied yet — it's applied when Nokcandu next starts")]
+            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .warning, detail: "Microphone fix not applied yet — it's applied when Nokcanlaunch next starts")]
         case .unrecognized:
-            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .warning, detail: "This engine's audio driver isn't the version Nokcandu knows: microphones may not work and the audio buffer setting is unavailable. Report it on GitHub so Nokcandu can be updated.")]
+            return [DiagCheck(layer: .runtime, title: "Audio driver", status: .warning, detail: "This engine's audio driver isn't the version Nokcanlaunch knows: microphones may not work and the audio buffer setting is unavailable. Report it on GitHub so Nokcanlaunch can be updated.")]
         case .missing:
             return []
         }

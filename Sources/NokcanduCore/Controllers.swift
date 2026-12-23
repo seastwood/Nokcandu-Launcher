@@ -128,8 +128,8 @@ public enum Controllers {
     public static func effective(_ mode: Mode, contents: URL) -> Mode {
         // A profile that presents the controller as another one is the more specific choice: the imitation needs
         // Wine's SDL route, even when the game's controllers are otherwise "as themselves". "Not at all" still wins.
-        if mode == .native && PadProfiles.presentsController(contents: contents) { return .xbox }
-        return mode == .automatic && PadProfiles.driverInUse(contents: contents) ? .xbox : mode
+        if mode == .native && HelperProfiles.presentsController(contents: contents) { return .xbox }
+        return mode == .automatic && HelperProfiles.driverInUse(contents: contents) ? .xbox : mode
     }
 
     /// Re-applies a saved choice (and a controller profile's needs) when the registry is out of step — after Repair,
@@ -141,7 +141,7 @@ public enum Controllers {
     static func refresh(contents: URL, snapshot: ProcessSnapshot) {
         let system = contents.appendingPathComponent("SharedSupport/prefix/system.reg")
         let saved = FileManager.default.fileExists(atPath: settingsURL(contents).path)
-        let profile = PadProfiles.inUse(contents: contents)
+        let profile = HelperProfiles.inUse(contents: contents)
         let marker = contents.appendingPathComponent("SharedSupport/nokcandu/controllers-applied")
         let want = "v2:\(effective(mode(contents: contents), contents: contents).rawValue)"
         guard saved || profile || FileManager.default.fileExists(atPath: marker.path),

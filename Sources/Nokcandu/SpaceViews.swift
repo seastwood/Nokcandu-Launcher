@@ -11,7 +11,7 @@ struct SpaceSaverList: View {
 
     var body: some View {
         if suggestions.isEmpty {
-            Text("Nothing to clean up. Nokcandu also removes old logs, automatic restore points older than a month, and leftovers from moved games by itself.")
+            Text("Nothing to clean up. Nokcanlaunch also removes old logs, automatic restore points older than a month, and leftovers from moved games by itself.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         // A copy that's still running isn't unfinished.
@@ -188,7 +188,7 @@ struct CreateGamesVolumeSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Create an APFS Games Volume on \(drive.name)").font(.title2.bold())
-            Text("Nokcandu makes a growable disk image on \(drive.name). It shows up as its own Mac-formatted drive, only uses the space its games take (up to the limit below), and opens automatically whenever \(drive.name) is connected. Nothing already on \(drive.name) changes.")
+            Text("Nokcanlaunch makes a growable disk image on \(drive.name). It shows up as its own Mac-formatted drive, only uses the space its games take (up to the limit below), and opens automatically whenever \(drive.name) is connected. Nothing already on \(drive.name) changes.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Form {
                 TextField("Name", text: $name)
@@ -199,7 +199,7 @@ struct CreateGamesVolumeSheet: View {
                 }
                 Toggle("Install new games there", isOn: $installHere)
             }
-            Text("Before ejecting \(drive.name), eject the games volume first (or use Eject in Nokcandu, which does both).")
+            Text("Before ejecting \(drive.name), eject the games volume first (or use Eject in Nokcanlaunch, which does both).")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()

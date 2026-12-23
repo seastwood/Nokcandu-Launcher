@@ -34,7 +34,7 @@ public enum Performance {
     /// The perf.env text. DXVK modes (Classic/Modern 3D) use DXVK's own HUD, vsync and limiter; Apple
     /// Metal uses Apple's Metal HUD (its frame limit and vsync aren't controllable from outside).
     static func envText(_ s: Settings) -> String {
-        var out = "# Written by Nokcandu → Performance. Change it there, not here.\n"
+        var out = "# Written by Nokcanlaunch → Performance. Change it there, not here.\n"
         if s.fpsCounter {
             let style = s.hud ?? "graph"
             let metal = style == "fps" ? "fps" : style == "graph" ? "fps,frameinterval,frameintervalgraph,gputime" : ""
@@ -72,8 +72,8 @@ public enum Performance {
         if let d = try? Data(contentsOf: folder(h).appendingPathComponent("perf.json")),
            let s = try? JSONDecoder().decode(Settings.self, from: d), !s.isDefault { out = envText(s) }
         if WindowedPresentation.armDriverInstalled(host: h) {
-            if out.isEmpty { out = "# Written by Nokcandu. Change its settings there, not here.\n" }
-            out += "# Nokcandu's Mac driver for the resizable window (Apple silicon engine)\n" + WindowedPresentation.armEnvLine + "\n"
+            if out.isEmpty { out = "# Written by Nokcanlaunch. Change its settings there, not here.\n" }
+            out += "# Nokcanlaunch's Mac driver for the resizable window (Apple silicon engine)\n" + WindowedPresentation.armEnvLine + "\n"
         }
         return out.isEmpty ? nil : out
     }

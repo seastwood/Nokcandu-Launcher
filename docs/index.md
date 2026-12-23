@@ -1,4 +1,4 @@
-# Nokcandu documentation
+# Nokcanlaunch documentation
 
 The [README](../README.md) introduces the app. This folder holds design notes, implementation references and the engineering record behind them.
 
@@ -14,20 +14,8 @@ The [README](../README.md) introduces the app. This folder holds design notes, i
 
 | Document | Contents |
 | --- | --- |
-| [Streams](streams.md) | The game-streaming client ported from Moonlight: layout, pairing and stream flow, profile passthrough, verified and pending work |
-| [PlayStation Remote Play](playstation-remote-play.md) | PS5 and PS4 as stream hosts through chiaki-ng: protocol coverage, Sony's limits, stages and open questions |
-| [Controller overlay](controller-overlay.md) | The 3D controller overlay for streaming: where it shows, settings, the model, gyro motion, profile buttons, saved styles and efficiency |
-| [DualSense effects](dualsense-effects.md) | Adaptive triggers in profiles and layers, the DSX bridge for Windows game mods, and who controls the triggers when |
-| [Routines](routines.md) | Timed keyboard, mouse and controller playback: steps, running and stopping, recording, terms-of-service warning |
-| [Advanced controller remapping](advanced-controller-remapping.md) | Absolute pad regions, drawn gestures, trigger arbitration, alternate menus, local DSU motion, compatibility and acceptance limits |
-| [Controller mapping views](controller-mapping-views.md) | The profile editor's compact and schematic pictures: labels and modifier symbols, caption fitting, schematic routing rules and the mapping check |
-| [Custom controller layouts](custom-controller-layouts.md) | Pictures of your own for any controller (GitHub issue 23): the `.nokcandu-layout` format and [JSON Schema](controller-layout.schema.json), ControllerKeys import, which picture a profile shows, Settings › Controllers › Layouts, and instructions for AI coding agents |
-| [Controller capabilities](controller-capabilities.md) | Connection-specific evidence, unsupported outputs and hardware validation gates |
-| [More controllers](more-controllers.md) | Controllers read with Nokcandu's own drivers, following SDL's HIDAPI drivers |
-| [Steam Controller (2026)](steam-controller-2026.md) | Steam Controller (2026) support and mappings |
-| [Steam Controller over Bluetooth](steam-controller-bluetooth.md) | The original Steam Controller over Bluetooth |
-| [Nintendo Switch 2 controllers](switch-2-controllers.md) | Switch 2 Pro Controller and GameCube controller over USB |
-| [Optional features and update notifications](optional-features.md) | Welcome/General feature choices, preserved data and running sessions, feature-scoped services, version ignores, badge priority and Undo |
+| [Launcher connection](launcher-connection.md) | The helper side of the file/socket protocol through which Nokcandu's controller profiles reach games: what the helper reads and offers, and how to change it compatibly |
+| [Separation from Nokcandu](separation-from-nokcandu.md) | What moved here in 0.17, the new app name and bundle identifier, the kept data folder, the one-time preferences copy and Undo |
 | [Launcher notes](launcher-notes.md) | Optional compatibility fixes, display controls, profiles and storage |
 
 ## Plans and proposals
@@ -36,16 +24,11 @@ The [README](../README.md) introduces the app. This folder holds design notes, i
 | --- | --- |
 | [Resizable game-window plan](resizable-game-window-plan.md) | Implementation plan: milestones, architecture, input and scaling, rollback and release gates |
 | [Gaming roadmap](gaming-roadmap.md) | Proposals reviewed October 2026; not a commitment |
-| [Xbox Cloud Gaming](xbox-cloud-gaming.md) | Scrapped; dropped completely December 18, 2026. Specification and terms-of-service review, kept for reference |
-| [Overlay cosmetic packs](cosmetic-asset-packs.md) | Proposal: paid overlay looks as separately licensed data packs, manifest format, GPL boundary, sourcing rules and stages |
 
 ## Testing and release
 
 | Document | Contents |
 | --- | --- |
-| [Controller release checklist](controller-release-checklist.md) | What to try on each controller and connection before a release: connect, hand-off, layers, lights, rumble, quit |
-| [Controller overhaul testing](controller-overhaul-testing.md) | Staged app, in-app input test, feature checklist, game/hardware procedures and Undo |
-| [Hands-on checks, December 3, 2026](testing/hands-on-2026-12-03.md) | Features added in 0.15.9 that need manual verification |
 | [Release notes](../release-notes/) | User-facing changes by version |
 
 ## Engineering record
@@ -56,39 +39,19 @@ Dated investigations and handoff notes. Each is a point-in-time snapshot: where 
 
 | Date | Document |
 | --- | --- |
-| 2026-11-16 | [Handoff: new controller support (for review and release)](handoffs/controller-support-handoff-2026-11-16.md) |
 | 2026-11-04 | [Nokcandu development handoff — November 4, 2026](handoffs/development-handoff-2026-11-04.md) |
 
 ### Investigations
 
 | Date | Investigation | Summary |
 | --- | --- | --- |
-| 2026-12-18 | [One controller typing another's profile; Use on the Mac](investigations/controller-profile-crossover-2026-12-18.md) | GitHub issue 22: unknown and taken-copy controller input kept out of player 1's profile, kind/elimination matching, per-controller Use on the Mac |
+| 2026-12-23 | [Launcher split from Nokcandu](investigations/launcher-split-2026-12-23.md) | Remapping and streaming removed, own name and bundle identifier, helper side of the launcher connection kept, preferences copied once |
 | 2026-11-20 | [ARM64 engine: state of things and plan](investigations/arm64-engine-2026-11-20.md) | Running games on an ARM64 Wine engine: current state and plan |
-| 2026-11-19 | [Moonlight PC 6.2.0 review](investigations/moonlight-qt-6.2.0-review-2026-11-19.md) | Upstream core loss-recovery fixes, extended keys, HDR metadata, full-range default, DualSense adaptive triggers, client ID, ⌃⌥⇧K, what was left out and why |
-| 2026-11-19 | [Metal renderer and latency](investigations/metal-renderer-2026-11-19.md) | Why Metal, what was ported from Moonlight, V-sync off, newest-frame drawing, fallback, decode-to-screen measurement and how to compare renderers |
-| 2026-11-18 | [sc-controller remapping comparison](investigations/sc-controller-comparison-2026-11-18.md) | Verified feature candidates, Nokcandu overlap, recommended priorities and platform limits |
-| 2026-11-17 | [Streaming stalls and statistics](investigations/stream-stalls-and-statistics-2026-11-17.md) | VoidLink Integration comparison, controller-independent activity protection, richer statistics, separate compact graphs and pending no-controller acceptance |
-| 2026-11-17 | [Receiver stalls and report rates](investigations/controller-receiver-stalls-and-rates-2026-11-17.md) | Receiver capture retention, missing-feature-reply recovery, callback-rate diagnostics, delivery audit and hardware validation limits |
-| 2026-11-17 | [Controller ownership, 2026 diagram and pad angle](investigations/controller-ownership-and-picture-2026-11-17.md) | Steam direct-reader exclusivity, annotation geometry, all-behavior pad angles, hardware limits and Undo |
 | 2026-11-14 | [Handoff — November 14](investigations/handoff-2026-11-14.md) | State after 0.13.2: what is released, confirmed, shipped but unconfirmed and open; install and confirmation cautions |
-| 2026-11-13 | [Steam pad jitter while moving](investigations/steam-pad-moving-jitter-2026-11-13.md) | Haptics ruled out from the recording, filters compared (low-pass, line prediction, One Euro), the noise-proportional filter built, measured jitter and lag (confirmed in testing); then the Mac pointer's choppiness traced to two sources overwriting each other's moves (`PadPointerContinuity`), also confirmed |
 | 2026-11-13 | [Handoff — November 13](investigations/handoff-2026-11-13.md) | The open Steam Controller trackpad jitter while moving (data, recorder, leads, constraints) and everything done since 0.12.18: streams, VBAN, emulated controllers, fed controllers, rumble, profile recovery, memory fix, verification status |
-| 2026-11-13 | [Gyro quiet calibration](investigations/gyro-quiet-calibration-2026-11-13.md) | Hand-held gyro recording, why the quick automatic measurement replaced good calibrations, the 5-second quiet rule and its trials, silent corrections, carry-over across engine rebuilds; awaiting confirmation |
 | 2026-11-12 | [Online play, priorities and shader stutter](investigations/online-play-and-shader-stutter-2026-11-12.md) | Msync confirmed, a game's own store client no longer backgrounded, wineserver priority, what DXMT's shader cache can and can't do for Overwatch |
-| 2026-11-11 | [Steam Controller wireless profile source](investigations/steam-wireless-profiles-2026-11-11.md) | Receiver slots, verified mode exchange and input receipt, connection safety, testing and Undo |
-| 2026-11-11 | [Wired Steam Controller and general headphone mappings](investigations/steam-wired-head-mappings-2026-11-11.md) | Wired original Steam Controller in Wine, and headphone motion mappings |
-| 2026-11-11 | [Settings alignment and per-profile controller labels](investigations/settings-profile-labels-2026-11-11.md) | Shared control alignment, label persistence, migration and installed verification |
-| 2026-11-11 | [Afternoon controller priorities](investigations/controller-priorities-2026-11-11.md) | Priority list, routing investigation and deferred BF2 handoff |
-| 2026-11-11 | [Mouse/gyro radial menus](investigations/controller-mouse-menus-2026-11-11.md) | Directional selection, action titles and cancellation/compatibility checks |
-| 2026-11-11 | [Controller handoff — November 11](investigations/controller-handoff-2026-11-11.md) | Verified controller routing/takeover, independent trackball behavior, installation evidence and remaining priorities |
-| 2026-11-11 | [November 11 field-test report](investigations/controller-field-tests-2026-11-11.md) | Screenshot-backed regression checklist and follow-up validation |
-| 2026-11-11 | [Controller click jump, Steam pad feel and library/editor polish](investigations/controller-click-jump-and-polish-2026-11-11.md) | Why clicks moved the cursor (three causes), the Steam Controller's built-in button actions, the stale-pointer driver fix, pad smoothing/angle, categories and the responsive editor |
 | 2026-11-11 | [BF2 missing deployment menu](investigations/bf2-deployment-menu-2026-11-11.md) | Supported DXVK focus-loss workaround, opt-in component and acceptance limits |
-| 2026-11-10 | [Original Steam Controller receiver and Wine research](investigations/steam-controller-2015-2026-11-10.md) | Receiver-off inventory, opt-in native vendor HID feasibility, profile-mapping gaps and controller-on acceptance gates |
 | 2026-11-10 | [Signing, motion pause, routing and sidebar follow-up](investigations/signing-routing-sidebar-drives-2026-11-10.md) | Permission identity, profile headphone sources, held-output tester, shared motion-off behavior, real Wine routing/enumeration fixes, layout issues and duplicate external-drive investigation |
-| 2026-11-10 | [Controller overhaul implementation and progress](investigations/controller-overhaul-2026-11-10.md) | Architecture, capability boundaries, incremental changes, test evidence, remaining hardware gates, migration and Undo |
-| 2026-11-10 | [Controller field-test follow-up](investigations/controller-field-tests-2026-11-10.md) | Headphone hold/layer activation, Overwatch coordinate validation, BF1942 capture routing and reproduced Pro Controller false button transitions |
 | 2026-11-05 | [Overwatch 2 and ARM64 Wine readiness](investigations/overwatch-and-arm64-wine-2026-11-05.md) | DXMT shader memory growth in Overwatch 2, and ARM64 Wine readiness |
 | 2026-11-04 | [Idle CPU, space management and moves](investigations/space-efficiency-moves-2026-11-04.md) | Measured idle-CPU causes, clone-aware space accounting, restore-point/roll-back/log limits, moved-game install records, split app/files moves, launcher moves and APFS games volumes |
 | 2026-11-04 | [Shared-launcher game compatibility components](investigations/shared-launcher-compatibility-2026-11-04.md) | Steam/Battle.net/EA/Ubisoft program isolation, generic fix installation, profiles, recovery and Undo |

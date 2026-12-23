@@ -10,8 +10,10 @@ struct GameControllersSection: View {
     @State private var mode: Controllers.Mode = .automatic
     @State private var working = false
     @State private var inputFix: ControllerHIDFix.State = .unavailable
-    @State private var allProfiles: [PadProfiles.Profile] = []
-    @ObservedObject private var pad = DesktopPad.shared
+    /// A controller profile in use here (the game's own map, or Nokcandu's profile used everywhere), and the
+    /// controller it presents the Mac's controllers as.
+    @State private var profileInUse = false
+    @State private var presentAs: PresentedController?
 
     var contents: URL? { WineTools.hostContents(for: game) }
     var steam: Bool { contents.map(Controllers.isSteamEnvironment) ?? false }
@@ -46,30 +48,14 @@ struct GameControllersSection: View {
         """
     }
 
-    /// The profile this game uses now: one used everywhere wins over the game's own choice.
-    var activeProfile: PadProfiles.Profile? {
-        guard pad.enabled else { return nil }
-        if let id = pad.everywhereID, let p = allProfiles.first(where: { $0.id == id }) { return p }
-        return KeyRemap.gameContents(for: game).flatMap { PadProfiles.effective(contents: $0, shared: KeyRemap.isShared(game), all: allProfiles) }
-    }
-    var usedEverywhere: Bool { pad.enabled && pad.everywhereID != nil && activeProfile?.id == pad.everywhereID }
-    var summaryProfile: ControllerSummary.Profile? { activeProfile.map { ControllerSummary.Profile($0, all: allProfiles) } }
     var gamepads: [Controllers.Connected] { connected.filter { $0.isGamepad || $0.isSteamControllerReceiver || ($0.vendorID == 0x28de && $0.productID == 0x1102) } }
 
     var body: some View {
         SettingsSection(title: "Controllers") {
-            SettingRow(title: "This game gets") {
-                Text(ControllerSummary.line(controllers: gamepads.map(\.displayName),
-                                            steamController: gamepads.contains { $0.vendorID == 0x28de },
-                                            mode: mode, steam: steam, profile: summaryProfile, everywhere: usedEverywhere, profilesOff: !pad.enabled))
-                    .font(.callout.weight(.medium)).multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
-            }
-            if let p = activeProfile, let type = summaryProfile?.presentAs, mode != .hidden {
-                // The profile decides what games see; one place to change it.
+            if let presentAs, mode != .hidden {
+                // The controller profile decides what games see; it's changed in Nokcandu.
                 SettingRow(title: routeTitle, info: modeInfo) {
-                    Text("\(type.title), set by profile “\(p.name)”").foregroundStyle(.secondary)
-                    Button("Change…") { model.sidebarTab = .profiles; model.profileSelection = "pad:" + p.id }
+                    Text("\(presentAs.title), set by a controller profile").foregroundStyle(.secondary)
                 }
             } else {
                 SettingRow(title: routeTitle, info: modeInfo) {
@@ -82,12 +68,8 @@ struct GameControllersSection: View {
                     .disabled(working || running)
                 }
             }
-            if usedEverywhere, let p = activeProfile {
-                HStack {
-                    SettingNote("“\(p.name)” is being used everywhere, so it replaces this game's own controller profile.")
-                    Spacer()
-                    Button("Stop Using Everywhere") { pad.everywhereID = nil }
-                }
+            if profileInUse {
+                SettingNote("A controller profile from Nokcandu applies in this game. Its buttons, sticks and gyro are set in Nokcandu.")
             }
             if running { SettingNote("Quit the game\(steam || game.battleNet != nil || game.hosted != nil ? " and its launcher" : "") to change this.") }
             if connected.isEmpty {
@@ -96,18 +78,18 @@ struct GameControllersSection: View {
                 ForEach(connected) { c in
                     SettingRow(title: c.displayName + (c.kind == .gamepad ? "" : " · " + c.kind.title)) {
                         VStack(alignment: .trailing, spacing: 6) {
-                            Text(Controllers.describe(c, mode: shownMode, steam: steam, presentAs: summaryProfile?.presentAs))
+                            Text(Controllers.describe(c, mode: shownMode, steam: steam, presentAs: presentAs))
                                 .font(.callout).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.trailing)
                                 .help("\(c.ids) · \(c.bluetooth ? "Bluetooth" : "USB")")
-                            if Controllers.recommendsXbox(c, mode: shownMode, steam: steam, presentAs: summaryProfile?.presentAs) {
+                            if Controllers.recommendsXbox(c, mode: shownMode, steam: steam, presentAs: presentAs) {
                                 Button("Use as an Xbox Controller") { choose(.xbox) }.disabled(working || running)
                             }
                         }
                     }
                 }
             }
-            SettingNote("This is what Nokcandu asks Wine for; it applies from the game's next start\(steam || game.battleNet != nil || game.hosted != nil ? " (quit the launcher too)" : ""). Test Controllers shows what Windows actually sees.")
+            SettingNote("This is what Nokcanlaunch asks Wine for; it applies from the game's next start\(steam || game.battleNet != nil || game.hosted != nil ? " (quit the launcher too)" : ""). Test Controllers shows what Windows actually sees.")
             if inputFix != .unavailable {
                 SettingRow(title: "Controller input compatibility") {
                     Text(inputFixText).font(.callout).foregroundStyle(.secondary)
@@ -126,16 +108,16 @@ struct GameControllersSection: View {
             }
         }
         .onAppear { load() }
-        .onReceive(NotificationCenter.default.publisher(for: .padProfilesChanged)) { _ in load() }
         .onReceive(Timer.publish(every: 3, on: .main, in: .common).autoconnect()) { _ in reloadDevices() }
     }
 
     /// The route as it will apply: a profile's emulated controller needs Wine's conversion.
-    var shownMode: Controllers.Mode { summaryProfile?.presentAs != nil && mode == .native ? .xbox : mode }
+    var shownMode: Controllers.Mode { presentAs != nil && mode == .native ? .xbox : mode }
 
     func load() {
-        allProfiles = PadProfiles.profiles()
         if let c = contents {
+            profileInUse = HelperProfiles.driverInUse(contents: c)
+            presentAs = HelperProfiles.presentedController(contents: c)
             mode = Controllers.mode(contents: c)
             Task { inputFix = await Task.detached(priority: .utility) { ControllerHIDFix.state(contents: c) }.value }
         }

@@ -33,7 +33,7 @@ public enum NativeGames {
         }
         var list = all()
         if let existing = list.first(where: { $0.appPath == app.standardizedFileURL.path }) { return existing }
-        if GameLibrary.inspect(app) != nil { throw NokError("That's already a Nokcandu game.") }
+        if GameLibrary.inspect(app) != nil { throw NokError("That's already a Nokcanlaunch game.") }
         let info = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")) as? [String: Any]
         let n = name ?? (info?["CFBundleDisplayName"] as? String) ?? (info?["CFBundleName"] as? String) ?? app.deletingPathExtension().lastPathComponent
         let g = NativeGame(id: UUID().uuidString, name: n, appPath: app.standardizedFileURL.path, store: store, installFolder: installFolder?.path)

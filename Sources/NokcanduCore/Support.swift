@@ -27,6 +27,9 @@ public enum NokPaths {
         if FileManager.default.fileExists(atPath: legacy.path) { return legacy }
         return home.appendingPathComponent("Applications/Nokcandu Games", isDirectory: true)
     }
+    /// `~/Library/Application Support/Nokcandu`. Nokcanlaunch keeps this folder name: game apps made since 0.16
+    /// read their helper settings from it (game-in-front, hot corners, IPX sessions), Nokcandu publishes its
+    /// controller profiles there for the helper, and the installed engines and game records already live in it.
     public static var support: URL {
         // Unit tests make throwaway games: their records and backups stay out of the real Application Support.
         if SystemIntegration.isTesting { _ = staleTestSupportRemoved; return testSupport }
@@ -63,7 +66,7 @@ public enum NokPaths {
             URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("Resources/\(name)"),
         ].compactMap { $0 }
         let developmentTool = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-            .appendingPathComponent("build/Nokcandu.app/Contents/Resources/\(name)")
+            .appendingPathComponent("build/Nokcanlaunch.app/Contents/Resources/\(name)")
         return (candidates + (executable ? [developmentTool] : [])).first {
             var directory: ObjCBool = false
             guard FileManager.default.fileExists(atPath: $0.path, isDirectory: &directory) else { return false }

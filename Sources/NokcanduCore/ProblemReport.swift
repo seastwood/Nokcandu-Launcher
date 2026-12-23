@@ -4,7 +4,7 @@ import Foundation
 /// the Mac's chip, the game's setup, diagnostics and the end of its logs), with personal details taken
 /// out. The person reads it before anything leaves the Mac; nothing is sent automatically.
 public enum ProblemReport {
-    public static let issuesURL = URL(string: "https://github.com/seastwood/Nokcandu/issues/new")!
+    public static let issuesURL = URL(string: "https://github.com/seastwood/Nokcanlaunch/issues/new")!
 
     public static func machine() -> String {
         func sysctl(_ name: String) -> String {
@@ -21,7 +21,7 @@ public enum ProblemReport {
     public static func build(game: InstalledGame?, description: String, nokcanduVersion: String) -> String {
         var out = "### What happened\n\(description.isEmpty ? "(describe the problem)" : description)\n\n"
         out += "### Setup\n"
-        out += "- Nokcandu \(nokcanduVersion)\n- macOS \(ProcessInfo.processInfo.operatingSystemVersionString)\n- \(machine())\n"
+        out += "- Nokcanlaunch \(nokcanduVersion)\n- macOS \(ProcessInfo.processInfo.operatingSystemVersionString)\n- \(machine())\n"
         if let g = game {
             out += "- Game: \(g.name)\n- Engine: \(g.wineVersion ?? "none")\n"
             if g.native == nil { out += "- " + GameNotes.currentSetup(g).replacingOccurrences(of: "\n", with: "\n- ") + "\n" }
