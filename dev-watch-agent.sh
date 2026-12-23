@@ -1,5 +1,5 @@
 #!/bin/bash
-# Development helper run by launchd at login (io.github.seastwood.nokcandu.devwatch): same as dev-watch.command,
+# Development helper run by launchd at login (io.github.seastwood.nokcanlaunch.devwatch): same as dev-watch.command,
 # without a Terminal window. Output: build.log (each build), watch-agent.log (the watcher itself).
 cd "$(dirname "$0")"
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin"
