@@ -19,12 +19,12 @@ COMPILER = 'llvm-mingw-20261006-ucrt-macos-universal'
 ASSETS['compiler'] = ('mstorsjo/llvm-mingw', '20261006', COMPILER+'.tar.xz',
                       (ROOT/'Engine/winemac/checksums'/f'{COMPILER}.sha256').read_text().strip())
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--app', type=Path, default=ROOT/'build/Nokcandu.app')
+parser.add_argument('--app', type=Path, default=ROOT/'build/Nokcanlaunch.app')
 parser.add_argument('--runtime-contents', type=Path, action='append', help='Local validation only; CI downloads the pinned archives by default.')
 args = parser.parse_args()
 library = args.app.resolve()/'Contents/Resources/nokcandu-rawmouse.dylib'
 if not library.is_file():
-    parser.error('Build Nokcandu first.')
+    parser.error('Build Nokcanlaunch first (./build-app.sh).')
 
 def unpack(key, work):
     project, release, name, sha = ASSETS[key]

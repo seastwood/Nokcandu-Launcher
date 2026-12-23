@@ -1,5 +1,5 @@
 #!/bin/bash
-# Development helper: rebuilds Nokcandu whenever a ".rebuild" file appears in this folder.
+# Development helper: rebuilds Nokcanlaunch whenever a ".rebuild" file appears in this folder.
 # Close this Terminal window to stop it.
 cd "$(dirname "$0")"
 echo "Watching for rebuild requests in $(pwd)…"
@@ -11,7 +11,7 @@ while true; do
   fi
   if [ -e .relaunch ]; then
     rm -f .relaunch
-    pkill -x Nokcandu; sleep 1; open "$HOME/Applications/Nokcandu.app"
+    pkill -x Nokcanlaunch; sleep 1; open "$HOME/Applications/Nokcanlaunch.app"
   fi
   sleep 2
 done

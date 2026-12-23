@@ -8,7 +8,7 @@ The first version shipped the two proven recipes — **Worms Armageddon (disc)**
 ## Build
 
 ```
-./build-app.sh --test --install     # tests, build, copy to ~/Applications/Nokcandu.app
+./build-app.sh --test --install     # tests, build, copy to ~/Applications/Nokcanlaunch.app
 ```
 
 Needs Xcode or the Command Line Tools (Swift 5.9+), macOS 14+.
@@ -77,7 +77,16 @@ Downloading Wine engines (runtime cache is imported from a working app), checksu
 
 ## Releasing
 
-Run `Tools/release/release-check.sh` before tagging. It refuses (exit 1) unless VERSION has release notes, the tree is clean and pushed to origin/main, no other commit holds the tag, and every unit test, the build-script tests, a release build and the screen check (`Nokcandu --ui-check`) pass. On success it prints the `git tag` and `git push` commands; it never tags or pushes itself. The release workflow then builds and publishes from the tag.
+Run `Tools/release/release-check.sh` before tagging. It refuses (exit 1) unless VERSION has release notes, the tree is clean and pushed to origin/main, no other commit holds the tag, and every unit test, the build-script tests, a release build and the screen check (`Nokcanlaunch --ui-check`) pass. On success it prints the `git tag` and `git push` commands; it never tags or pushes itself. The release workflow then builds and publishes from the tag. A version with a suffix (`0.17.0-beta.1`) is published as a pre-release: it is listed on GitHub for testers, but the in-app updater and the Homebrew workflow skip it.
+
+Repository secrets this repository needs (separate from Nokcandu's; GitHub doesn't share secrets between repositories):
+
+| Secret | What |
+| --- | --- |
+| `NOKCANDU_SIGNING_P12`, `NOKCANDU_SIGNING_PASSWORD` | The self-made "Nokcandu Signing" identity from `scripts/make-signing-identity.sh` (base64 .p12 and its password). The release workflow refuses to publish without it or a Developer ID. Nokcanlaunch uses the same identity as Nokcandu. |
+| `HOMEBREW_TAP_TOKEN` | Optional: lets the Homebrew workflow write `Casks/nokcanlaunch.rb` to the tap after a full release (see `packaging/homebrew/README.md`). |
+
+Push a release tag when no other `xcode-27` run (Nokcandu or Nokcanlaunch CI) is queued; the `Runner retry` workflow re-runs CI or Release runs that GitHub dropped while waiting for a runner, up to attempt 3.
 
 ## Notarized releases (optional)
 

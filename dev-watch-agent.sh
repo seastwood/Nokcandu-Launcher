@@ -21,7 +21,7 @@ while true; do
   fi
   if [ -e .relaunch ]; then
     rm -f .relaunch
-    pkill -x Nokcandu; sleep 1; open "$HOME/Applications/Nokcandu.app"
+    pkill -x Nokcanlaunch; sleep 1; open "$HOME/Applications/Nokcanlaunch.app"
   fi
   sleep 2
 done

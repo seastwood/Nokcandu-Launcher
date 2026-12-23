@@ -24,7 +24,7 @@ You only need to do this once. Nokcanlaunch updates itself after that.
 
 Requirements: a Mac with Apple silicon (M1 or later), macOS 14 or newer.
 Windows games need Rosetta 2 and a downloaded Wine engine; the welcome screen sets them up.
-For controller profiles in your games, use Nokcanlaunch alongside Nokcanlaunch.
+For controller profiles in your games, use Nokcanlaunch alongside Nokcandu.
 
 Source code, help and updates: https://github.com/seastwood/Nokcanlaunch
 TXT
