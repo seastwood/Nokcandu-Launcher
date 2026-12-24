@@ -8,16 +8,15 @@
   <strong>A Windows and Mac game launcher for Apple silicon Macs, built on Wine.</strong>
 </p>
 
-<!-- While only beta releases exist, the download links and badge point at all releases. Once the first full release is out, point them back at /releases/latest and drop include_prereleases. -->
 <p align="center">
-  <a href="https://github.com/seastwood/Nokcanlaunch/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/seastwood/Nokcanlaunch?include_prereleases&label=download&color=e0a46b"></a>
+  <a href="https://github.com/seastwood/Nokcanlaunch/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/seastwood/Nokcanlaunch?label=download&color=e0a46b"></a>
   <a href="https://discord.gg/FDZMVgPD2S"><img alt="Discord" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a>
   <img alt="Apple silicon, macOS 14 or newer" src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20Apple%20silicon-555">
   <a href="LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-555"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/seastwood/Nokcanlaunch/releases"><strong>Download the latest release</strong></a> · <a href="https://discord.gg/FDZMVgPD2S">Discord</a> · <a href="docs/index.md">Docs</a>
+  <a href="https://github.com/seastwood/Nokcanlaunch/releases/latest"><strong>Download the latest release</strong></a> · <a href="https://discord.gg/FDZMVgPD2S">Discord</a> · <a href="docs/index.md">Docs</a>
 </p>
 
 <p align="center">
@@ -36,7 +35,7 @@ Nokcanlaunch used to be the Games part of [Nokcandu](https://github.com/seastwoo
 
 ## Install
 
-1. Download `Nokcanlaunch-<version>.dmg` from [Releases](https://github.com/seastwood/Nokcanlaunch/releases) and drag **Nokcanlaunch** into **Applications**, or, from the first full (non-beta) release on, install it with [Homebrew](https://brew.sh):
+1. Download `Nokcanlaunch-<version>.dmg` from the [latest release](https://github.com/seastwood/Nokcanlaunch/releases/latest) and drag **Nokcanlaunch** into **Applications**, or install it with [Homebrew](https://brew.sh):
 
    ```bash
    brew install --cask seastwood/tap/nokcanlaunch
