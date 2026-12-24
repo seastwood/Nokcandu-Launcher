@@ -44,7 +44,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
                                             withCompletionHandler completionHandler: @escaping () -> Void) {
         let id = response.notification.request.content.userInfo["game"] as? String
         Task { @MainActor in
-            NSApp.activate(ignoringOtherApps: true)
+            MainWindow.show()
             if let id { Notifier.shared.open?(id) }
             completionHandler()
         }

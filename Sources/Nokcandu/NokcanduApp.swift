@@ -17,9 +17,12 @@ struct NokcanduApp: App {
     }
 
     var body: some Scene {
+        // The app's own open-window action, so the Dock icon can reopen the window even if it was never shown.
+        let _ = MainWindow.remember(openWindow)
         WindowGroup("Nokcanlaunch", id: "library") {
             LibraryView()
                 .environmentObject(model)
+                .background(RememberOpenWindow())
                 .onOpenURL { url in model.openURL(url) }
                 // Links (nokcanlaunch://, nokcandu://, battlenet://) go to the open window instead of opening another one.
                 .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
@@ -51,7 +54,7 @@ struct NokcanduApp: App {
         MenuBarExtra(isInserted: $menuBarMenu) {
             MenuBarMenu().environmentObject(model)
         } label: {
-            MenuBarIcon()
+            MenuBarIcon().background(RememberOpenWindow())
         }
         Window("Game Installation", id: "installer") {
             InstallerView(m: model.installer).environmentObject(model)
@@ -68,11 +71,18 @@ struct NokcanduApp: App {
     }
 }
 
+/// Hands SwiftUI's open-window action to `MainWindow`, so the Dock icon can bring a closed window back.
+private struct RememberOpenWindow: View {
+    @Environment(\.openWindow) private var openWindow
+    var body: some View { Color.clear.onAppear { MainWindow.remember(openWindow) } }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Built as a plain SwiftPM executable: make sure it behaves like a normal foreground app.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+        MainWindow.startDockTracking()
         // `kill` (and tools that end apps with it) quits Nokcanlaunch like the Quit command does. A forced kill
         // can't be caught.
         for number in [SIGTERM, SIGINT] {
@@ -86,8 +96,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     private var quitSignals: [DispatchSourceSignal] = []
-    /// With the menu bar menu on, Nokcanlaunch keeps running after its window closes (the menu brings it back).
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !MenuBarSetting.on }
+    /// Closing the window doesn't quit: games, installs and downloads keep going, and the Dock icon (or the menu
+    /// bar menu, when it's on) brings the window back.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    /// Clicking the Dock icon, or opening Nokcanlaunch again from Spotlight or Finder. AppKit's own check counts
+    /// the menu bar item as an open window, so it never brought the closed window back.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        MainActor.assumeIsolated { MainWindow.reopen() }
+    }
 }
 
 struct LibraryView: View {

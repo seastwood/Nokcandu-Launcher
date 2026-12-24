@@ -4,7 +4,6 @@ import NokcanduCore
 /// The menu bar menu: what's running (with Quit), recent games (with Play), and the way back to the library.
 struct MenuBarMenu: View {
     @EnvironmentObject var model: AppModel
-    @Environment(\.openWindow) private var openWindow
 
     var running: [InstalledGame] { model.games.filter { model.isRunning($0) }.sorted { $0.name < $1.name } }
     var recent: [InstalledGame] {
@@ -36,10 +35,7 @@ struct MenuBarMenu: View {
         Button("Quit Nokcanlaunch") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 
-    func show() {
-        NSApp.activate(ignoringOtherApps: true)
-        if !NSApp.windows.contains(where: { $0.isVisible && $0.title == "Nokcanlaunch" }) { openWindow(id: "library") }
-    }
+    func show() { MainWindow.show() }
 }
 
 enum MenuBarSetting {

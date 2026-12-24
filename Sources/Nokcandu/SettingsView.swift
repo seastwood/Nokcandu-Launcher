@@ -50,7 +50,7 @@ struct GeneralSettings: View {
             }
             Section("Menu bar") {
                 Toggle("Show Nokcanlaunch in the menu bar", isOn: Binding(get: { MenuBarSetting.on }, set: { UserDefaults.standard.set($0, forKey: MenuBarSetting.key); model.objectWillChange.send() }))
-                Text("Quick access to Nokcanlaunch and active features. Nokcanlaunch keeps running in the menu bar when you close its window.")
+                Text("Quick access to Nokcanlaunch and active features. Closing Nokcanlaunch's window keeps it running: in the menu bar when this is on, in the Dock when it's off. Choose Quit to end it.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if model.gamesEnabled {
