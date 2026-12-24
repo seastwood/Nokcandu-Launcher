@@ -706,9 +706,9 @@ struct OfflineGameRow: View {
 }
 
 
-/// Nokcandu's menu-bar icon: the app icon's cornu and controller in their own colours (as the app icon without its
-/// tile, 36 px tall for Retina), shown at 18 pt. Not a template, so macOS doesn't tint it. Falls back to a controller
-/// symbol.
+/// Nokcanlaunch's menu-bar icon: the app icon's cornu, controller and play mark in their own colours (the app icon
+/// without its tile, 36 px tall for Retina, from Tools/dev/render-icons.swift), shown at 18 pt. Not a template, so
+/// macOS doesn't tint it. Falls back to a controller symbol.
 struct MenuBarIcon: View {
     private static let image: NSImage? = Bundle.main.url(forResource: "MenuBarIcon", withExtension: "png").flatMap { NSImage(contentsOf: $0) }.map {
         $0.isTemplate = false

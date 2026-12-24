@@ -73,7 +73,7 @@ Downloading Wine engines (runtime cache is imported from a working app), checksu
 - `Sources/NokcanduCore` — recipes, library, launcher, display controller, diagnostics, change journal, runtime manager, install executor + Zero Hour stages, VDF parser
 - `Sources/Nokcandu` — SwiftUI app
 - `Sources/NokcanduScreenSize` — prints the scaled desktop size (installed as each game's `Resources/screen-size`)
-- `Resources` — kit helpers (`refresh-generals-launcher.py`, `build-icu-adapter.py`), launcher template, icon
+- `Resources` — kit helpers (`refresh-generals-launcher.py`, `build-icu-adapter.py`), launcher template, icons (`AppIcon.svg` is the source; `swift Tools/dev/render-icons.swift` re-renders the PNGs from it)
 
 ## Releasing
 
