@@ -514,3 +514,24 @@ Nokcanlaunch shipped Nokcandu's icon unchanged, so the two apps could not be tol
 ## Closing the window: keep running, reopen from the Dock (December 24, 2026)
 
 Nokcandu GitHub issue 25 applies to Nokcanlaunch too, because the app code is shared. With the menu bar icon on, the Dock icon stayed after the window closed, and clicking it, or opening the app from Spotlight, did nothing. With the menu bar icon off, closing the window quit the app. Fix: `MainWindow.swift` (app target). `applicationShouldTerminateAfterLastWindowClosed` returns `false`, and `applicationShouldHandleReopen` brings the main window back when no window is on screen, un-minimizing it or opening a new one through the App struct's own `OpenWindowAction`, which is remembered in `body`. The menu bar's Open command and notification clicks use the same `MainWindow.show()`. A window counts when it is visible or minimized, can become main and is not an `NSPanel`; the menu bar item's windows do not count. In menu-bar mode the Dock icon is hidden (`.accessory`) only when a window closes and none still counts, and shown again when a window opens. The details, the evidence from a test app and the limits are in Nokcandu's `docs/engineering-learnings.md` ("Closing the window"). Scope: every user. Migration: none. Undo: install the previous release.
+
+## A fix added to the notes of an already published version (December 24, 2026)
+
+Nokcanlaunch 0.17.1 was published from d0b58a1; the issue 25 fix and its release note landed afterwards, so the
+release had to be deleted, its tag moved and the DMG rebuilt (details in
+[the launcher split record](investigations/launcher-split-2026-12-23.md#0171-release-december-24-2026)). Before
+adding a change to `release-notes/v<version>.md`, check `gh release view v<version>`: if that version is published,
+put the note in the next version instead, unless the release can still be rebuilt before anyone installs it. When
+Nokcandu and Nokcanlaunch are released together, publish Nokcanlaunch first, since Nokcandu's notes link to it. Scope: releases. Migration: none; anyone with the
+first 0.17.1 DMG should reinstall 0.17.1 or take the next release. Undo: not applicable.
+
+## Homebrew cask description must not name the platform (December 24, 2026)
+
+The Homebrew job after the 0.17.1 release failed at `brew style`: rule `Cask/Desc` rejects a description that names
+the platform ("Mac"), so the cask was never installed, tested or written. `packaging/homebrew/nokcanlaunch.rb.in` now reads
+"Game installer and launcher with Wine support"; `brew style` and `brew audit --online --strict` pass
+with it against the published 0.17.1 DMG on a test Mac. Nokcandu's cask description already passed. Writing the cask
+to the tap also needs the `HOMEBREW_TAP_TOKEN` secret, which this repository did not have at the 0.17.1 release, so
+`brew install --cask seastwood/tap/nokcanlaunch` does not work until this template change is on `main`, the secret is added and the Homebrew
+workflow is run by hand with "Write the cask to the tap" ticked. Scope: Homebrew users. Migration: none. Undo: revert the
+description.
