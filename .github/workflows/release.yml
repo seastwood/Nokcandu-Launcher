@@ -1,6 +1,6 @@
 name: Release
 # Push a tag like v0.9.0 (matching the VERSION file) to build the DMG and publish a GitHub Release.
-# Nokcanlaunch's built-in updater picks up the newest non-draft release and its .dmg asset.
+# Nokcanlaunch's built-in updater picks up the newest full release (not drafts or pre-releases) and its .dmg asset.
 on:
   workflow_dispatch:
   push:
