@@ -535,3 +535,7 @@ to the tap also needs the `HOMEBREW_TAP_TOKEN` secret, which this repository did
 `brew install --cask seastwood/tap/nokcanlaunch` does not work until this template change is on `main`, the secret is added and the Homebrew
 workflow is run by hand with "Write the cask to the tap" ticked. Scope: Homebrew users. Migration: none. Undo: revert the
 description.
+
+## Homebrew cask audit needs a GitHub token (December 24, 2026)
+
+Nokcandu's `v0.17.2` cask test failed at `brew audit --cask --online --strict` with "API rate limit exceeded … (60 limit)": without a token, the online audit's GitHub API requests are anonymous and share the hosted runner IP address's hourly limit with other jobs. The Homebrew workflow's test step now sets `HOMEBREW_GITHUB_API_TOKEN` to the workflow's read-only `github.token`, as Nokcandu's does. Details in Nokcandu's `docs/engineering-learnings.md` ("Homebrew cask audit"). Scope: the Homebrew workflow only. Undo: remove the variable.
