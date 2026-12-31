@@ -15,7 +15,7 @@ enum EACompatibility {
             let current = try Hashing.sha256(file: target)
             if current == want { return }
             guard (try? String(contentsOf: stamp, encoding: .utf8)) == current else {
-                throw NokError("EA's compatibility helper was changed outside Nokcanlaunch. Your copy was kept.")
+                throw NokError("EA's compatibility helper was changed outside Nokcandu-Launcher. Your copy was kept.")
             }
         }
         try Data(contentsOf: source).write(to: target, options: .atomic)

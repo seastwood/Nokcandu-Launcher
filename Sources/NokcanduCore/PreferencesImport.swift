@@ -1,14 +1,14 @@
 import Foundation
 
-/// Nokcanlaunch has its own bundle identifier, so macOS gives it a fresh, empty preferences domain. On its first
+/// Nokcandu-Launcher has its own bundle identifier, so macOS gives it a fresh, empty preferences domain. On its first
 /// launch it copies the game settings someone already chose in Nokcandu 0.16 (the same app before the split), so
-/// sort order, categories, favourites, the default engine and the like carry over. It only adds what Nokcanlaunch
+/// sort order, categories, favourites, the default engine and the like carry over. It only adds what Nokcandu-Launcher
 /// hasn't set itself, never changes Nokcandu's own preferences, and runs once.
 public enum PreferencesImport {
     public static let nokcanduDomain = "io.github.seastwood.nokcandu"
     public static let doneKey = "preferencesImportedFromNokcandu.v1"
 
-    /// Nokcandu's choices that don't describe Nokcanlaunch: its sections and tabs, its update and What's New state.
+    /// Nokcandu's choices that don't describe Nokcandu-Launcher: its sections and tabs, its update and What's New state.
     static let skipped: Set<String> = [
         AppFeatures.defaultsKey, "sidebarTab", "settingsTab", "whatsNewSeen", "welcomeDone",
         "availableAppUpdate.v1", "lastAppUpdateCheck",

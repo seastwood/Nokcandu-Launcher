@@ -32,7 +32,7 @@ public enum NativeIPXNetworking {
 
     static func plannedFiles(for g: InstalledGame) throws -> [URL: Data] {
         guard supports(g), let module = module(for: g), let root = resource,
-              let exe = CompatibilityFixes.managedProgram(g) else { throw NokError("Native IPX requires a private 32-bit game with the supported Wine 11 engine and Nokcanlaunch's packet module.") }
+              let exe = CompatibilityFixes.managedProgram(g) else { throw NokError("Native IPX requires a private 32-bit game with the supported Wine 11 engine and Nokcandu-Launcher's packet module.") }
         let game = exe.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL
         let base = CompatibilityFixes.journal(.ipxNetworking, g)
         let native = CompatibilityFixes.journal(.nativeIPXNetworking, g)
@@ -50,7 +50,7 @@ public enum NativeIPXNetworking {
             let source = module.appendingPathComponent(member), data = try Data(contentsOf: source)
             let sha = Hashing.sha256(data: data)
             guard manifest.split(separator: "\n").contains(where: { $0.split(whereSeparator: \.isWhitespace).map(String.init) == [sha, member] }) else {
-                throw NokError("Nokcanlaunch's packet module did not match its bundled fingerprint.")
+                throw NokError("Nokcandu-Launcher's packet module did not match its bundled fingerprint.")
             }
             if member.hasPrefix("i386") {
                 guard PEFile.parse(data)?.is64 == false else { throw NokError("The packet module has the wrong architecture.") }
@@ -149,7 +149,7 @@ public enum NativeIPXNetworking {
               let manifest = try? String(contentsOf: helper.deletingLastPathComponent().appendingPathComponent("SHA256SUMS"), encoding: .utf8),
               let sha = try? Hashing.sha256(file: helper),
               manifest.split(separator: "\n").contains(where: { $0.split(whereSeparator: \.isWhitespace).map(String.init) == [sha, "adapter-info.exe"] }) else {
-            throw NokError("The bundled IPX adapter reader is missing or changed. Update Nokcanlaunch before choosing a LAN connection.")
+            throw NokError("The bundled IPX adapter reader is missing or changed. Update Nokcandu-Launcher before choosing a LAN connection.")
         }
         let result = try Shell.run(g.support.appendingPathComponent("wine/bin/wine").path, [helper.path], env: WineTools.environment(contents: g.contents), timeout: 30)
         guard result.ok else { throw NokError("Couldn't read the game's LAN adapter identities. Existing settings were preserved.") }

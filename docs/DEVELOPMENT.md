@@ -2,7 +2,7 @@
 
 For current troubleshooting conclusions and implementation knowledge, start with the [documentation index](index.md). The milestone sections below retain historical development context; they are not a complete current feature inventory.
 
-Nokcanlaunch is the game launcher split from Nokcandu in December 2026 (see [separation from Nokcandu](separation-from-nokcandu.md)). Nokcandu began as a small Mac app that turned owned Windows games into normal Mac apps using tested, reviewed Wine recipes.
+Nokcandu-Launcher is the game launcher split from Nokcandu in December 2026 (see [separation from Nokcandu](separation-from-nokcandu.md)). Nokcandu began as a small Mac app that turned owned Windows games into normal Mac apps using tested, reviewed Wine recipes.
 The first version shipped the two proven recipes — **Worms Armageddon (disc)** and **Generals Zero Hour (Steam + GeneralsOnline)**.
 
 ## Build
@@ -83,10 +83,10 @@ Repository secrets this repository needs (separate from Nokcandu's; GitHub doesn
 
 | Secret | What |
 | --- | --- |
-| `NOKCANDU_SIGNING_P12`, `NOKCANDU_SIGNING_PASSWORD` | The self-made "Nokcandu Signing" identity from `scripts/make-signing-identity.sh` (base64 .p12 and its password). The release workflow refuses to publish without it or a Developer ID. Nokcanlaunch uses the same identity as Nokcandu. |
-| `HOMEBREW_TAP_TOKEN` | Optional: lets the Homebrew workflow write `Casks/nokcanlaunch.rb` to the tap after a full release (see `packaging/homebrew/README.md`). |
+| `NOKCANDU_SIGNING_P12`, `NOKCANDU_SIGNING_PASSWORD` | The self-made "Nokcandu Signing" identity from `scripts/make-signing-identity.sh` (base64 .p12 and its password). The release workflow refuses to publish without it or a Developer ID. Nokcandu-Launcher uses the same identity as Nokcandu. |
+| `HOMEBREW_TAP_TOKEN` | Optional: lets the Homebrew workflow write `Casks/nokcandu-launcher.rb` to the tap after a full release (see `packaging/homebrew/README.md`). |
 
-Push a release tag when no other `xcode-27` run (Nokcandu or Nokcanlaunch CI) is queued; the `Runner retry` workflow re-runs CI or Release runs that GitHub dropped while waiting for a runner, up to attempt 3.
+Push a release tag when no other `xcode-27` run (Nokcandu or Nokcandu-Launcher CI) is queued; the `Runner retry` workflow re-runs CI or Release runs that GitHub dropped while waiting for a runner, up to attempt 3.
 
 ## Notarized releases (optional)
 

@@ -53,9 +53,9 @@ public enum AppSigner {
         switch verdict(current: certificate(of: current), update: certificate(of: update)) {
         case .sameSigner, .developmentBuild: return
         case .unsigned:
-            throw NokError("This update isn't signed by Nokcanlaunch's signer (it names no signer at all), so it wasn't installed. If you trust it, download it from the Releases page and replace the app yourself.")
+            throw NokError("This update isn't signed by Nokcandu-Launcher's signer (it names no signer at all), so it wasn't installed. If you trust it, download it from the Releases page and replace the app yourself.")
         case .differentSigner:
-            throw NokError("This update is signed by someone other than the signer of the Nokcanlaunch you're running, so it wasn't installed. If Nokcanlaunch announced a change of signing, download the new version from the Releases page and replace the app yourself.")
+            throw NokError("This update is signed by someone other than the signer of the Nokcandu-Launcher you're running, so it wasn't installed. If Nokcandu-Launcher announced a change of signing, download the new version from the Releases page and replace the app yourself.")
         }
     }
 }

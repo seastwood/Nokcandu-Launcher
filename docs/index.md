@@ -1,4 +1,4 @@
-# Nokcanlaunch documentation
+# Nokcandu-Launcher documentation
 
 The [README](../README.md) introduces the app. This folder holds design notes, implementation references and the engineering record behind them.
 
@@ -16,6 +16,7 @@ The [README](../README.md) introduces the app. This folder holds design notes, i
 | --- | --- |
 | [Launcher connection](launcher-connection.md) | The helper side of the file/socket protocol through which Nokcandu's controller profiles reach games: what the helper reads and offers, and how to change it compatibly |
 | [Separation from Nokcandu](separation-from-nokcandu.md) | What moved here in 0.17, the new app name and bundle identifier, the kept data folder, the one-time preferences copy and Undo |
+| [Rename to Nokcandu-Launcher](rename-to-nokcandu-launcher.md) | What the 0.17.2 rename changed, the identifiers kept for existing installations, and how older copies still update |
 | [Launcher notes](launcher-notes.md) | Optional compatibility fixes, display controls, profiles and storage |
 
 ## Plans and proposals

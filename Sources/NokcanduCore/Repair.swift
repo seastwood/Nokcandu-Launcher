@@ -186,7 +186,7 @@ public enum Repair {
                         if fm.fileExists(atPath: dst.path) { try SystemIntegration.trash(dst) }
                         try fm.cloneItem(at: src.appendingPathComponent(c), to: dst)
                     }
-                    add("Game engine", .fixed, "Restored \(u.engine) from Nokcanlaunch's verified copy (old files are in the Trash).")
+                    add("Game engine", .fixed, "Restored \(u.engine) from Nokcandu-Launcher's verified copy (old files are in the Trash).")
                 } catch { add("Game engine", .failed, error.localizedDescription) }
             } else if let spec = g.recipe?.runtime, RuntimeManager.isCached(spec) {
                 do {
@@ -195,10 +195,10 @@ public enum Repair {
                         if fm.fileExists(atPath: u.path) { try SystemIntegration.trash(u) }
                     }
                     try RuntimeManager.install(spec, into: g.contents)
-                    add("Game engine", .fixed, "Restored the tested Wine engine and graphics files from Nokcanlaunch's verified copy (old files are in the Trash).")
+                    add("Game engine", .fixed, "Restored the tested Wine engine and graphics files from Nokcandu-Launcher's verified copy (old files are in the Trash).")
                 } catch { add("Game engine", .failed, error.localizedDescription) }
             } else {
-                add("Game engine", .failed, "Engine files are missing or changed, and Nokcanlaunch has no verified copy to restore from.")
+                add("Game engine", .failed, "Engine files are missing or changed, and Nokcandu-Launcher has no verified copy to restore from.")
             }
         } else {
             add("Game engine", .ok, engineUpdate.map { "\($0.engine) (updated by you) is intact." } ?? "Wine engine and graphics files match.")
@@ -215,7 +215,7 @@ public enum Repair {
             try GameMicrophone.refreshPolicies(related.contains(where: { $0.id == game.id }) ? related : related + [game])
             try AppPrivacy.prepare(game, games: related)
             return [RepairStep(title: "Audio and input helper", outcome: changed ? .fixed : .ok,
-                detail: changed ? "Restored and verified Nokcanlaunch's current shared helper. To activate server-level fixes, quit this game through Nokcanlaunch and reopen it. For shared Steam/Battle.net games, quit their launcher through Nokcanlaunch too." : "Matches this Nokcanlaunch build; saved per-game microphone policies refreshed.")]
+                detail: changed ? "Restored and verified Nokcandu-Launcher's current shared helper. To activate server-level fixes, quit this game through Nokcandu-Launcher and reopen it. For shared Steam/Battle.net games, quit their launcher through Nokcandu-Launcher too." : "Matches this Nokcandu-Launcher build; saved per-game microphone policies refreshed.")]
         } catch { return [RepairStep(title: "Audio and input helper", outcome: .failed, detail: error.localizedDescription)] }
     }
 
@@ -286,7 +286,7 @@ public enum Repair {
             out.append(RepairStep(title: "Game settings folder", outcome: .ok, detail: "\(spec.title) has what the game needs."))
         } else {
             var d: [String] = []
-            if !restored.isEmpty { d.append("Restored from Nokcanlaunch's backup: \(restored.joined(separator: ", ")).") }
+            if !restored.isEmpty { d.append("Restored from Nokcandu-Launcher's backup: \(restored.joined(separator: ", ")).") }
             if !created.isEmpty { d.append("Recreated with tested defaults: \(created.joined(separator: ", ")).") }
             d.append("Replays and custom maps can't be recreated — check the Trash if they were deleted.")
             out.append(RepairStep(title: "Game settings folder", outcome: .fixed, detail: d.joined(separator: " ")))
@@ -320,7 +320,7 @@ public enum Repair {
                 return [RepairStep(title: "Launcher", outcome: .skipped, detail: "Unrecognized launcher changes were preserved.")]
             case .missing:
                 guard let template = NokPaths.bundledResource("generals-launcher"), let data = try? Data(contentsOf: template) else {
-                    return [RepairStep(title: "Launcher", outcome: .failed, detail: "Nokcanlaunch's launcher template is missing.")]
+                    return [RepairStep(title: "Launcher", outcome: .failed, detail: "Nokcandu-Launcher's launcher template is missing.")]
                 }
                 do {
                     try ChangeJournal(scope: g.journalScope).write(data, to: url, reason: "Repair: tested launcher")

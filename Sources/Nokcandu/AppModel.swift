@@ -142,7 +142,7 @@ final class AppModel: ObservableObject {
         if let crash = NokcanduCrashReports.checkAtLaunch() {
             let when = crash.date.formatted(date: .abbreviated, time: .shortened)
             let more = crash.count > 1 ? " (\(crash.count) times since the last launch)" : ""
-            remember("Nokcanlaunch quit unexpectedly on \(when)\(more). macOS kept a report: ~/Library/Logs/DiagnosticReports/\(crash.url.lastPathComponent). Attach it when you report the problem.", isError: true)
+            remember("Nokcandu-Launcher quit unexpectedly on \(when)\(more). macOS kept a report: ~/Library/Logs/DiagnosticReports/\(crash.url.lastPathComponent). Attach it when you report the problem.", isError: true)
         }
         refresh()
         installer.onLibraryReady = { [weak self] in self?.refresh() }
@@ -156,7 +156,7 @@ final class AppModel: ObservableObject {
         }
         let replacementFailure = AppRollback.root.appendingPathComponent("last-failure.txt")
         if let text = try? String(contentsOf: replacementFailure, encoding: .utf8) {
-            fail(NokError("Nokcanlaunch version change: " + text))
+            fail(NokError("Nokcandu-Launcher version change: " + text))
             try? FileManager.default.removeItem(at: replacementFailure)
         }
         let lastAppCheck = UserDefaults.standard.object(forKey: "lastAppUpdateCheck") as? Date ?? .distantPast
@@ -436,7 +436,7 @@ final class AppModel: ObservableObject {
                 let names = result.added.map { $0.deletingPathExtension().lastPathComponent }
                 let text = names.count <= 3 ? "Added \(ListFormatter.localizedString(byJoining: names)) to your game list." : "Added \(names.count) installed store games to your game list."
                 say(text, game: names.count == 1 ? result.added[0].path : nil)
-                Notifier.post(title: names.count == 1 ? "\(names[0]) is ready to play" : "New games in Nokcanlaunch", body: text, gameID: names.count == 1 ? result.added[0].path : nil)
+                Notifier.post(title: names.count == 1 ? "\(names[0]) is ready to play" : "New games in Nokcandu-Launcher", body: text, gameID: names.count == 1 ? result.added[0].path : nil)
             }
             if !result.errors.isEmpty, result.errors != lastStoreDiscoveryErrors {
                 fail(NokError(result.errors.joined(separator: "\n")))
@@ -1061,7 +1061,7 @@ final class AppModel: ObservableObject {
         if !GameFolders.holdsApps(folder) { moveFiles(g, to: folder); return }
         if let b = GameMover.blocker(g) { fail(NokError(b)); return }
         moving.insert(g.id)
-        say("Moving \(g.name) to \(GameFolders.volumeName(folder))… You can keep using Nokcanlaunch.")
+        say("Moving \(g.name) to \(GameFolders.volumeName(folder))… You can keep using Nokcandu-Launcher.")
         Task {
             let r = await Task.detached(priority: .userInitiated) { Result { try GameMover.move(g, to: folder) } }.value
             moving.remove(g.id)
@@ -1080,7 +1080,7 @@ final class AppModel: ObservableObject {
     func moveFiles(_ g: InstalledGame, to folder: URL?) {
         if let b = GameMover.filesBlocker(g) { fail(NokError(b)); return }
         moving.insert(g.id)
-        say(folder.map { "Moving \(g.name)'s files to \(GameFolders.volumeName($0))… You can keep using Nokcanlaunch." }
+        say(folder.map { "Moving \(g.name)'s files to \(GameFolders.volumeName($0))… You can keep using Nokcandu-Launcher." }
             ?? "Bringing \(g.name)'s files back to this Mac…")
         Task {
             let r = await Task.detached(priority: .userInitiated) { Result { try GameMover.moveFiles(g, to: folder) } }.value
@@ -1117,8 +1117,8 @@ final class AppModel: ObservableObject {
         panel.canChooseFiles = true; panel.canChooseDirectories = false
         panel.allowedContentTypes = [.application]
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add to Nokcanlaunch"
-        panel.message = "Choose a Mac game app. Nokcanlaunch just opens it — the app isn't changed or moved."
+        panel.prompt = "Add to Nokcandu-Launcher"
+        panel.message = "Choose a Mac game app. Nokcandu-Launcher just opens it — the app isn't changed or moved."
         guard panel.runModal() == .OK, let u = panel.url else { return }
         do {
             let n = try NativeGames.add(u)
@@ -1228,15 +1228,15 @@ final class AppModel: ObservableObject {
     func reviewVolumeConflict(_ c: GamesVolumeConflict) {
         let alert = NSAlert()
         alert.messageText = "Another login item also opens \(c.imageNames)"
-        alert.informativeText = "\(c.label) (\(c.file.path.replacingOccurrences(of: NokPaths.home.path, with: "~"))) opens the same games volume Nokcanlaunch opens. When both run at login, the volume can end up closed and its games show “Connect … to play”.\n\n"
-            + (c.canTurnOff ? "Turn Off stops it and renames its file to end in “\(AutoMount.turnedOffSuffix)”. Rename it back to restore it. Nokcanlaunch keeps opening the volume by itself."
+        alert.informativeText = "\(c.label) (\(c.file.path.replacingOccurrences(of: NokPaths.home.path, with: "~"))) opens the same games volume Nokcandu-Launcher opens. When both run at login, the volume can end up closed and its games show “Connect … to play”.\n\n"
+            + (c.canTurnOff ? "Turn Off stops it and renames its file to end in “\(AutoMount.turnedOffSuffix)”. Rename it back to restore it. Nokcandu-Launcher keeps opening the volume by itself."
                             : "It's installed for all users, so removing it needs an administrator: delete that file, then restart.")
         if c.canTurnOff { alert.addButton(withTitle: "Turn Off") }
         alert.addButton(withTitle: c.canTurnOff ? "Keep It" : "OK")
         alert.addButton(withTitle: "Show in Finder")
         let answer = alert.runModal()
         if c.canTurnOff && answer == .alertFirstButtonReturn {
-            do { try AutoMount.turnOff(c); say("Turned off \(c.label). Nokcanlaunch opens \(c.imageNames) by itself.") }
+            do { try AutoMount.turnOff(c); say("Turned off \(c.label). Nokcandu-Launcher opens \(c.imageNames) by itself.") }
             catch { banner = Banner(text: error.localizedDescription, isError: true); remember(error.localizedDescription, isError: true) }
             Task { await checkVolumeConflicts() }
         } else if answer == (c.canTurnOff ? .alertThirdButtonReturn : .alertSecondButtonReturn) {

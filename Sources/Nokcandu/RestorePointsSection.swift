@@ -21,7 +21,7 @@ struct RestorePointsSection: View {
     var info: String {
         shared
             ? "\(game.name) runs inside \(hostName), so its restore points cover \(hostName) and every game in it. Restore puts the whole app back as it was."
-            : "Nokcanlaunch takes one automatically before fixes, recommended setups and engine changes (the newest \(RestorePoints.keepAutomatic) are kept). They use almost no space until the game changes. Game files on another drive aren't included."
+            : "Nokcandu-Launcher takes one automatically before fixes, recommended setups and engine changes (the newest \(RestorePoints.keepAutomatic) are kept). They use almost no space until the game changes. Game files on another drive aren't included."
     }
 
     var body: some View {

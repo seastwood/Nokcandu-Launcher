@@ -125,7 +125,7 @@ struct GameDetailView: View {
         }
         if let message = model.helperActivation[game.id]?.message {
             items.append(AttentionItem(id: "helper", view: AnyView(
-                NoticeCard(symbol: "exclamationmark.triangle", tint: .orange, title: "Nokcanlaunch's helper isn't active for \(game.name)", detail: message) { EmptyView() })))
+                NoticeCard(symbol: "exclamationmark.triangle", tint: .orange, title: "Nokcandu-Launcher's helper isn't active for \(game.name)", detail: message) { EmptyView() })))
         }
         if model.statusUnavailable {
             items.append(AttentionItem(id: "status", view: AnyView(
@@ -255,12 +255,12 @@ struct GameDetailView: View {
         .confirmationDialog("Reset \(game.name) to its recommended setup?", isPresented: $confirmResetAll) {
             Button("Reset to Recommended", role: .destructive, action: resetToRecommended)
         } message: {
-            Text((RestorePoints.automaticChosen ? "Takes a restore point, undoes" : "Undoes") + " every fix Nokcanlaunch installed, and applies the recommended setup again (including suggestions you chose Not Now for). Saves, game files and the game's own options aren't touched." + (RestorePoints.automaticChosen ? " Restore Points brings your current settings back." : ""))
+            Text((RestorePoints.automaticChosen ? "Takes a restore point, undoes" : "Undoes") + " every fix Nokcandu-Launcher installed, and applies the recommended setup again (including suggestions you chose Not Now for). Saves, game files and the game's own options aren't touched." + (RestorePoints.automaticChosen ? " Restore Points brings your current settings back." : ""))
         }
         .confirmationDialog("Reset \(game.name)'s screen settings?", isPresented: $confirmReset) {
             Button("Reset", role: .destructive, action: reset)
         } message: {
-            Text("Undoes every screen change Nokcanlaunch made and returns to Fullscreen. Saves, replays, maps, and your other options are not touched.")
+            Text("Undoes every screen change Nokcandu-Launcher made and returns to Fullscreen. Saves, replays, maps, and your other options are not touched.")
         }
     }
 
@@ -391,7 +391,7 @@ struct GameDetailView: View {
                 if let r = game.recipe {
                     Text(r.edition).foregroundStyle(.secondary)
                 } else {
-                    Text("Not set up by a Nokcanlaunch recipe — Play still works.").foregroundStyle(.secondary)
+                    Text("Not set up by a Nokcandu-Launcher recipe — Play still works.").foregroundStyle(.secondary)
                 }
                 GameStorageSummary(game: game)
                 HStack(spacing: 10) {
@@ -451,7 +451,7 @@ struct GameDetailView: View {
                          : "A \(game.recipe?.display?.recoveryWindow.description ?? "1280 × 800") window — use this if the screen ever looks wrong.")
                         .font(.callout).foregroundStyle(.secondary)
                     if d.launcher == .unrecognized {
-                        Label("The game's launcher was changed outside Nokcanlaunch, so display settings are locked. See Diagnostics.", systemImage: "lock.fill")
+                        Label("The game's launcher was changed outside Nokcandu-Launcher, so display settings are locked. See Diagnostics.", systemImage: "lock.fill")
                             .font(.callout).foregroundStyle(.orange)
                     } else if !d.consistent {
                         Label("Game settings don't fully match this mode yet; they'll be corrected the next time you press Play here.", systemImage: "info.circle")
@@ -697,7 +697,7 @@ struct NativeGameDetail: View {
                 GroupBox {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(game.appURL.path).font(.callout).textSelection(.enabled)
-                        Text("On " + Storage.driveName(game.appURL) + ". Nokcanlaunch only opens this app; its settings live in the game itself. Graphics, mouse, key and Wine settings don't apply to Mac games; Nokcandu's controller profiles do.")
+                        Text("On " + Storage.driveName(game.appURL) + ". Nokcandu-Launcher only opens this app; its settings live in the game itself. Graphics, mouse, key and Wine settings don't apply to Mac games; Nokcandu's controller profiles do.")
                             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(6).frame(maxWidth: .infinity, alignment: .leading)
@@ -705,8 +705,8 @@ struct NativeGameDetail: View {
                 GroupBox {
                     HStack(alignment: .top) {
                         Text(native.installFolder != nil
-                             ? "Remove from Nokcanlaunch, or also move the downloaded game to the Trash."
-                             : "Removes it from Nokcanlaunch's list. The app itself isn't touched.")
+                             ? "Remove from Nokcandu-Launcher, or also move the downloaded game to the Trash."
+                             : "Removes it from Nokcandu-Launcher's list. The app itself isn't touched.")
                             .font(.caption).foregroundStyle(.secondary)
                         Spacer()
                         Button("Remove…", role: .destructive) { confirmRemove = true }
@@ -719,7 +719,7 @@ struct NativeGameDetail: View {
             .frame(maxWidth: .infinity)
         }
         .confirmationDialog("Remove \(game.name)?", isPresented: $confirmRemove) {
-            Button("Remove from Nokcanlaunch") { remove(trash: false) }
+            Button("Remove from Nokcandu-Launcher") { remove(trash: false) }
             if let f = native.installFolder {
                 Button("Remove and Move Game to Trash", role: .destructive) { _ = f; remove(trash: true) }
             }
@@ -732,7 +732,7 @@ struct NativeGameDetail: View {
         if trash, let f = native.installFolder { try? FileManager.default.trashItem(at: URL(fileURLWithPath: f), resultingItemURL: nil) }
         model.selection = nil
         model.refresh()
-        model.say(trash ? "\(game.name) moved to the Trash." : "Removed \(game.name) from Nokcanlaunch.")
+        model.say(trash ? "\(game.name) moved to the Trash." : "Removed \(game.name) from Nokcandu-Launcher.")
     }
 }
 
@@ -875,16 +875,16 @@ struct OriginalFolderSection: View {
     @State private var protected = true
 
     var body: some View {
-        SettingsSection(title: "Your Folder", info: "This game runs from your own folder instead of a copy, so nothing was copied and no extra space is used. With “Keep my folder unchanged” on, Nokcanlaunch won't put fixes or settings into it, and after each session it tells you if the game itself changed files there (many games save settings beside their program).") {
+        SettingsSection(title: "Your Folder", info: "This game runs from your own folder instead of a copy, so nothing was copied and no extra space is used. With “Keep my folder unchanged” on, Nokcandu-Launcher won't put fixes or settings into it, and after each session it tells you if the game itself changed files there (many games save settings beside their program).") {
             SettingRow(title: "Folder") {
                 Text(folder.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")).foregroundStyle(.secondary)
                     .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
                 Button("Show") { model.reveal(folder) }.buttonStyle(.link)
             }
             SettingToggle(title: "Keep my folder unchanged",
-                          info: "On: fixes that would put files in this folder are refused, and changes the game makes are reported after it quits. Off: Nokcanlaunch can change files here like in a copy (fixes keep their own Undo).",
+                          info: "On: fixes that would put files in this folder are refused, and changes the game makes are reported after it quits. Off: Nokcandu-Launcher can change files here like in a copy (fixes keep their own Undo).",
                           isOn: Binding(get: { protected }, set: { on in protected = on; OriginalFiles.setAllowChanges(!on, for: game) }))
-            SettingNote("Removing the game from Nokcanlaunch leaves this folder where it is.")
+            SettingNote("Removing the game from Nokcandu-Launcher leaves this folder where it is.")
         }
         .onAppear { protected = OriginalFiles.isProtected(game) }
     }

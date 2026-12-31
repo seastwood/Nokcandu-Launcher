@@ -319,7 +319,7 @@ public enum SpaceSaver {
         }
         for g in GhostApps.find(library: library) {
             out.append(Suggestion(kind: .ghostApp, title: "Leftover \(g.lastPathComponent)",
-                                  detail: "An empty app folder left behind when the game moved. It isn't a game; it can make Nokcanlaunch think an install is unfinished.",
+                                  detail: "An empty app folder left behind when the game moved. It isn't a game; it can make Nokcandu-Launcher think an install is unfinished.",
                                   url: g, bytes: Storage.allocatedSize(g), actionTitle: "Move to Trash"))
         }
         for g in EngineUpdate.hosts(in: library) where EngineUpdate.hasRollbackCopy(g) {
@@ -343,7 +343,7 @@ public enum SpaceSaver {
         }
         let downloads = Storage.size(NokPaths.downloads)
         if downloads > 50_000_000 {
-            out.append(Suggestion(kind: .downloads, title: "Downloaded installers", detail: "Installers and engine downloads Nokcanlaunch already used.",
+            out.append(Suggestion(kind: .downloads, title: "Downloaded installers", detail: "Installers and engine downloads Nokcandu-Launcher already used.",
                                   url: NokPaths.downloads, bytes: downloads, actionTitle: "Empty"))
         }
         for g in library where g.native == nil {

@@ -15,7 +15,7 @@ import AppKit
     static func remember(_ action: OpenWindowAction) { openAction = action }
 
     static func isMain(_ w: NSWindow) -> Bool {
-        w.identifier?.rawValue.hasPrefix(id + "-") == true || w.title == "Nokcanlaunch"
+        w.identifier?.rawValue.hasPrefix(id + "-") == true || w.title == "Nokcandu-Launcher"
     }
 
     /// A window the person works in: shown or in the Dock. Menu bar items, menus and floating notes don't count.

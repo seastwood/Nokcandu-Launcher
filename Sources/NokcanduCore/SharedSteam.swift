@@ -288,7 +288,7 @@ public enum SharedSteam {
               let r = try? Shell.run("/bin/bash", [helper.path, "--status", "--mode", mode], timeout: 20),
               r.ok else { return nil }
         let out = r.stdout.trimmingCharacters(in: .whitespacesAndNewlines)
-        if out == "changed" { return "Steam is running with settings from before your last change in Nokcanlaunch (graphics, performance or mouse, or a Nokcanlaunch update)." }
+        if out == "changed" { return "Steam is running with settings from before your last change in Nokcandu-Launcher (graphics, performance or mouse, or a Nokcandu-Launcher update)." }
         if out.hasPrefix("mode ") { return "Steam is running with a different graphics mode than \(g.name) uses." }
         return nil
     }
@@ -847,12 +847,12 @@ public enum SharedSteam {
                    gameDirectory: steamRel, primaryExecutable: "steam.exe",
                    runtime: RecipeCatalog.sikarugirWine10, environment: [:], display: nil, disc: nil,
                    pinnedHashes: ["SharedSupport/wine/bin/wine": RecipeCatalog.wine10SHA],
-                   knownLauncherHashes: [Hashing.sha256(data: Data(hostLauncherScript().utf8)): "Nokcanlaunch Steam launcher"],
+                   knownLauncherHashes: [Hashing.sha256(data: Data(hostLauncherScript().utf8)): "Nokcandu-Launcher Steam launcher"],
                    verification: [VerificationItem(title: "Steam inside Wine", state: .notVerified,
                                                    note: "Steam uses its own browser drawing settings; games keep their selected graphics mode.")],
                    hasInstaller: false,
                    notes: ["Every Steam game added from the Steam library starts through this Steam.",
-                           "Graphics are set when Steam starts; switching to a game with a different mode restarts Steam (Nokcanlaunch asks first)."])
+                           "Graphics are set when Steam starts; switching to a game with a different mode restarts Steam (Nokcandu-Launcher asks first)."])
     }
 }
 
@@ -866,7 +866,7 @@ public enum SteamHostInstall {
 
     struct InstallSteam: InstallStage {
         let info = StageInfo(id: "install-steam", title: "Install Steam",
-                             detail: "Download SteamSetup.exe from Steam's website, then choose it here. Nokcanlaunch runs it silently into the shared Steam app.",
+                             detail: "Download SteamSetup.exe from Steam's website, then choose it here. Nokcandu-Launcher runs it silently into the shared Steam app.",
                              kind: .handoff, needs: ["steamSetup"])
         func isDone(_ ctx: InstallContext) -> Bool {
             FileManager.default.fileExists(atPath: ctx.contents.appendingPathComponent("\(SharedSteam.steamRel)/steam.exe").path)
@@ -911,7 +911,7 @@ public enum SteamHostInstall {
 
     struct SignIn: InstallStage {
         let info = StageInfo(id: "sign-in", title: "Sign in to Steam",
-                             detail: "Press Continue to open Steam, sign in (Steam Guard happens in Steam's own window), and leave it open. Nokcanlaunch notices when you're signed in.",
+                             detail: "Press Continue to open Steam, sign in (Steam Guard happens in Steam's own window), and leave it open. Nokcandu-Launcher notices when you're signed in.",
                              kind: .handoff)
         func isDone(_ ctx: InstallContext) -> Bool { !SharedSteam.accounts().isEmpty }
         func run(_ ctx: InstallContext) async throws {

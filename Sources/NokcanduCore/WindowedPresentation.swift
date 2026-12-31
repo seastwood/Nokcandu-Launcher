@@ -118,7 +118,7 @@ public enum WindowedPresentation {
     }
 
     static func installARM(host h: URL) throws {
-        guard let b = bundledARM(host: h) else { throw NokError("This Apple silicon engine isn't one Nokcanlaunch's driver is built for; nothing was changed.") }
+        guard let b = bundledARM(host: h) else { throw NokError("This Apple silicon engine isn't one Nokcandu-Launcher's driver is built for; nothing was changed.") }
         if armState(host: h) == .nokcandu { return }
         let fm = FileManager.default, dir = armDir(h), tmp = dir.appendingPathExtension("nokcandu-tmp")
         let prefix = h.appendingPathComponent("SharedSupport/prefix")
@@ -391,16 +391,16 @@ public enum WindowedPresentation {
             }
             if bundledARM(host: h) == nil {
                 let v = engineVersion(host: h).map { "Wine \($0.major).\($0.minor)" } ?? "this engine"
-                return "Nokcanlaunch's resizable window isn't built for this Apple silicon engine (\(v)) yet. The game plays on the Mac's screen."
+                return "Nokcandu-Launcher's resizable window isn't built for this Apple silicon engine (\(v)) yet. The game plays on the Mac's screen."
             }
             return nil
         }
-        if bundled == nil { return "This copy of Nokcanlaunch doesn't include its Wine Mac driver." }
+        if bundled == nil { return "This copy of Nokcandu-Launcher doesn't include its Wine Mac driver." }
         switch engineState(host: h) {
         case .unsupported:
             let v = engineVersion(host: h).map { "Wine \($0.major).\($0.minor)" } ?? "This game's engine"
             if let e = engineVersion(host: h), supports(e) {
-                return "This revision of \(v) is built differently from the one the resizable window was made for, so it would leave the game without mouse and keyboard. The game plays on the Mac's screen until Nokcanlaunch is updated for it."
+                return "This revision of \(v) is built differently from the one the resizable window was made for, so it would leave the game without mouse and keyboard. The game plays on the Mac's screen until Nokcandu-Launcher is updated for it."
             }
             return "\(v) isn't supported by the resizable window yet (it's built for Wine \(supportedWine.joined(separator: ", "))). Roll back the engine in Updates to use it; the game plays on the Mac's screen meanwhile."
         case .missing: return "This game's Wine engine has no Mac driver."
@@ -524,12 +524,12 @@ public enum WindowedPresentation {
     /// Puts Nokcandu's driver into the app's engine (keeping the original once), re-signed.
     static func install(host h: URL) throws {
         if isARM(h) { try installARM(host: h); return }
-        guard bundled != nil else { throw NokError("This copy of Nokcanlaunch doesn't include its Wine Mac driver.") }
-        guard let b = bundled(host: h) else { throw NokError("This game's Wine engine isn't one Nokcanlaunch's driver is built for; nothing was changed.") }
+        guard bundled != nil else { throw NokError("This copy of Nokcandu-Launcher doesn't include its Wine Mac driver.") }
+        guard let b = bundled(host: h) else { throw NokError("This game's Wine engine isn't one Nokcandu-Launcher's driver is built for; nothing was changed.") }
         let fm = FileManager.default, l = lib(h), bk = backup(h)
         switch engineState(host: h) {
         case .nokcandu: return
-        case .unsupported, .missing: throw NokError("This game's Wine engine isn't one Nokcanlaunch's driver is built for; nothing was changed.")
+        case .unsupported, .missing: throw NokError("This game's Wine engine isn't one Nokcandu-Launcher's driver is built for; nothing was changed.")
         case .stock:
             try? fm.removeItem(at: bk)
             try fm.createDirectory(at: bk, withIntermediateDirectories: true)

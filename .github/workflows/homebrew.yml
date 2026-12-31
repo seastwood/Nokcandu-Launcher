@@ -40,10 +40,10 @@ jobs:
           if [ -z "$V" ]; then V="$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"; V="${V#v}"; fi
           case "$V" in *-*) echo "$V is a pre-release: not offered through Homebrew."; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0;; esac
           mkdir -p build
-          gh release download "v$V" -R "$GITHUB_REPOSITORY" -p "Nokcanlaunch-$V.dmg.sha256" -D build --clobber
-          SHA="$(cut -d' ' -f1 < "build/Nokcanlaunch-$V.dmg.sha256")"
-          packaging/homebrew/render-cask.sh "$V" "$SHA" > build/nokcanlaunch.rb
-          cat build/nokcanlaunch.rb
+          gh release download "v$V" -R "$GITHUB_REPOSITORY" -p "Nokcandu-Launcher-$V.dmg.sha256" -D build --clobber
+          SHA="$(cut -d' ' -f1 < "build/Nokcandu-Launcher-$V.dmg.sha256")"
+          packaging/homebrew/render-cask.sh "$V" "$SHA" > build/nokcandu-launcher.rb
+          cat build/nokcandu-launcher.rb
           echo "V=$V" >> "$GITHUB_ENV"
       - name: Test the cask on a clean Mac
         if: env.SKIP != '1'
@@ -55,27 +55,27 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
         run: |
           set -x
-          brew tap-new --no-git nokcanlaunch/test
-          TAP="$(brew --repository nokcanlaunch/test)"
+          brew tap-new --no-git nokcandu-launcher/test
+          TAP="$(brew --repository nokcandu-launcher/test)"
           mkdir -p "$TAP/Casks"
-          cp build/nokcanlaunch.rb "$TAP/Casks/nokcanlaunch.rb"
+          cp build/nokcandu-launcher.rb "$TAP/Casks/nokcandu-launcher.rb"
           # Homebrew 6 loads nothing from a third-party tap until it's trusted. Installing by the full name
-          # (seastwood/tap/nokcanlaunch, as the README says) trusts the cask for users; here audit comes first.
-          brew trust --cask nokcanlaunch/test/nokcanlaunch
-          brew style --cask nokcanlaunch/test/nokcanlaunch
-          brew audit --cask --online --strict nokcanlaunch/test/nokcanlaunch
-          brew install --cask nokcanlaunch/test/nokcanlaunch
-          test -d /Applications/Nokcanlaunch.app
-          GOT="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/Nokcanlaunch.app/Contents/Info.plist)"
+          # (seastwood/tap/nokcandu-launcher, as the README says) trusts the cask for users; here audit comes first.
+          brew trust --cask nokcandu-launcher/test/nokcandu-launcher
+          brew style --cask nokcandu-launcher/test/nokcandu-launcher
+          brew audit --cask --online --strict nokcandu-launcher/test/nokcandu-launcher
+          brew install --cask nokcandu-launcher/test/nokcandu-launcher
+          test -d /Applications/Nokcandu-Launcher.app
+          GOT="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/Nokcandu-Launcher.app/Contents/Info.plist)"
           [ "$GOT" = "$V" ] || { echo "Installed $GOT, expected $V"; exit 1; }
-          brew list --cask --versions nokcanlaunch
+          brew list --cask --versions nokcandu-launcher
           # The same release again: Homebrew says it's already installed and changes nothing.
-          brew install --cask nokcanlaunch/test/nokcanlaunch
+          brew install --cask nokcandu-launcher/test/nokcandu-launcher
           mkdir -p "$HOME/Library/Application Support/Nokcandu"
-          brew uninstall --cask --zap nokcanlaunch/test/nokcanlaunch
-          test ! -e /Applications/Nokcanlaunch.app
+          brew uninstall --cask --zap nokcandu-launcher/test/nokcandu-launcher
+          test ! -e /Applications/Nokcandu-Launcher.app
           test -e "$HOME/Library/Application Support/Nokcandu"   # shared with Nokcandu: zap keeps it
-          brew untap nokcanlaunch/test
+          brew untap nokcandu-launcher/test
       - name: Write the cask to the tap
         if: env.SKIP != '1' && (github.event_name == 'workflow_run' || inputs.publish)
         env:
@@ -89,6 +89,6 @@ jobs:
             LATEST="$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
             if [ "$LATEST" != "v$V" ]; then echo "$LATEST is newer than v$V: the tap is left as it is."; exit 0; fi
           fi
-          CURRENT="$(GH_TOKEN="$TAP_TOKEN" gh api "repos/$TAP_REPO/contents/Casks/nokcanlaunch.rb" --jq .sha 2>/dev/null || true)"
-          GH_TOKEN="$TAP_TOKEN" gh api -X PUT "repos/$TAP_REPO/contents/Casks/nokcanlaunch.rb" \
-            -f message="nokcanlaunch $V" -f content="$(base64 < build/nokcanlaunch.rb | tr -d '\n')" ${CURRENT:+-f sha="$CURRENT"} --jq .commit.sha
+          CURRENT="$(GH_TOKEN="$TAP_TOKEN" gh api "repos/$TAP_REPO/contents/Casks/nokcandu-launcher.rb" --jq .sha 2>/dev/null || true)"
+          GH_TOKEN="$TAP_TOKEN" gh api -X PUT "repos/$TAP_REPO/contents/Casks/nokcandu-launcher.rb" \
+            -f message="nokcandu-launcher $V" -f content="$(base64 < build/nokcandu-launcher.rb | tr -d '\n')" ${CURRENT:+-f sha="$CURRENT"} --jq .commit.sha

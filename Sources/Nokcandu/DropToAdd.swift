@@ -31,7 +31,7 @@ enum DropToAdd {
             if !FolderOfGames.hasOwnProgram(urls[0]), FolderOfGames.scan(urls[0]).count > 1 { return .folderOfGames(urls[0]) }
             return .gameFolder(urls[0])
         }
-        return .unknown("Drop a setup program (.exe or .msi), disc images, a game folder, or games made with Nokcanlaunch or Nokcanlaunch.")
+        return .unknown("Drop a setup program (.exe or .msi), disc images, a game folder, or games made with Nokcandu-Launcher or Nokcandu-Launcher.")
     }
     /// A name for the new game from what was dropped ("setup.exe" in "Age of Empires II" → "Age of Empires II").
     static func name(for u: URL) -> String {
@@ -63,7 +63,7 @@ struct DropFolderSheet: View {
             if copy {
                 CopyDestinationPicker(destination: $copyTo, source: folder)
             } else {
-                Text("Nothing is copied. Nokcanlaunch keeps this folder unchanged and tells you if the game changes files in it.")
+                Text("Nothing is copied. Nokcandu-Launcher keeps this folder unchanged and tells you if the game changes files in it.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             HStack {

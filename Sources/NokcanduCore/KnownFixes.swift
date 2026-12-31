@@ -175,7 +175,7 @@ public enum KnownFixes {
     /// Windows components with winetricks.
     public static func apply(_ fix: KnownFix, to g: InstalledGame, log: @escaping @Sendable (String) -> Void) async throws {
         RestorePoints.before(g, "Before Proton community fixes", log: log)
-        guard var c = g.custom else { throw NokError("Only games set up by Nokcanlaunch can take fixes.") }
+        guard var c = g.custom else { throw NokError("Only games set up by Nokcandu-Launcher can take fixes.") }
         var changed = false
         let existing = CustomGames.splitArguments(c.arguments)
         let newArgs = fix.arguments.flatMap { CustomGames.splitArguments($0) }.filter { !existing.contains($0) }

@@ -64,7 +64,7 @@ public enum AudioBuffer {
     static func adjusted(_ original: Data, ms: Int) throws -> Data {
         var bytes = [UInt8](original)
         let def = immediates(original, value: 100_000), minimum = immediates(original, value: 50_000)
-        guard def.count == 2, minimum.count == 2 else { throw NokError("This engine's audio driver isn't the version Nokcanlaunch knows how to adjust; nothing was changed.") }
+        guard def.count == 2, minimum.count == 2 else { throw NokError("This engine's audio driver isn't the version Nokcandu-Launcher knows how to adjust; nothing was changed.") }
         func put(_ at: Int, _ v: UInt32) { withUnsafeBytes(of: v.littleEndian) { for (k, b) in $0.enumerated() { bytes[at + k] = b } } }
         for at in def { put(at, UInt32(ms * 10_000)) }
         for at in minimum { put(at, UInt32(ms * 5_000)) }
@@ -96,14 +96,14 @@ public enum AudioBuffer {
 
     /// Writes the adjusted driver for an app (from its saved original), re-signed.
     static func write(ms: Int, host h: URL) throws {
-        guard !EngineLayout(contents: h).isSealed else { throw NokError("This engine is kept exactly as its makers built it, so Nokcanlaunch can't adjust its audio buffer.") }
+        guard !EngineLayout(contents: h).isSealed else { throw NokError("This engine is kept exactly as its makers built it, so Nokcandu-Launcher can't adjust its audio buffer.") }
         let fm = FileManager.default
         let drv = driver(h), orig = original(h)
         // Keep the engine's own file once; every change starts from it.
         if !fm.fileExists(atPath: orig.path) {
             let d = try Data(contentsOf: drv)
             guard immediates(d, value: 100_000).count == 2, immediates(d, value: 50_000).count == 2 else {
-                throw NokError("This engine's audio driver isn't the version Nokcanlaunch knows how to adjust; nothing was changed.")
+                throw NokError("This engine's audio driver isn't the version Nokcandu-Launcher knows how to adjust; nothing was changed.")
             }
             try fm.createDirectory(at: orig.deletingLastPathComponent(), withIntermediateDirectories: true)
             try fm.copyItem(at: drv, to: orig)

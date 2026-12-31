@@ -1,6 +1,6 @@
 import Foundation
 
-/// The app's sections. Nokcanlaunch has one, Games: controller remapping and streaming are Nokcandu's (see
+/// The app's sections. Nokcandu-Launcher has one, Games: controller remapping and streaming are Nokcandu's (see
 /// docs/launcher-connection.md). Saved choices from Nokcandu 0.16 ("profiles", "streams") are ignored.
 public enum AppFeature: String, CaseIterable, Identifiable, Codable {
     case games

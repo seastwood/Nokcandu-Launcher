@@ -41,16 +41,16 @@ struct GeneralSettings: View {
     var body: some View {
         Form {
             Section("Startup") {
-                Toggle("Open Nokcanlaunch at login, in the menu bar", isOn: Binding(get: { SMAppService.mainApp.status == .enabled }, set: { on in
+                Toggle("Open Nokcandu-Launcher at login, in the menu bar", isOn: Binding(get: { SMAppService.mainApp.status == .enabled }, set: { on in
                     if on { try? SMAppService.mainApp.register(); UserDefaults.standard.set(true, forKey: MenuBarSetting.key) } else { try? SMAppService.mainApp.unregister() }
                     model.objectWillChange.send()
                 }))
-                .help("Keeps Nokcanlaunch available from the moment you sign in.")
+                .help("Keeps Nokcandu-Launcher available from the moment you sign in.")
 
             }
             Section("Menu bar") {
-                Toggle("Show Nokcanlaunch in the menu bar", isOn: Binding(get: { MenuBarSetting.on }, set: { UserDefaults.standard.set($0, forKey: MenuBarSetting.key); model.objectWillChange.send() }))
-                Text("Quick access to Nokcanlaunch and active features. Closing Nokcanlaunch's window keeps it running: in the menu bar when this is on, in the Dock when it's off. Choose Quit to end it.")
+                Toggle("Show Nokcandu-Launcher in the menu bar", isOn: Binding(get: { MenuBarSetting.on }, set: { UserDefaults.standard.set($0, forKey: MenuBarSetting.key); model.objectWillChange.send() }))
+                Text("Quick access to Nokcandu-Launcher and active features. Closing Nokcandu-Launcher's window keeps it running: in the menu bar when this is on, in the Dock when it's off. Choose Quit to end it.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if model.gamesEnabled {
@@ -63,7 +63,7 @@ struct GeneralSettings: View {
                     Toggle("Ask before quitting a game", isOn: Binding(get: { !model.quitWithoutAsking }, set: { model.quitWithoutAsking = !$0 }))
                     Text("Quitting a game loses unsaved progress. Launchers with no game running in them always quit without asking.")
                         .font(.caption).foregroundStyle(.secondary)
-                    Toggle("Mac notifications while Nokcanlaunch is in the background", isOn: Binding(get: { Notifier.enabled }, set: { Notifier.enabled = $0; model.objectWillChange.send() }))
+                    Toggle("Mac notifications while Nokcandu-Launcher is in the background", isOn: Binding(get: { Notifier.enabled }, set: { Notifier.enabled = $0; model.objectWillChange.send() }))
                     Text("When a store game is added, a game doesn't start, or a game is running low on memory. Click one to open that game.")
                         .font(.caption).foregroundStyle(.secondary)
                     Toggle("Lower store apps' priority while a game is in front", isOn: Binding(
@@ -83,7 +83,7 @@ struct GeneralSettings: View {
             if model.gamesEnabled {
                 Section("Discord") {
                     Toggle("Show what you're playing in Discord", isOn: Binding(get: { DiscordBridge.enabled }, set: { DiscordBridge.enabled = $0; discordTick += 1 }))
-                    Text("Windows games that support Discord Rich Presence show up in your Discord status. Nokcanlaunch adds a small bridge (rpc-bridge, the one Sikarugir uses) to each game's Windows environment the next time it starts; turning this off removes it.")
+                    Text("Windows games that support Discord Rich Presence show up in your Discord status. Nokcandu-Launcher adds a small bridge (rpc-bridge, the one Sikarugir uses) to each game's Windows environment the next time it starts; turning this off removes it.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                         .id(discordTick)
                 }
@@ -101,13 +101,13 @@ struct GeneralSettings: View {
                 LabeledContent("Version", value: AppUpdate.currentVersion)
                 if let r = model.appUpdate {
                     LabeledContent("Available") {
-                        Button("Nokcanlaunch \(r.version) — see Updates") { UserDefaults.standard.set("updates", forKey: "settingsTab") }
+                        Button("Nokcandu-Launcher \(r.version) — see Updates") { UserDefaults.standard.set("updates", forKey: "settingsTab") }
                     }
                 }
                 HStack {
                     if model.gamesEnabled { Button("Setup Checklist…") { model.welcomePage = .games; model.showWelcome = true } }
-                    Button("Nokcanlaunch on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/seastwood/Nokcanlaunch")!) }
-                    Button("Report a Problem") { NSWorkspace.shared.open(URL(string: "https://github.com/seastwood/Nokcanlaunch/issues/new")!) }
+                    Button("Nokcandu-Launcher on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/seastwood/Nokcandu-Launcher")!) }
+                    Button("Report a Problem") { NSWorkspace.shared.open(URL(string: "https://github.com/seastwood/Nokcandu-Launcher/issues/new")!) }
                 }
             }
         }
@@ -145,7 +145,7 @@ struct AccountsSettings: View {
                     }
                 }
                 Button("Open Store Library…") { model.openStores() }
-                Text("Sign-ins are kept in Nokcanlaunch's own folder and used only by the open-source store clients (gogdl, Legendary, nile).")
+                Text("Sign-ins are kept in Nokcandu-Launcher's own folder and used only by the open-source store clients (gogdl, Legendary, nile).")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -209,7 +209,7 @@ struct AdvancedSettings: View {
             }
             Section("Folders") {
                 HStack {
-                    Button("Nokcanlaunch's Data") { NSWorkspace.shared.open(NokPaths.support) }
+                    Button("Nokcandu-Launcher's Data") { NSWorkspace.shared.open(NokPaths.support) }
                     Button("Store Clients") { try? NokPaths.ensure(StoreTools.dir); NSWorkspace.shared.open(StoreTools.dir) }
                     Button("Standard Game Folder") { NSWorkspace.shared.open(NokPaths.gameAppsFolder) }
                 }

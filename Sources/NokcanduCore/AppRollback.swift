@@ -6,6 +6,9 @@ import Darwin
 public enum AppRollback {
     public static let bundleID = "io.github.seastwood.nokcanlaunch"
     nonisolated(unsafe) public static var recoveryHelperOverride: URL?
+    /// The recovery script in each saved version's folder: the current name first, then the one copies saved before
+    /// the rename to Nokcandu-Launcher (0.17.1 and earlier) have.
+    public static let restoreCommandNames = ["Restore Nokcandu-Launcher.command", "Restore Nokcanlaunch.command"]
     public static var root: URL { NokPaths.support.appendingPathComponent("App Versions") }
     public struct Saved: Codable, Identifiable, Equatable {
         public var id: UUID
@@ -34,10 +37,10 @@ public enum AppRollback {
               p["CFBundleIdentifier"] as? String == bundleID,
               p["CFBundleExecutable"] as? String == "Nokcanlaunch",
               let version = p["CFBundleShortVersionString"] as? String, !version.isEmpty else {
-            throw NokError("This is not an intact Nokcanlaunch app. Nothing was replaced.")
+            throw NokError("This is not an intact Nokcandu-Launcher app. Nothing was replaced.")
         }
         let signature = try Shell.run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path], timeout: 120)
-        guard signature.ok else { throw NokError("Nokcanlaunch's signature check failed. Nothing was replaced.") }
+        guard signature.ok else { throw NokError("Nokcandu-Launcher's signature check failed. Nothing was replaced.") }
         if let minimum = p["LSMinimumSystemVersion"] as? String {
             let os = ProcessInfo.processInfo.operatingSystemVersion
             guard !AppUpdate.isNewer(minimum, than: "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)") else {
@@ -68,7 +71,7 @@ public enum AppRollback {
         if let existing = saved(in: archiveRoot).first(where: { $0.appSHA == sha && $0.originalPath == app.path }),
            let checked = try? info(existing.app(in: archiveRoot)), checked.2 == sha,
            FileManager.default.isExecutableFile(atPath: existing.folder(in: archiveRoot).appendingPathComponent("restore-helper").path),
-           FileManager.default.isExecutableFile(atPath: existing.folder(in: archiveRoot).appendingPathComponent("Restore Nokcanlaunch.command").path) { return existing }
+           restoreCommandNames.contains(where: { FileManager.default.isExecutableFile(atPath: existing.folder(in: archiveRoot).appendingPathComponent($0).path) }) { return existing }
         let entry = Saved(id: UUID(), version: version, build: build, savedAt: Date(), appSHA: sha, originalPath: app.path)
         let folder = entry.folder(in: archiveRoot)
         try NokPaths.ensure(folder)
@@ -78,13 +81,13 @@ public enum AppRollback {
             try JSONEncoder().encode(entry).write(to: folder.appendingPathComponent("version.json"), options: .atomic)
             // Independent recovery remains usable even when the installed UI will not launch.
             guard let helper = recoveryHelperOverride ?? NokPaths.bundledResource("nokcandu-settings", executable: true) else {
-                throw NokError("The recovery helper is missing. Reinstall Nokcanlaunch before changing versions.")
+                throw NokError("The recovery helper is missing. Reinstall Nokcandu-Launcher before changing versions.")
             }
             do {
                 let tool = folder.appendingPathComponent("restore-helper")
                 try FileManager.default.copyItem(at: helper, to: tool)
                 let command = "#!/bin/bash\nset -e\n" + CustomGames.shellQuote(tool.path) + " --restore-app " + CustomGames.shellQuote(entry.app(in: archiveRoot).path) + " " + CustomGames.shellQuote(app.path) + " --archive-root " + CustomGames.shellQuote(archiveRoot.path) + "\necho 'Recovery finished.'\n"
-                let file = folder.appendingPathComponent("Restore Nokcanlaunch.command")
+                let file = folder.appendingPathComponent(restoreCommandNames[0])
                 try Data(command.utf8).write(to: file)
                 try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
             }
@@ -105,14 +108,14 @@ public enum AppRollback {
     static func copy(_ source: URL, to destination: URL) throws {
         guard !FileManager.default.fileExists(atPath: destination.path) else { throw NokError("The app staging location is already occupied.") }
         let result = try Shell.run("/usr/bin/ditto", [source.path, destination.path], timeout: 300)
-        guard result.ok else { throw NokError("Could not copy Nokcanlaunch. The installed version is unchanged.") }
+        guard result.ok else { throw NokError("Could not copy Nokcandu-Launcher. The installed version is unchanged.") }
     }
 
     public static func prepare(source: URL, current: URL, archiveRoot: URL = root, waitingPID: Int32 = ProcessInfo.processInfo.processIdentifier) throws -> Plan {
         let current = current.resolvingSymlinksInPath(), source = source.resolvingSymlinksInPath()
         guard source != current, !current.path.hasPrefix(archiveRoot.resolvingSymlinksInPath().path + "/"),
               FileManager.default.isWritableFile(atPath: current.deletingLastPathComponent().path) else {
-            throw NokError("Run Nokcanlaunch from its installed location before changing versions.")
+            throw NokError("Run Nokcandu-Launcher from its installed location before changing versions.")
         }
         let oldInfo = try info(current), newInfo = try info(source)
         let backup = try archive(current, in: archiveRoot)
@@ -138,11 +141,11 @@ public enum AppRollback {
         defer { _ = flock(fd, LOCK_UN) }
         let deadline = Date().addingTimeInterval(waitSeconds)
         while plan.waitingPID > 0 && kill(plan.waitingPID, 0) == 0 {
-            guard Date() < deadline else { throw NokError("Nokcanlaunch did not close. Its installed version is unchanged; quit it before retrying.") }
+            guard Date() < deadline else { throw NokError("Nokcandu-Launcher did not close. Its installed version is unchanged; quit it before retrying.") }
             Thread.sleep(forTimeInterval: 0.2)
         }
         guard !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).contains(where: { $0.bundleURL?.resolvingSymlinksInPath() == plan.current }) else {
-            throw NokError("Nokcanlaunch is still running. Quit it before restoring a version.")
+            throw NokError("Nokcandu-Launcher is still running. Quit it before restoring a version.")
         }
         guard plan.staged.deletingLastPathComponent() == plan.current.deletingLastPathComponent(),
               plan.displaced.deletingLastPathComponent() == plan.current.deletingLastPathComponent(),
@@ -180,7 +183,7 @@ public enum AppRollback {
         guard current.pathExtension == "app", source != current,
               !current.path.hasPrefix(archiveRoot.resolvingSymlinksInPath().path + "/"),
               !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).contains(where: { $0.bundleURL?.resolvingSymlinksInPath() == current }) else {
-            throw NokError("Quit the installed Nokcanlaunch before recovering it.")
+            throw NokError("Quit the installed Nokcandu-Launcher before recovering it.")
         }
         let fingerprint = try info(source).2
         try NokPaths.ensure(archiveRoot)
@@ -206,7 +209,7 @@ public enum AppRollback {
     }
 
     public static func launch(_ plan: Plan, quit: @escaping @Sendable () -> Void) throws {
-        guard let helper = NokPaths.bundledResource("nokcandu-settings", executable: true) else { throw NokError("The app replacement helper is missing. Reinstall Nokcanlaunch before changing versions.") }
+        guard let helper = NokPaths.bundledResource("nokcandu-settings", executable: true) else { throw NokError("The app replacement helper is missing. Reinstall Nokcandu-Launcher before changing versions.") }
         let work = NokPaths.support.appendingPathComponent("Work/app-replacement-\(UUID().uuidString)")
         try NokPaths.ensure(work)
         let tool = work.appendingPathComponent("replace-helper"), file = work.appendingPathComponent("plan.json")

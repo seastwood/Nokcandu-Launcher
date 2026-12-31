@@ -72,13 +72,13 @@ public enum NetworkSteady {
             "/usr/bin/install -o root -g wheel -m 644 \(shq(p.path)) \(shq(daemonPlist.path))",
             "/bin/launchctl bootstrap system \(shq(daemonPlist.path))",
         ].joined(separator: " && ")
-        try runAsAdmin(cmd, prompt: "Nokcanlaunch wants to install a helper that keeps Wi-Fi steady while you play.")
+        try runAsAdmin(cmd, prompt: "Nokcandu-Launcher wants to install a helper that keeps Wi-Fi steady while you play.")
     }
 
     /// Removes the helper and turns AWDL back on.
     public static func uninstall() throws {
         let cmd = "/bin/launchctl bootout system/\(label) 2>/dev/null; /bin/rm -f \(shq(daemonPlist.path)) \(shq(script.path)); /sbin/ifconfig awdl0 up 2>/dev/null; true"
-        try runAsAdmin(cmd, prompt: "Nokcanlaunch wants to remove its Wi-Fi helper.")
+        try runAsAdmin(cmd, prompt: "Nokcandu-Launcher wants to remove its Wi-Fi helper.")
     }
 
     static func runAsAdmin(_ cmd: String, prompt: String) throws {

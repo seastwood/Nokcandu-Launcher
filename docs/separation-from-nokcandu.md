@@ -8,7 +8,7 @@ games. This document records what moved, what was kept on purpose, and how exist
 
 | | Nokcandu 0.17 | Nokcanlaunch 0.17 |
 | --- | --- | --- |
-| App | `Nokcandu.app` | `Nokcanlaunch.app` |
+| App | `Nokcandu.app` | `Nokcanlaunch.app` (renamed Nokcandu-Launcher in 0.17.2; see [rename](rename-to-nokcandu-launcher.md)) |
 | Bundle identifier | `io.github.seastwood.nokcandu` | `io.github.seastwood.nokcanlaunch` |
 | Repository and updates | `seastwood/Nokcandu` releases | `seastwood/Nokcanlaunch` releases |
 | Contents | Controls, profile editor, overlays, routines, streams | Games, Wine engines, stores, fixes, storage, helper |

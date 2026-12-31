@@ -26,13 +26,13 @@ struct MenuBarMenu: View {
             }
         }
         Divider()
-        Button("Open Nokcanlaunch") { show() }.keyboardShortcut("o")
+        Button("Open Nokcandu-Launcher") { show() }.keyboardShortcut("o")
         if model.gamesEnabled {
             Button("Add a Game…") { model.showInstaller = true; show() }
             Button("Add a Folder of Games…") { show(); model.chooseFolderOfGames() }
         }
         Divider()
-        Button("Quit Nokcanlaunch") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("Quit Nokcandu-Launcher") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 
     func show() { MainWindow.show() }

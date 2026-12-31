@@ -1,6 +1,6 @@
 #!/bin/bash
-# Development helper: installs build/Nokcanlaunch.app as soon as Nokcanlaunch quits, then opens it.
-# If Nokcanlaunch is opened again before the install could start (it refuses while Nokcanlaunch runs), it waits for the
+# Development helper: installs build/Nokcanlaunch.app as soon as Nokcandu-Launcher quits, then opens it.
+# If Nokcandu-Launcher is opened again before the install could start (it refuses while Nokcandu-Launcher runs), it waits for the
 # next quit instead of giving up: a missed install once left an older build running unnoticed.
 # Queue it with: launchctl submit -l nokcanlaunch.installwait -- /bin/bash Tools/dev/install-when-quit.sh
 cd "$(dirname "$0")/../.."

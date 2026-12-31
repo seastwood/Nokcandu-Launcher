@@ -89,7 +89,7 @@ public enum IPXNetworking {
         let redist = try await CompatibilityFixes.verifiedDownload("directx_feb2010_redist.exe",
             url: "https://files.holarse-linuxgaming.de/mirrors/microsoft/directx_feb2010_redist.exe",
             sha: "f6d191e89a963d7cca34f169d30f49eab99c1ed3bb92da73ec43617caaa1e93f", log: log)
-        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcanlaunch's installer reader is missing.") }
+        guard let cab = NokPaths.bundledResource("cabextract", executable: true) else { throw NokError("Nokcandu-Launcher's installer reader is missing.") }
         let outer = try await Shell.runAsync(cab.path, ["-q", "-L", "-F", "dxnt.cab", "-d", work.path, redist.path], timeout: 120)
         guard outer.ok else { throw NokError("Couldn't extract the legacy DirectPlay package.") }
         let native = work.appendingPathComponent("directplay"); try NokPaths.ensure(native)

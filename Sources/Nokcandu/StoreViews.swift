@@ -139,7 +139,7 @@ struct StoreLibraryView: View {
 
     var blurb: String {
         switch store {
-        case .gog: "GOG games have no copy protection, so they run well here. Nokcanlaunch downloads each game's Windows files straight into its own Mac app."
+        case .gog: "GOG games have no copy protection, so they run well here. Nokcandu-Launcher downloads each game's Windows files straight into its own Mac app."
         case .epic: "Epic games download without the Epic Games Launcher (which runs poorly in Wine). Games that need Epic's sign-in get it automatically when they start. Games with strong anti-cheat (like Fortnite) won't run."
         case .amazon: "Amazon Games (Prime Gaming) titles download and start without the Amazon Games app."
         }
@@ -460,8 +460,8 @@ struct LauncherStoreTab: View {
                         Image(systemName: "arrow.down.app").font(.system(size: 44)).foregroundStyle(.secondary)
                         Text("\(title) isn't set up yet").font(.title3.bold())
                         Text(kind == nil
-                             ? "Blizzard games install and run through Battle.net. Nokcanlaunch downloads Blizzard's installer and sets it up; each game you install in it then gets its own Mac app."
-                             : "\(title) games need \(title) running. Nokcanlaunch downloads the official installer and sets it up; each game you install in it then gets its own Mac app. \(kind == .ea ? "The EA app runs in Wine with mixed results." : "Games with anti-cheat may not run.")")
+                             ? "Blizzard games install and run through Battle.net. Nokcandu-Launcher downloads Blizzard's installer and sets it up; each game you install in it then gets its own Mac app."
+                             : "\(title) games need \(title) running. Nokcandu-Launcher downloads the official installer and sets it up; each game you install in it then gets its own Mac app. \(kind == .ea ? "The EA app runs in Wine with mixed results." : "Games with anti-cheat may not run.")")
                             .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 520)
                         HStack {
                             Button("Set Up \(title)…") { app.setUpLauncher(kind: kind); dismiss() }.buttonStyle(.borderedProminent)

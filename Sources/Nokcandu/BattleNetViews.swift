@@ -27,7 +27,7 @@ struct BlizzardGamesSection: View {
                             Button("Show") { model.selection = app.id }.buttonStyle(.link)
                             Button("Play") { model.play(app) }.disabled(LauncherInstallation.presence(at: BattleNet.unixPath(bg.installLocation, prefix: host.prefix)) == .offline)
                         } else {
-                            Button("Add to Nokcanlaunch") { add(bg) }.disabled(LauncherInstallation.presence(at: BattleNet.unixPath(bg.installLocation, prefix: host.prefix)) == .offline)
+                            Button("Add to Nokcandu-Launcher") { add(bg) }.disabled(LauncherInstallation.presence(at: BattleNet.unixPath(bg.installLocation, prefix: host.prefix)) == .offline)
                         }
                     }
                 }
@@ -123,7 +123,7 @@ struct SteamGamesSection: View {
                         } else if adding == sg.appID {
                             ProgressView().controlSize(.small)
                         } else {
-                            Button("Add to Nokcanlaunch") { add(sg) }.disabled(!sg.installed)
+                            Button("Add to Nokcandu-Launcher") { add(sg) }.disabled(!sg.installed)
                         }
                     }
                 }
@@ -206,7 +206,7 @@ struct SteamTipsSection: View {
                             }
                         }
                     }
-                    Text("These are Steam's and your Mac's own settings, so Nokcanlaunch can't change them for you. ✓ means Nokcanlaunch checked it's already done.")
+                    Text("These are Steam's and your Mac's own settings, so Nokcandu-Launcher can't change them for you. ✓ means Nokcandu-Launcher checked it's already done.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.top, 6)
@@ -252,7 +252,7 @@ struct LauncherGamesSection: View {
                             Button("Show") { model.selection = app.id }.buttonStyle(.link)
                             Button("Play") { model.play(app) }
                         } else {
-                            Button("Add to Nokcanlaunch") { add(hg) }
+                            Button("Add to Nokcandu-Launcher") { add(hg) }
                         }
                     }.disabled(finishingSetup != nil || LauncherInstallation.presence(at: BattleNet.unixPath(hg.installLocation.replacingOccurrences(of: "/", with: "\\"), prefix: host.prefix)) == .offline)
                 }
@@ -277,7 +277,7 @@ struct LauncherGamesSection: View {
                     if let message = setupMessage { Text(message).font(.caption).textSelection(.enabled) }
                     if let log = setupLog { Button("Show Setup Log") { NSWorkspace.shared.open(log) }.buttonStyle(.link) }
                 }
-                Text("Each game gets its own app that opens \(kind.title) (signed in) and starts the game, with its own graphics, launch options and performance settings in Nokcanlaunch. \(kind == .ea ? "The EA app runs in Wine with mixed results; if it won't open, try another graphics mode here." : "Games with anti-cheat may not run.")")
+                Text("Each game gets its own app that opens \(kind.title) (signed in) and starts the game, with its own graphics, launch options and performance settings in Nokcandu-Launcher. \(kind == .ea ? "The EA app runs in Wine with mixed results; if it won't open, try another graphics mode here." : "Games with anti-cheat may not run.")")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             .padding(6).frame(maxWidth: .infinity, alignment: .leading)
@@ -298,7 +298,7 @@ struct LauncherGamesSection: View {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true; panel.canChooseFiles = false
         panel.prompt = "Finish Setup"
-        panel.message = "Choose the game folder downloaded by EA. Nokcanlaunch will run its original EA setup program and install its included requirements in this EA app’s Windows environment. Keep the game closed while setup runs."
+        panel.message = "Choose the game folder downloaded by EA. Nokcandu-Launcher will run its original EA setup program and install its included requirements in this EA app’s Windows environment. Keep the game closed while setup runs."
         guard panel.runModal() == .OK, let folder = panel.url else { return }
         do {
             let plans = try EASetupRecovery.plans(folder: folder, host: host)

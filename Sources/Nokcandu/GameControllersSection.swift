@@ -89,7 +89,7 @@ struct GameControllersSection: View {
                     }
                 }
             }
-            SettingNote("This is what Nokcanlaunch asks Wine for; it applies from the game's next start\(steam || game.battleNet != nil || game.hosted != nil ? " (quit the launcher too)" : ""). Test Controllers shows what Windows actually sees.")
+            SettingNote("This is what Nokcandu-Launcher asks Wine for; it applies from the game's next start\(steam || game.battleNet != nil || game.hosted != nil ? " (quit the launcher too)" : ""). Test Controllers shows what Windows actually sees.")
             if inputFix != .unavailable {
                 SettingRow(title: "Controller input compatibility") {
                     Text(inputFixText).font(.callout).foregroundStyle(.secondary)

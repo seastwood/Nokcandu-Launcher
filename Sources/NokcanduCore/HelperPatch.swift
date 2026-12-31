@@ -106,7 +106,7 @@ public enum HelperPatch {
             }
             guard let patched = add(to: text, recipe: true) else { continue }
             do {
-                try ChangeJournal(scope: g.journalScope).write(Data(patched.utf8), to: url, reason: "Launcher loads Nokcanlaunch's helper library")
+                try ChangeJournal(scope: g.journalScope).write(Data(patched.utf8), to: url, reason: "Launcher loads Nokcandu-Launcher's helper library")
                 try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
                 changed.append(g.name)
             } catch { continue }

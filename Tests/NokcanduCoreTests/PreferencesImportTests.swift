@@ -17,7 +17,7 @@ final class PreferencesImportTests: XCTestCase {
                                       "whatsNewSeen": "0.16.12", "NSWindow Frame library": "0 0 10 10"]
             let copied = PreferencesImport.run(old: old, into: d)
             XCTAssertEqual(copied, ["favoriteGames", "welcomeDone"])
-            XCTAssertEqual(d.string(forKey: "librarySort"), "name", "Nokcanlaunch's own choice stays")
+            XCTAssertEqual(d.string(forKey: "librarySort"), "name", "Nokcandu-Launcher's own choice stays")
             XCTAssertEqual(d.stringArray(forKey: "favoriteGames"), ["a", "b"])
             XCTAssertNil(d.object(forKey: "sidebarTab")); XCTAssertNil(d.object(forKey: "whatsNewSeen"))
             XCTAssertTrue(d.bool(forKey: "welcomeDone"))

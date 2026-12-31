@@ -46,13 +46,13 @@ struct WhatsNewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(shown.versions.count > 1 ? "What's New Since You Last Updated" : "What's New in Nokcanlaunch \(shown.versions.first ?? WhatsNew.version)").font(.title2.bold())
+            Text(shown.versions.count > 1 ? "What's New Since You Last Updated" : "What's New in Nokcandu-Launcher \(shown.versions.first ?? WhatsNew.version)").font(.title2.bold())
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(Array(shown.versions.enumerated()), id: \.element) { index, version in
                         if shown.versions.count > 1 {
                             if index > 0 { Divider().padding(.vertical, 8) }
-                            Text("Nokcanlaunch \(version)").font(.title3.bold())
+                            Text("Nokcandu-Launcher \(version)").font(.title3.bold())
                         }
                         ForEach(Array(blocks(WhatsNew.notes(for: version) ?? "").enumerated()), id: \.offset) { _, b in block(b) }
                     }
@@ -66,7 +66,7 @@ struct WhatsNewView: View {
             }
             .frame(minHeight: 280, maxHeight: 460)
             HStack {
-                if let url = URL(string: "https://github.com/seastwood/Nokcanlaunch/releases") {
+                if let url = URL(string: "https://github.com/seastwood/Nokcandu-Launcher/releases") {
                     Link("All Release Notes", destination: url)
                 }
                 Spacer()

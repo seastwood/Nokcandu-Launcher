@@ -539,3 +539,12 @@ description.
 ## Homebrew cask audit needs a GitHub token (December 24, 2026)
 
 Nokcandu's `v0.17.2` cask test failed at `brew audit --cask --online --strict` with "API rate limit exceeded … (60 limit)": without a token, the online audit's GitHub API requests are anonymous and share the hosted runner IP address's hourly limit with other jobs. The Homebrew workflow's test step now sets `HOMEBREW_GITHUB_API_TOKEN` to the workflow's read-only `github.token`, as Nokcandu's does. Details in Nokcandu's `docs/engineering-learnings.md` ("Homebrew cask audit"). Scope: the Homebrew workflow only. Undo: remove the variable.
+
+## Renaming the app without breaking updates (December 30, 2026)
+
+Scope: the display name, repository, disk image and cask changed to Nokcandu-Launcher; the bundle identifier, executable,
+URL scheme, launchd labels and data folder kept `nokcanlaunch`/`Nokcandu` ([rename](rename-to-nokcandu-launcher.md)).
+Evidence: the 0.17.1 updater looks for `Nokcanlaunch.app` in the disk image and `AppRollback.info` requires the
+`Nokcanlaunch` executable, so changing either would strand every installed copy on 0.17.1. The disk image carries a hidden
+APFS clone under the old name at no size cost (measured). Learning: before renaming a self-updating app, list every name the
+*shipped* updater checks and keep those; change only what users see.

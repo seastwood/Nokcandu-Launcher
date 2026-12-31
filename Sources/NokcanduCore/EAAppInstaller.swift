@@ -52,7 +52,7 @@ enum EAAppInstaller {
               let provider = reader.registration["ProviderKey"],
               provider.range(of: "^\\{[A-Fa-f0-9]{8}(?:-[A-Fa-f0-9]{4}){3}-[A-Fa-f0-9]{12}\\}$", options: .regularExpression) != nil,
               reader.registration["ExecutableName"] == "EAappInstaller.exe" else {
-            throw NokError("EA's installer format changed. Nokcanlaunch couldn't verify its Windows package; nothing was installed.")
+            throw NokError("EA's installer format changed. Nokcandu-Launcher couldn't verify its Windows package; nothing was installed.")
         }
         return Package(name: name, url: url, sha1: hash.lowercased(), size: size, version: reader.version, provider: provider)
     }
@@ -99,7 +99,7 @@ enum EAAppInstaller {
     }
     static let program = #"C:\Program Files\Electronic Arts\EA Desktop\EA Desktop\EADesktop.exe"#
     static func run(_ ctx: InstallContext, installer: URL) async throws {
-        guard let cab = NokPaths.bundledResource("cabextract") else { throw NokError("Nokcanlaunch's installer reader is missing. Update Nokcanlaunch first.") }
+        guard let cab = NokPaths.bundledResource("cabextract") else { throw NokError("Nokcandu-Launcher's installer reader is missing. Update Nokcandu-Launcher first.") }
         let work = ctx.workDir.appendingPathComponent("ea-package")
         try NokPaths.ensure(work)
         ctx.reportProgress("Reading EA's Windows package")

@@ -290,7 +290,7 @@ struct InstallerView: View {
                     InstallFolderPicker(folder: $installFolder)
                 }
                 HStack {
-                    Text("New games start untested. Nokcanlaunch suggests a graphics mode; you confirm it actually plays.")
+                    Text("New games start untested. Nokcandu-Launcher suggests a graphics mode; you confirm it actually plays.")
                         .font(.caption).foregroundStyle(.secondary)
                     Spacer()
                     Button(newSource == .steamLibrary ? "Open Steam Library" : newSource == .store ? "Open Store Library" : "Start") {
@@ -339,7 +339,7 @@ struct InstallerView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Add a Mac game").font(.headline)
-                        Text("Keep Mac games (like OpenMW) in the same library. Nokcanlaunch just opens them — nothing is changed or moved.")
+                        Text("Keep Mac games (like OpenMW) in the same library. Nokcandu-Launcher just opens them — nothing is changed or moved.")
                             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
@@ -611,7 +611,7 @@ struct InstallerView: View {
                         Text("The copy is the game's own: fixes, settings and mods change the copy, and it's removed with the game. The original stays as it is.")
                             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     } else {
-                        Text("Nothing is copied and no extra space is used. Nokcanlaunch keeps this folder unchanged: fixes that would change it are refused, and if the game itself changes files there (many save settings beside their program), you're told after it quits. The folder is kept if you remove the game; its drive must be connected to play. Tip: a copy to a folder on the same Mac drive is instant and uses no extra space until the game changes something.")
+                        Text("Nothing is copied and no extra space is used. Nokcandu-Launcher keeps this folder unchanged: fixes that would change it are refused, and if the game itself changes files there (many save settings beside their program), you're told after it quits. The folder is kept if you remove the game; its drive must be connected to play. Tip: a copy to a folder on the same Mac drive is instant and uses no extra space until the game changes something.")
                             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     Button("Add Game") {
@@ -807,7 +807,7 @@ struct GraphicsPicker: View {
     var customBody: some View {
         VStack(alignment: .leading, spacing: 8) {
             SettingRow(title: "Graphics",
-                       info: current.detail + (current.validated ? "" : " Not yet tested by Nokcanlaunch.") + " A ✓ marks the mode you confirmed plays well."
+                       info: current.detail + (current.validated ? "" : " Not yet tested by Nokcandu-Launcher.") + " A ✓ marks the mode you confirmed plays well."
                            + (current == .appleMetal && game.custom?.is64Bit == false && isGameLauncher
                               ? "\n\nApplies to the games this launcher starts (they must be 64-bit, like Diablo II: Resurrected). The launcher itself draws its window separately." : "")) {
                 Picker("Graphics", selection: Binding(get: { current }, set: { apply($0) })) {

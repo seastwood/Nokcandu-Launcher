@@ -27,7 +27,7 @@ public enum NokPaths {
         if FileManager.default.fileExists(atPath: legacy.path) { return legacy }
         return home.appendingPathComponent("Applications/Nokcandu Games", isDirectory: true)
     }
-    /// `~/Library/Application Support/Nokcandu`. Nokcanlaunch keeps this folder name: game apps made since 0.16
+    /// `~/Library/Application Support/Nokcandu`. Nokcandu-Launcher keeps this folder name: game apps made since 0.16
     /// read their helper settings from it (game-in-front, hot corners, IPX sessions), Nokcandu publishes its
     /// controller profiles there for the helper, and the installed engines and game records already live in it.
     public static var support: URL {

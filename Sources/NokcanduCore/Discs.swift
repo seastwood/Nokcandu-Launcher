@@ -90,7 +90,7 @@ public enum Discs {
                 if audio { note = "This disc includes separate CD music tracks. The ISO import keeps the game files but omits those tracks; LAV codecs cannot restore them. Keep the original CUE/BIN files." }
             }
             guard let l = try layout ?? detectLayout(track) else {
-                throw NokError("\(src.lastPathComponent) isn't a disc image format Nokcanlaunch can read (audio-only or unusual layout).")
+                throw NokError("\(src.lastPathComponent) isn't a disc image format Nokcandu-Launcher can read (audio-only or unusual layout).")
             }
             dest = support.appendingPathComponent(base + ".iso")
             if !fm.fileExists(atPath: dest.path) {

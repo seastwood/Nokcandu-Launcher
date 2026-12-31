@@ -1,13 +1,13 @@
 # Launcher connection
 
-Nokcanlaunch installs, launches and maintains games. Controller remapping is done by
+Nokcandu-Launcher installs, launches and maintains games. Controller remapping is done by
 [Nokcandu](https://github.com/seastwood/Nokcandu), a separate app. This document describes the small, optional
-protocol through which Nokcandu's controller profiles reach the games Nokcanlaunch runs.
+protocol through which Nokcandu's controller profiles reach the games Nokcandu-Launcher runs.
 
-The protocol is the one game apps made by Nokcandu 0.16 and earlier already speak, unchanged. Nokcanlaunch keeps
+The protocol is the one game apps made by Nokcandu 0.16 and earlier already speak, unchanged. Nokcandu-Launcher keeps
 the **helper side**: the helper library `nokcandu-rawmouse.dylib` built into every game app from `Resources/rawmouse`
 (the profile code is in `Resources/rawmouse/padmap.m`, with the pad engine `Sources/NokcanduPadEngine/padengine.c`
-compiled in). Nokcandu keeps the reading side. Nokcanlaunch's app itself only reads whether an environment uses a
+compiled in). Nokcandu keeps the reading side. Nokcandu-Launcher's app itself only reads whether an environment uses a
 profile (`Sources/NokcanduCore/HelperProfiles.swift`), so it can route controllers through Wine's SDL driver.
 
 ## Scope and guarantees
@@ -17,9 +17,9 @@ profile (`Sources/NokcanduCore/HelperProfiles.swift`), so it can route controlle
   Nokcandu 0.16 and earlier, still applies.
 - Nokcandu only reads a game's files and sends datagrams to sockets the helper created. It never writes into a game
   app, its Windows environment or its saves.
-- Nokcanlaunch owns everything inside the game: its Wine engine, its controller driver and its settings.
+- Nokcandu-Launcher owns everything inside the game: its Wine engine, its controller driver and its settings.
 - The names `~/Library/Application Support/Nokcandu/`, `Contents/SharedSupport/nokcandu/` and
-  `nokcandu-rawmouse.dylib` stay as they are although the app is now called Nokcanlaunch: Nokcandu recognises a
+  `nokcandu-rawmouse.dylib` stay as they are although the app is now called Nokcandu-Launcher: Nokcandu recognises a
   launcher game by that dylib, and installed game apps are never rebuilt.
 
 ## Recognising a launcher game

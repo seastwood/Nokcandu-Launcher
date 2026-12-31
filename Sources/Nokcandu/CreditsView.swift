@@ -27,15 +27,15 @@ struct CreditsSettings: View {
     static let groups: [Group] = [
         Group(title: "Running Windows games", projects: [
             Project(name: "Wine", by: "The Wine project and its contributors",
-                    what: "Runs Windows programs on the Mac. Nokcanlaunch's resizable window is built into its Mac driver.",
+                    what: "Runs Windows programs on the Mac. Nokcandu-Launcher's resizable window is built into its Mac driver.",
                     license: "LGPL 2.1", site: "https://www.winehq.org",
                     donate: [("Donate", "https://www.winehq.org/donate")]),
             Project(name: "Sikarugir", by: "Gcenx and contributors",
-                    what: "The Wine engines and app wrapper every Nokcanlaunch game runs in.",
+                    what: "The Wine engines and app wrapper every Nokcandu-Launcher game runs in.",
                     license: "LGPL 2.1 and others", site: "https://github.com/Sikarugir-App/Sikarugir",
                     donate: [("Ko-fi", "https://ko-fi.com/gcenx"), ("PayPal", "https://paypal.me/gcenx")]),
             Project(name: "Wine Mac driver work by CodeWeavers", by: "CodeWeavers, Inc. and Wine contributors",
-                    what: "Cross-process Metal surfaces and presentation notifications in Nokcanlaunch's Wine 11 driver, from their LGPL Wine sources.",
+                    what: "Cross-process Metal surfaces and presentation notifications in Nokcandu-Launcher's Wine 11 driver, from their LGPL Wine sources.",
                     license: "LGPL 2.1", site: "https://gitlab.winehq.org/wine/wine"),
             Project(name: "Cross-process child window layers", by: "The macgameport project",
                     what: "The patch that lets a launcher's helper process draw into its window (Wine bug 60263).",
@@ -93,9 +93,9 @@ struct CreditsSettings: View {
                     what: "Downloads Amazon Games titles.", license: "GPL 3",
                     site: "https://github.com/imLinguin/nile", donate: [("Ko-fi", "https://ko-fi.com/imlinguin")]),
         ]),
-        Group(title: "Used to build Nokcanlaunch", projects: [
+        Group(title: "Used to build Nokcandu-Launcher", projects: [
             Project(name: "llvm-mingw", by: "Martin Storsjö",
-                    what: "Compiles the Windows half of Nokcanlaunch's Wine driver.", license: "ISC; LLVM: Apache 2.0",
+                    what: "Compiles the Windows half of Nokcandu-Launcher's Wine driver.", license: "ISC; LLVM: Apache 2.0",
                     site: "https://github.com/mstorsjo/llvm-mingw"),
             Project(name: "Zig", by: "Zig Software Foundation",
                     what: "Builds the borderless-window helper.", license: "MIT",
@@ -109,7 +109,7 @@ struct CreditsSettings: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Nokcanlaunch stands on the work of these open-source projects. If one of them helps you play, consider supporting it.")
+                Text("Nokcandu-Launcher stands on the work of these open-source projects. If one of them helps you play, consider supporting it.")
                     .foregroundStyle(.secondary)
                 ForEach(Self.groups) { g in
                     SettingsSection(title: g.title) {
@@ -119,7 +119,7 @@ struct CreditsSettings: View {
                         }
                     }
                 }
-                Text("Nokcanlaunch also downloads some components that aren't open source, from their makers, when a game needs them: Apple's D3DMetal (part of the Sikarugir engine), NVIDIA PhysX, and Microsoft's DirectX and Visual C++ runtimes.")
+                Text("Nokcandu-Launcher also downloads some components that aren't open source, from their makers, when a game needs them: Apple's D3DMetal (part of the Sikarugir engine), NVIDIA PhysX, and Microsoft's DirectX and Visual C++ runtimes.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             .padding(20)

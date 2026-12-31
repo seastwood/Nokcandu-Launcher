@@ -9,12 +9,12 @@ public enum GameIcon {
     public static func hasChanges(_ g: InstalledGame) -> Bool { journal(g).hasChanges }
 
     public static func set(from executable: URL, for g: InstalledGame) throws {
-        guard supports(g) else { throw NokError("This icon editor is for Nokcanlaunch's Windows game apps.") }
+        guard supports(g) else { throw NokError("This icon editor is for Nokcandu-Launcher's Windows game apps.") }
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("nok-icon-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: work) }
         let staged = work.appendingPathComponent("chosen.icns")
         guard PEFile.writeIcns(from: executable, to: staged, workDir: work) else {
-            throw NokError("This program doesn't contain an icon Nokcanlaunch can use. Choose another EXE.")
+            throw NokError("This program doesn't contain an icon Nokcandu-Launcher can use. Choose another EXE.")
         }
         try apply(try Data(contentsOf: staged), for: g)
     }

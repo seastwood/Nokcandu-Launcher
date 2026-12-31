@@ -2,13 +2,13 @@ import AppKit
 import SwiftUI
 import NokcanduCore
 
-/// `Nokcanlaunch --ui-check <report file>`: lays out the main window at its smallest size in every sidebar tab, with
+/// `Nokcanlaunch --ui-check <report file>` (the executable keeps its pre-rename name): lays out the main window at its smallest size in every sidebar tab, with
 /// worst-case content (many games with very long names, warnings showing, a game selected), and checks that
 /// nothing needs more room than the window has. A view that does pushes the whole window's layout past its edges:
 /// the sidebar tabs, search field and footer end up off screen (a long login-item warning did this once).
 ///
 /// It runs with an inert model: no services start, no library is read, no setting is saved, and controllers
-/// aren't touched, so it can run while Nokcanlaunch itself is open. build-app.sh --test runs it before installing.
+/// aren't touched, so it can run while Nokcandu-Launcher itself is open. build-app.sh --test runs it before installing.
 enum UICheck {
     static var reportPath: String? {
         let args = CommandLine.arguments

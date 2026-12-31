@@ -24,7 +24,7 @@ parser.add_argument('--runtime-contents', type=Path, action='append', help='Loca
 args = parser.parse_args()
 library = args.app.resolve()/'Contents/Resources/nokcandu-rawmouse.dylib'
 if not library.is_file():
-    parser.error('Build Nokcanlaunch first (./build-app.sh).')
+    parser.error('Build Nokcandu-Launcher first (./build-app.sh).')
 
 def unpack(key, work):
     project, release, name, sha = ASSETS[key]

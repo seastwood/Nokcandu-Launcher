@@ -134,7 +134,7 @@ public enum Updates {
 
     static func releases(_ repo: String, perPage: Int = 5) async throws -> [GHRelease] {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases?per_page=\(perPage)")!)
-        req.setValue("Nokcanlaunch", forHTTPHeaderField: "User-Agent")
+        req.setValue("Nokcandu-Launcher", forHTTPHeaderField: "User-Agent")
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 30
         let (data, resp) = try await URLSession.shared.data(for: req)
@@ -175,7 +175,7 @@ public enum Updates {
 
     /// Downloads a release asset into Nokcandu's Downloads (reused if already there) and checks its SHA-256.
     static func download(_ a: ReleaseAsset, log: @escaping @Sendable (String) -> Void) async throws -> URL {
-        guard let want = a.sha256 else { throw NokError("\(a.name) has no published checksum; Nokcanlaunch won't install it.") }
+        guard let want = a.sha256 else { throw NokError("\(a.name) has no published checksum; Nokcandu-Launcher won't install it.") }
         try NokPaths.ensure(NokPaths.downloads)
         let dest = NokPaths.downloads.appendingPathComponent(a.name)
         if FileManager.default.fileExists(atPath: dest.path), (try? Hashing.sha256(file: dest)) == want { return dest }
@@ -221,7 +221,7 @@ extension RuntimeManager {
             if manifest(for: id)?.selfTest != true { try await runSelfTest(id: id, log: log) }
             return id
         }
-        if EngineSelfTests.failed(id) { throw NokError("\(engine) with template \(template) already failed Nokcanlaunch's test on this Mac. It isn't offered until a newer build appears.") }
+        if EngineSelfTests.failed(id) { throw NokError("\(engine) with template \(template) already failed Nokcandu-Launcher's test on this Mac. It isn't offered until a newer build appears.") }
         let fm = FileManager.default
         let work = NokPaths.support.appendingPathComponent("Work/runtime-\(UUID().uuidString.prefix(6))")
         let staging = NokPaths.runtimes.appendingPathComponent(".\(id)-incoming")
@@ -329,8 +329,8 @@ extension RuntimeManager {
             // Nokcandu's audio fixes find exact bytes in Wine's audio driver; say so if a new engine changed them.
             switch AudioBuffer.status(host: c) {
             case .needsFix, .fixed: log("Audio driver recognized: microphone fix and audio buffer will apply.")
-            case .unrecognized: log("⚠︎ This engine's audio driver isn't one Nokcanlaunch knows: microphones may not work in games that switch to it, and the audio buffer setting won't be available. Please report it on GitHub.")
-            case .missing: log("⚠︎ This engine has no Mac audio driver where Nokcanlaunch expects it.")
+            case .unrecognized: log("⚠︎ This engine's audio driver isn't one Nokcandu-Launcher knows: microphones may not work in games that switch to it, and the audio buffer setting won't be available. Please report it on GitHub.")
+            case .missing: log("⚠︎ This engine has no Mac audio driver where Nokcandu-Launcher expects it.")
             }
         } else {
             EngineSelfTests.record(id, passed: false)
@@ -364,9 +364,9 @@ extension RuntimeManager {
         }
         let defaultID = WineSelection.spec(for: WineSelection.defaultEngine()).id
         for id in WineSelection.protectedRuntimeIDs(defaultEngine: WineSelection.defaultEngine(), installs: InstallExecutor.savedInstalls()) {
-            out[id, default: Usage()].keptFor = id == defaultID ? "the engine new games use" : id == RecipeCatalog.sikarugirWine10.id ? "the tested engine Nokcanlaunch's recipes use" : "chosen for an unfinished installation"
+            out[id, default: Usage()].keptFor = id == defaultID ? "the engine new games use" : id == RecipeCatalog.sikarugirWine10.id ? "the tested engine Nokcandu-Launcher's recipes use" : "chosen for an unfinished installation"
         }
-        if out[RecipeCatalog.sikarugirWine10.id]?.keptFor == nil { out[RecipeCatalog.sikarugirWine10.id, default: Usage()].keptFor = "the tested engine Nokcanlaunch's recipes use" }
+        if out[RecipeCatalog.sikarugirWine10.id]?.keptFor == nil { out[RecipeCatalog.sikarugirWine10.id, default: Usage()].keptFor = "the tested engine Nokcandu-Launcher's recipes use" }
         for g in games { for e in PendingSettings.entries(for: g) { if case .wine(let id) = e.change { out[id, default: Usage()].keptFor = "waiting to be applied to \(g.name)" } } }
         return out
     }

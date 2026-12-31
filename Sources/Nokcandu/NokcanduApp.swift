@@ -19,7 +19,7 @@ struct NokcanduApp: App {
     var body: some Scene {
         // The app's own open-window action, so the Dock icon can reopen the window even if it was never shown.
         let _ = MainWindow.remember(openWindow)
-        WindowGroup("Nokcanlaunch", id: "library") {
+        WindowGroup("Nokcandu-Launcher", id: "library") {
             LibraryView()
                 .environmentObject(model)
                 .background(RememberOpenWindow())
@@ -44,7 +44,7 @@ struct NokcanduApp: App {
             if model.gamesEnabled { CommandMenu("Game") { GameCommands(model: model) } }
             CommandGroup(after: .help) {
                 Button("Getting Started…") { model.welcomePage = .choose; model.showWelcome = true }
-                Button("What's New in Nokcanlaunch") { model.showWhatsNew = true }
+                Button("What's New in Nokcandu-Launcher") { model.showWhatsNew = true }
                 Button("Report a Problem…") { model.showReport = true }
             }
         }
@@ -83,7 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         MainWindow.startDockTracking()
-        // `kill` (and tools that end apps with it) quits Nokcanlaunch like the Quit command does. A forced kill
+        // `kill` (and tools that end apps with it) quits Nokcandu-Launcher like the Quit command does. A forced kill
         // can't be caught.
         for number in [SIGTERM, SIGINT] {
             // A handler that does nothing, not "ignore": an ignored signal stays ignored in every game and tool
@@ -99,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Closing the window doesn't quit: games, installs and downloads keep going, and the Dock icon (or the menu
     /// bar menu, when it's on) brings the window back.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
-    /// Clicking the Dock icon, or opening Nokcanlaunch again from Spotlight or Finder. AppKit's own check counts
+    /// Clicking the Dock icon, or opening Nokcandu-Launcher again from Spotlight or Finder. AppKit's own check counts
     /// the menu bar item as an open window, so it never brought the closed window back.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         MainActor.assumeIsolated { MainWindow.reopen() }
@@ -408,7 +408,7 @@ struct GameRow: View {
         else if game.battleNet != nil { s = "Battle.net game" }
         else if let k = PCLaunchers.kind(of: game) { s = k.title }
         else if let h = game.hosted { s = "\(h.launcher.title) game" }
-        else { s = game.isManaged ? "Ready" : "Not set up by Nokcanlaunch" }
+        else { s = game.isManaged ? "Ready" : "Not set up by Nokcandu-Launcher" }
         let folder = GameFolders.folder(of: game)
         if !GameFolders.isStandard(folder), folder.path.hasPrefix("/Volumes/") { s += " · " + GameFolders.volumeName(folder) }
         else if let ext = GameMover.externalFiles(game), ext.path.hasPrefix("/Volumes/") { s += " · " + ext.pathComponents[2] }
@@ -520,7 +520,7 @@ struct RenameGameSheet: View {
             Text("Rename \(game.name)").font(.title2.bold())
             TextField("Name", text: $name).textFieldStyle(.roundedBorder)
             TextField("Subtitle (optional — leave empty for the usual status)", text: $subtitle).textFieldStyle(.roundedBorder)
-            Text("Shown in Nokcanlaunch, the Dock and Finder. Nokcanlaunch still recognizes it as “\(LibraryOrganizer.canonicalName(game))” for profiles, known fixes and anti-cheat info.")
+            Text("Shown in Nokcandu-Launcher, the Dock and Finder. Nokcandu-Launcher still recognizes it as “\(LibraryOrganizer.canonicalName(game))” for profiles, known fixes and anti-cheat info.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if let error { Text(error).font(.caption).foregroundStyle(.red) }
             HStack {
@@ -617,7 +617,7 @@ struct LibrarySheets: ViewModifier {
                 Button("Not Now", role: .cancel) { model.declineFoundFolders() }
             } message: {
                 Text(model.foundFolders.map { "\($0.games) game\($0.games == 1 ? "" : "s") in \($0.url.path.replacingOccurrences(of: NSHomeDirectory(), with: "~"))" }.joined(separator: "\n")
-                     + "\n\nThese were made with Nokcanlaunch. Adding them uses them where they are — nothing is copied.")
+                     + "\n\nThese were made with Nokcandu-Launcher. Adding them uses them where they are — nothing is copied.")
             }
             .sheet(isPresented: $model.showProfiles) {
                 ProfilesView(focusNumber: model.profileFocus).environmentObject(model)
@@ -722,14 +722,14 @@ struct OfflineGameRow: View {
 }
 
 
-/// Nokcanlaunch's menu-bar icon: the app icon's cornu, controller and play mark in their own colours (the app icon
+/// Nokcandu-Launcher's menu-bar icon: the app icon's cornu, controller and play mark in their own colours (the app icon
 /// without its tile, 36 px tall for Retina, from Tools/dev/render-icons.swift), shown at 18 pt. Not a template, so
 /// macOS doesn't tint it. Falls back to a controller symbol.
 struct MenuBarIcon: View {
     private static let image: NSImage? = Bundle.main.url(forResource: "MenuBarIcon", withExtension: "png").flatMap { NSImage(contentsOf: $0) }.map {
         $0.isTemplate = false
         $0.size = NSSize(width: 18 * $0.size.width / max($0.size.height, 1), height: 18)
-        $0.accessibilityDescription = "Nokcanlaunch"
+        $0.accessibilityDescription = "Nokcandu-Launcher"
         return $0
     }
     var body: some View {

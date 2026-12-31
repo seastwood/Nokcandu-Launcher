@@ -6,7 +6,7 @@ public actor StorageInventory {
     public enum Section: String, CaseIterable, Identifiable { case reclaim, drives, games, appData, leftovers
         public var id: String { rawValue }
         public var title: String {
-            switch self { case .reclaim: "Free Up Space"; case .drives: "Drives & folders"; case .games: "Games"; case .appData: "Nokcanlaunch data"; case .leftovers: "Leftovers" }
+            switch self { case .reclaim: "Free Up Space"; case .drives: "Drives & folders"; case .games: "Games"; case .appData: "Nokcandu-Launcher data"; case .leftovers: "Leftovers" }
         }
     }
     public struct Snapshot {

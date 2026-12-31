@@ -38,7 +38,7 @@ struct GameSettingsSection: View {
     var invalidKeys: [String] { envRows.map(\.key).filter { !$0.isEmpty && !CustomGames.isValidEnvName($0) } }
 
     var body: some View {
-        SettingsSection(title: "Launch", info: "How Nokcanlaunch starts this game: its name, the Windows program Play opens, the options passed to it, and its disc image. Saving writes the game's launcher again (the small start-up script that opens Wine and the game).") {
+        SettingsSection(title: "Launch", info: "How Nokcandu-Launcher starts this game: its name, the Windows program Play opens, the options passed to it, and its disc image. Saving writes the game's launcher again (the small start-up script that opens Wine and the game).") {
                 row("Name") {
                     TextField("Name", text: $draft.name).frame(maxWidth: 320)
                 }
@@ -92,7 +92,7 @@ struct GameSettingsSection: View {
                             Button { envRows.append(EnvRow(key: "", value: "")) } label: { Label("Add Variable", systemImage: "plus") }
                                 .buttonStyle(.borderless)
                             if !invalidKeys.isEmpty {
-                                Text("Not allowed: \(invalidKeys.joined(separator: ", ")). Names use letters, digits and _; PATH, WINEPREFIX, HOME and DYLD_FALLBACK_LIBRARY_PATH are managed by Nokcanlaunch.")
+                                Text("Not allowed: \(invalidKeys.joined(separator: ", ")). Names use letters, digits and _; PATH, WINEPREFIX, HOME and DYLD_FALLBACK_LIBRARY_PATH are managed by Nokcandu-Launcher.")
                                     .font(.caption).foregroundStyle(.orange)
                             }
                         }
@@ -101,7 +101,7 @@ struct GameSettingsSection: View {
                     PendingSettingBadge(title: "Advanced: environment variables")
                 }
                 if launcherEdited {
-                    Label("The launcher was edited outside Nokcanlaunch. Saving will replace it (the old one is kept so it can be undone).", systemImage: "exclamationmark.triangle")
+                    Label("The launcher was edited outside Nokcandu-Launcher. Saving will replace it (the old one is kept so it can be undone).", systemImage: "exclamationmark.triangle")
                         .font(.caption).foregroundStyle(.orange)
                 }
                 HStack {
@@ -112,7 +112,7 @@ struct GameSettingsSection: View {
                     Spacer()
                     Button("Rebuild Launcher") { save(force: true, always: true) }
                         .help("Regenerates the launcher from these settings.")
-                    InfoButton("Rebuild Launcher writes the game's start-up script again from these settings. Use it if the game stopped starting after an update or a change made outside Nokcanlaunch. Settings, saves and fixes stay as they are.")
+                    InfoButton("Rebuild Launcher writes the game's start-up script again from these settings. Use it if the game stopped starting after an update or a change made outside Nokcandu-Launcher. Settings, saves and fixes stay as they are.")
                 }
         }
         .onAppear(perform: checkLauncher)
@@ -120,7 +120,7 @@ struct GameSettingsSection: View {
             Button("Change Program") { changeProgram() }
             Button("Cancel", role: .cancel) { fixesToRedo = nil }
         } message: {
-            Text("These fixes were set up for the current program, so Nokcanlaunch undoes them first, switches the program, then sets them up again for the new one where they apply:\n\n"
+            Text("These fixes were set up for the current program, so Nokcandu-Launcher undoes them first, switches the program, then sets them up again for the new one where they apply:\n\n"
                  + (fixesToRedo ?? []).map { "• " + $0.title }.joined(separator: "\n")
                  + "\n\nA restore point is taken first, so you can go back.")
         }

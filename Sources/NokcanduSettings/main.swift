@@ -9,8 +9,8 @@ import NokcanduCore
                 let plan = try JSONDecoder().decode(AppRollback.Plan.self, from: Data(contentsOf: URL(fileURLWithPath: args[2])))
                 try AppRollback.replace(plan)
                 try? FileManager.default.removeItem(at: plan.archiveRoot.appendingPathComponent("last-failure.txt"))
-                try? Data("Nokcanlaunch was replaced successfully.".utf8).write(to: plan.archiveRoot.appendingPathComponent("last-result.txt"), options: .atomic)
-                print("Nokcanlaunch was replaced successfully.")
+                try? Data("Nokcandu-Launcher was replaced successfully.".utf8).write(to: plan.archiveRoot.appendingPathComponent("last-result.txt"), options: .atomic)
+                print("Nokcandu-Launcher was replaced successfully.")
             } catch {
                 fputs(error.localizedDescription + "\n", stderr)
                 // Return to the existing UI after a refused/failed replacement; the result file stays available.

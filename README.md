@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="140" alt="Nokcanlaunch icon">
+  <img src="Resources/AppIcon.png" width="140" alt="Nokcandu-Launcher icon">
 </p>
 
-<h1 align="center">Nokcanlaunch</h1>
+<h1 align="center">Nokcandu-Launcher</h1>
 
 <p align="center">
   <strong>A Windows and Mac game launcher for Apple silicon Macs, built on Wine.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/seastwood/Nokcanlaunch/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/seastwood/Nokcanlaunch?label=download&color=e0a46b"></a>
+  <a href="https://github.com/seastwood/Nokcandu-Launcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/seastwood/Nokcandu-Launcher?label=download&color=e0a46b"></a>
   <a href="https://discord.gg/FDZMVgPD2S"><img alt="Discord" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a>
   <img alt="Apple silicon, macOS 14 or newer" src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20Apple%20silicon-555">
   <a href="LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-555"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/seastwood/Nokcanlaunch/releases/latest"><strong>Download the latest release</strong></a> · <a href="https://discord.gg/FDZMVgPD2S">Discord</a> · <a href="docs/index.md">Docs</a>
+  <a href="https://github.com/seastwood/Nokcandu-Launcher/releases/latest"><strong>Download the latest release</strong></a> · <a href="https://discord.gg/FDZMVgPD2S">Discord</a> · <a href="docs/index.md">Docs</a>
 </p>
 
 <p align="center">
@@ -31,31 +31,31 @@
 - **Storage:** keep games on an external drive, move them, and see what uses space.
 - **Mac games** in the same library.
 
-Nokcanlaunch used to be the Games part of [Nokcandu](https://github.com/seastwood/Nokcandu). Controller remapping and streaming stay in Nokcandu; with both installed, Nokcandu's controller profiles apply in Nokcanlaunch's games (see [launcher connection](docs/launcher-connection.md) and [separation from Nokcandu](docs/separation-from-nokcandu.md)).
+Nokcandu-Launcher used to be the Games part of [Nokcandu](https://github.com/seastwood/Nokcandu). Controller remapping and streaming stay in Nokcandu; with both installed, Nokcandu's controller profiles apply in Nokcandu-Launcher's games (see [launcher connection](docs/launcher-connection.md) and [separation from Nokcandu](docs/separation-from-nokcandu.md)).
 
 ## Install
 
-1. Download `Nokcanlaunch-<version>.dmg` from the [latest release](https://github.com/seastwood/Nokcanlaunch/releases/latest) and drag **Nokcanlaunch** into **Applications**, or install it with [Homebrew](https://brew.sh):
+1. Download `Nokcandu-Launcher-<version>.dmg` from the [latest release](https://github.com/seastwood/Nokcandu-Launcher/releases/latest) and drag **Nokcandu-Launcher** into **Applications**, or install it with [Homebrew](https://brew.sh):
 
    ```bash
-   brew install --cask seastwood/tap/nokcanlaunch
+   brew install --cask seastwood/tap/nokcandu-launcher
    ```
 
-2. The first time, macOS says it can't verify the app: click **Done**, then **System Settings → Privacy & Security → Open Anyway**. After that, Nokcanlaunch updates itself to each full release. Betas are listed on the Releases page and installed by hand, and each downloaded beta may need **Open Anyway** again. With Homebrew, `brew uninstall --cask nokcanlaunch` removes it.
+2. The first time, macOS says it can't verify the app: click **Done**, then **System Settings → Privacy & Security → Open Anyway**. After that, Nokcandu-Launcher updates itself to each full release. Betas are listed on the Releases page and installed by hand, and each downloaded beta may need **Open Anyway** again. With Homebrew, `brew uninstall --cask nokcandu-launcher` removes it.
 3. For Windows games, the setup checklist installs Rosetta 2 and a tested Wine engine. Games you set up with Nokcandu 0.16 are already in the library.
 
 ## Good to know
 
-- Use only games you own. Nokcanlaunch doesn't include or download games.
+- Use only games you own. Nokcandu-Launcher doesn't include or download games.
 - Games with kernel-level anti-cheat generally can't run under Wine.
 - Apple has announced full Rosetta ends with macOS 28. Wine engines are Intel code today.
-- Problems? [Open an issue](https://github.com/seastwood/Nokcanlaunch/issues). For a game, save its **Diagnostics** report first.
+- Problems? [Open an issue](https://github.com/seastwood/Nokcandu-Launcher/issues). For a game, save its **Diagnostics** report first.
 - Security problems: please report them privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Build from source
 
 ```
-./build-app.sh --test --install   # test, build, install to ~/Applications/Nokcanlaunch.app
+./build-app.sh --test --install   # test, build, install to ~/Applications/Nokcanlaunch.app (the development copy keeps its file name)
 ./make-dmg.sh                     # release DMG in build/
 ```
 
@@ -63,10 +63,10 @@ Needs Xcode or the Command Line Tools (Swift 5.9+). To release, bump `VERSION`, 
 
 ## Credits & licenses
 
-Nokcanlaunch is licensed under the GNU General Public License, version 3 (see [LICENSE](LICENSE)). Releases up to and including 0.12.18 were published under the MIT license, and those copies keep it.
+Nokcandu-Launcher is licensed under the GNU General Public License, version 3 (see [LICENSE](LICENSE)). Releases up to and including 0.12.18 were published under the MIT license, and those copies keep it.
 
 - Downloaded at runtime from their official releases: Wine and the Sikarugir engine/wrapper (LGPL-2.1+, [Sikarugir-App](https://github.com/Sikarugir-App)), which bundle DXVK (zlib), Mesa KosmicKrisp (MIT), MoltenVK (Apache-2.0) and Apple's D3DMetal (Apple's license), and LAV Filters (GPL-2.0, on request).
 - When you use them: the store clients [gogdl](https://github.com/Heroic-Games-Launcher/heroic-gogdl), [legendary](https://github.com/derrod/legendary) and [nile](https://github.com/imLinguin/nile) (GPL-3.0, run as separate programs), [winetricks](https://github.com/Winetricks/winetricks) (LGPL-2.1+), fix data from [umu-protonfixes](https://github.com/Open-Wine-Components/umu-protonfixes) (BSD-2-Clause) and anti-cheat data from [AreWeAntiCheatYet](https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet) (MIT).
-- Nokcanlaunch's Wine Mac driver (for the resizable window) is built from Wine's source with the patches in [Engine/winemac](Engine/winemac) (LGPL-2.1+).
+- Nokcandu-Launcher's Wine Mac driver (for the resizable window) is built from Wine's source with the patches in [Engine/winemac](Engine/winemac) (LGPL-2.1+).
 
-**Settings → Credits** in the app lists every open-source project Nokcanlaunch uses, with links to support them. Nokcanlaunch isn't affiliated with Apple, Microsoft, Sony, Valve, Blizzard, GOG, Epic Games, Amazon, EA, Ubisoft or the Wine project.
+**Settings → Credits** in the app lists every open-source project Nokcandu-Launcher uses, with links to support them. Nokcandu-Launcher isn't affiliated with Apple, Microsoft, Sony, Valve, Blizzard, GOG, Epic Games, Amazon, EA, Ubisoft or the Wine project.

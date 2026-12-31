@@ -147,7 +147,7 @@ struct NotesSection: View {
                             Button("Restore This Setup…") { restoring = n }.padding(.top, 4)
                                 .disabled(Profiles.plan(p, for: game).gameSettings.isEmpty && Profiles.plan(p, for: game).sharedSettings.isEmpty)
                         } else {
-                            Text("This note is from before Nokcanlaunch kept full setups, so it can't be restored.").foregroundStyle(.secondary)
+                            Text("This note is from before Nokcandu-Launcher kept full setups, so it can't be restored.").foregroundStyle(.secondary)
                         }
                     }
                     .font(.caption).textSelection(.enabled)

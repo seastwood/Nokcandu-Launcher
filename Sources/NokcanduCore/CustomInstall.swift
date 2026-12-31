@@ -105,7 +105,7 @@ public enum CustomInstall {
                                  kind: .handoff, needs: ["installerPath"])
             case .disc:
                 return StageInfo(id: "acquire", title: "Install from the disc image",
-                                 detail: "Choose the game's disc image — or all of its discs (.iso, .cdr, .bin/.cue, .img/.ccd, .mdf). Nokcanlaunch keeps a copy inside the app, puts Disc 1 in drive D: and starts its setup; swap discs here when setup asks.",
+                                 detail: "Choose the game's disc image — or all of its discs (.iso, .cdr, .bin/.cue, .img/.ccd, .mdf). Nokcandu-Launcher keeps a copy inside the app, puts Disc 1 in drive D: and starts its setup; swap discs here when setup asks.",
                                  kind: .handoff, needs: ["isoPath"])
             case .steamLibrary:
                 return StageInfo(id: "acquire", title: "Install Steam and the game",
@@ -113,7 +113,7 @@ public enum CustomInstall {
                                  kind: .handoff, needs: ["steamAppID", "steamSetup"])
             case .steam:
                 return StageInfo(id: "acquire", title: "Download your Steam copy",
-                                 detail: "Opens Terminal with Valve's SteamCMD. Sign in and approve Steam Guard there — Nokcanlaunch never sees your password.",
+                                 detail: "Opens Terminal with Valve's SteamCMD. Sign in and approve Steam Guard there — Nokcandu-Launcher never sees your password.",
                                  kind: .handoff, needs: ["steamUser", "steamAppID"])
             case .store:
                 return StageInfo(id: "acquire", title: "Download the game",
@@ -242,7 +242,7 @@ public enum CustomInstall {
             guard let kind = ctx.input("store.kind").flatMap(Store.init(rawValue:)), let id = ctx.input("store.id") else {
                 throw NokError("This install doesn't say which store game to download.")
             }
-            guard StoreAccounts.isSignedIn(kind) else { throw NokError("Sign in to \(kind.title) in Nokcanlaunch's Store Library first.") }
+            guard StoreAccounts.isSignedIn(kind) else { throw NokError("Sign in to \(kind.title) in Nokcandu-Launcher's Store Library first.") }
             let folder = CustomInstall.gamesFolder(ctx)
             ctx.log("Downloading from \(kind.title)…")
             let r = try await StoreAccounts.download(StoreLink(store: kind, id: id), into: folder,
@@ -409,7 +409,7 @@ public enum CustomInstall {
             # Nokcandu: download your own Steam copy (Windows files). Sign in below; Nokcandu never sees your password.
             set -e
             \(q(steamcmd)) +@sSteamCmdForcePlatformType windows +force_install_dir \(q(dir.path)) +login \(q(user)) +app_update \(app) validate +quit
-            echo; echo "Finished. Return to Nokcanlaunch and press Continue."
+            echo; echo "Finished. Return to Nokcandu-Launcher and press Continue."
             """.write(to: script, atomically: true, encoding: .utf8)
             try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: script.path)
             let r = try Shell.run("/usr/bin/open", ["-a", "Terminal", script.path])
@@ -420,7 +420,7 @@ public enum CustomInstall {
         func steamLibrary(_ ctx: InstallContext) async throws {
             // Retired: Steam games come from Nokcandu's Steam Library, so every Steam game shares one Steam
             // (the per-game Steam install it did is in the history before 0.15.9).
-            throw NokError("Steam games are added from the Steam Library in Nokcanlaunch, so they share one Steam.")
+            throw NokError("Steam games are added from the Steam Library in Nokcandu-Launcher, so they share one Steam.")
         }
     }
 
@@ -430,7 +430,7 @@ public enum CustomInstall {
             source == .steamLibrary
             ? StageInfo(id: "exe", title: "How to start the game", detail: "Steam games start through Steam, so the app opens Steam and launches the game.", kind: .automatic)
             : StageInfo(id: "exe", title: "Choose the game's program",
-                        detail: "Pick the .exe that starts the game (Nokcanlaunch lists the likeliest first). If unsure, choose the one named after the game, not a setup or uninstaller.",
+                        detail: "Pick the .exe that starts the game (Nokcandu-Launcher lists the likeliest first). If unsure, choose the one named after the game, not a setup or uninstaller.",
                         kind: .handoff, needs: ["exe"])
         }
         func isDone(_ ctx: InstallContext) -> Bool {
@@ -536,7 +536,7 @@ public enum CustomInstall {
             } else if let src = iconSource, PEFile.writeIcns(from: src, to: icns, workDir: ctx.workDir) {
                 iconFile = icns.lastPathComponent
             } else {
-                ctx.log("Note: the game's .exe has no icon Nokcanlaunch could read; the app uses a plain icon.")
+                ctx.log("Note: the game's .exe has no icon Nokcandu-Launcher could read; the app uses a plain icon.")
             }
             let plist: [String: Any] = [
                 "CFBundleDevelopmentRegion": "English",
@@ -584,7 +584,7 @@ public enum CustomInstall {
 
     struct PlayTest: InstallStage {
         let info = StageInfo(id: "playtest", title: "Play test",
-                             detail: "Open the new app and actually play for a minute. If it looks wrong or won't start, try another graphics mode in Nokcanlaunch. Confirm only when it plays well.",
+                             detail: "Open the new app and actually play for a minute. If it looks wrong or won't start, try another graphics mode in Nokcandu-Launcher. Confirm only when it plays well.",
                              kind: .handoff, needs: ["playtest"])
         func isDone(_ ctx: InstallContext) -> Bool {
             ctx.state.inputs["playtest"] == "confirmed" && CustomGameConfig.load(contents: ctx.contents)?.confirmedGraphics != nil

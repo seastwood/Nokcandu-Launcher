@@ -1,6 +1,6 @@
 import Foundation
 
-/// The launcher's side of controller profiles. Nokcanlaunch doesn't make or edit profiles: Nokcandu (the remapper)
+/// The launcher's side of controller profiles. Nokcandu-Launcher doesn't make or edit profiles: Nokcandu (the remapper)
 /// publishes them in `~/Library/Application Support/Nokcandu/`, and the helper inside each game app applies them
 /// (see docs/launcher-connection.md). What the launcher still needs is to read whether a Windows environment will
 /// use one, so it can route its controllers through Wine's SDL driver. Maps a game app already has

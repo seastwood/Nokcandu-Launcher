@@ -131,7 +131,7 @@ public enum ZeroHourInstall {
 
     struct SteamContent: InstallStage {
         let info = StageInfo(id: "steam", title: "Download your Steam copy",
-                             detail: "Opens Terminal with Valve's SteamCMD. Sign in and approve Steam Guard there — Nokcanlaunch never sees your password. Or choose a folder that already has the Windows game files.",
+                             detail: "Opens Terminal with Valve's SteamCMD. Sign in and approve Steam Guard there — Nokcandu-Launcher never sees your password. Or choose a folder that already has the Windows game files.",
                              kind: .handoff)
         func isDone(_ ctx: InstallContext) -> Bool {
             let fm = FileManager.default
@@ -169,7 +169,7 @@ public enum ZeroHourInstall {
             set -e
             \(q(steamcmd)) +@sSteamCmdForcePlatformType windows +force_install_dir \(q(ctx.gameFiles.path)) +login \(q(user)) +app_update \(ZeroHourInstall.steamAppID) validate +quit
             echo
-            echo "Finished. Return to Nokcanlaunch and press Continue."
+            echo "Finished. Return to Nokcandu-Launcher and press Continue."
             """
             try body.write(to: script, atomically: true, encoding: .utf8)
             try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: script.path)
@@ -256,7 +256,7 @@ public enum ZeroHourInstall {
                 FileManager.default.fileExists(atPath: ctx.contents.appendingPathComponent("Resources/refresh-launcher.py").path)
         }
         func run(_ ctx: InstallContext) async throws {
-            guard let helper = NokPaths.bundledResource("refresh-generals-launcher.py") else { throw NokError("Helper missing from Nokcanlaunch.app") }
+            guard let helper = NokPaths.bundledResource("refresh-generals-launcher.py") else { throw NokError("Helper missing from the Nokcandu-Launcher app") }
             let dst = ctx.contents.appendingPathComponent("Resources/refresh-launcher.py")
             try? FileManager.default.removeItem(at: dst)
             try FileManager.default.copyItem(at: helper, to: dst)
@@ -381,7 +381,7 @@ public enum ZeroHourInstall {
         func run(_ ctx: InstallContext) async throws {
             let fm = FileManager.default
             guard let template = NokPaths.bundledResource("generals-launcher"),
-                  let screen = NokPaths.bundledResource("screen-size") else { throw NokError("Launcher template missing from Nokcanlaunch.app") }
+                  let screen = NokPaths.bundledResource("screen-size") else { throw NokError("Launcher template missing from the Nokcandu-Launcher app") }
             let launcher = ctx.contents.appendingPathComponent("MacOS/generals-launcher")
             try? fm.removeItem(at: launcher)
             let original = try String(contentsOf: template, encoding: .utf8)

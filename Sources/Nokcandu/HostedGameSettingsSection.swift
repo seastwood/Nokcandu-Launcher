@@ -9,7 +9,7 @@ struct HostedGameSettingsSection: View {
     @State private var busy = false
     @State private var styleEdited = false
     var body: some View {
-        SettingsSection(title: "Game Settings", info: game.hosted.map { "These settings apply only when you start this game from Nokcanlaunch or its Mac app. \($0.launcher.title) keeps its own graphics settings. Saved changes apply automatically once all programs in its Windows environment close." }) {
+        SettingsSection(title: "Game Settings", info: game.hosted.map { "These settings apply only when you start this game from Nokcandu-Launcher or its Mac app. \($0.launcher.title) keeps its own graphics settings. Saved changes apply automatically once all programs in its Windows environment close." }) {
                 SettingRow(title: "Graphics") {
                     Picker("Graphics", selection: $settings.graphics) {
                         Text("Same as launcher").tag(GraphicsPreset?.none)
@@ -32,7 +32,7 @@ struct HostedGameSettingsSection: View {
                 Button("Save Game Settings") {
                     var value = settings
                     if !styleEdited, CompatibilityFixes.isEnabled(.borderless, for: game) { value.borderless = true }
-                    model.changeSetting(for: game, title: "Game Settings", success: "Game settings saved. Start this game from Nokcanlaunch to use them.", change: .hosted(value))
+                    model.changeSetting(for: game, title: "Game Settings", success: "Game settings saved. Start this game from Nokcandu-Launcher to use them.", change: .hosted(value))
                 }
                 if BC2DisplaySettings.supports(game) {
                     Button("Use Recommended BC2 Display Settings") {

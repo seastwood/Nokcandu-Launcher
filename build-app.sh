@@ -12,7 +12,7 @@ if [ -n "${NOKCANDU_SWIFTPM_BUILD_SYSTEM:-}" ]; then SWIFT_OPTIONS+=(--build-sys
 cd "$(dirname "$0")"
 # Development only: `touch .run` (with .rebuild) runs ./run.sh instead of building; output in run.log.
 if [ -e .run ]; then rm -f .run; { echo "== $(date)"; /bin/bash ./run.sh; echo "EXIT=$?"; } > run.log 2>&1; exit 0; fi
-# Development only: `touch .sample` to capture what a running Nokcanlaunch is doing (sample.txt) instead of building.
+# Development only: `touch .sample` to capture what a running Nokcandu-Launcher is doing (sample.txt) instead of building.
 if [ -e .sample ]; then rm -f .sample; /usr/bin/sample Nokcanlaunch 2 -file sample.txt >/dev/null 2>&1 || true; exit 0; fi
 
 # Development only: `touch .install-agent` to run the watcher at login (launchd) instead of a Terminal window.
@@ -75,8 +75,8 @@ chmod 755 "$APP/Contents/Resources/generals-launcher" "$APP/Contents/Resources/s
 xcrun clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -O2 -Wall -Wextra -Werror -framework CoreFoundation Resources/launcher-entry/main.c -o "$APP/Contents/Resources/nokcandu-launcher"
 ./Resources/borderless/build.sh "$(pwd)/$APP/Contents/Resources"
 ./Resources/cabextract/build.sh "$(pwd)/$APP/Contents/Resources"
-# Nokcanlaunch's helper library loaded into Wine: raw mouse, hot corners, game names, sound that follows the Mac's
-# devices and Bonjour from the Mac (the resizable window lives in Nokcanlaunch's Wine Mac driver, Engine/winemac).
+# Nokcandu-Launcher's helper library loaded into Wine: raw mouse, hot corners, game names, sound that follows the Mac's
+# devices and Bonjour from the Mac (the resizable window lives in Nokcandu-Launcher's Wine Mac driver, Engine/winemac).
 # Built for both x86_64 (today's Wine runs under Rosetta) and arm64 (a native Wine later) — nothing in it is
 # specific to one architecture.
 HELPER_BUILD="$( { cat Resources/rawmouse/*.[cmh] Sources/NokcanduPadEngine/padengine.c Sources/NokcanduPadEngine/include/padengine.h; printf '%s' 'macos11-universal-O2-v1'; } | shasum -a 256 | cut -d' ' -f1)"
@@ -87,9 +87,9 @@ xcrun clang -arch x86_64 -arch arm64 -mmacosx-version-min=11.0 -dynamiclib -fobj
   -ISources/NokcanduPadEngine/include \
   -install_name @rpath/nokcandu-rawmouse.dylib "-DNOKCANDU_HELPER_BUILD=\"$HELPER_BUILD\"" \
   -o "$APP/Contents/Resources/nokcandu-rawmouse.dylib" Resources/rawmouse/rawmouse.m Resources/rawmouse/audiofollow.m Resources/rawmouse/bonjourbridge.m Resources/rawmouse/micguard.m Resources/rawmouse/socket-events.c Resources/rawmouse/helper-state.c Resources/rawmouse/commit-memory.c Sources/NokcanduPadEngine/padengine.c
-# Nokcanlaunch's Wine Mac drivers (resizable game windows), one per Wine version in Engine/winemac/SUPPORTED_WINE,
+# Nokcandu-Launcher's Wine Mac drivers (resizable game windows), one per Wine version in Engine/winemac/SUPPORTED_WINE,
 # built by Engine/winemac/build.sh into build/winemac-<version> (Wine 10.0's may also be in build/winemac).
-# Bundled as Resources/winemac/<version>/; Nokcanlaunch puts each into engines of that Wine version.
+# Bundled as Resources/winemac/<version>/; Nokcandu-Launcher puts each into engines of that Wine version.
 rm -rf "$APP/Contents/Resources/winemac"
 for V in $(cat Engine/winemac/SUPPORTED_WINE); do
   D="build/winemac-$V"; [ -f "$D/x86_64-unix/winemac.so" ] || { [ "$V" = 10.0 ] && D=build/winemac; }
@@ -99,12 +99,12 @@ for V in $(cat Engine/winemac/SUPPORTED_WINE); do
     echo "$V" > "$APP/Contents/Resources/winemac/$V/wine-version"
     [ -f "$D/server-requests" ] && cp "$D/server-requests" "$APP/Contents/Resources/winemac/$V/"
   elif [ "${NOKCANDU_REQUIRE_WINEMAC:-0}" = 1 ]; then
-    echo "Nokcanlaunch's Wine Mac driver for Wine $V isn't built (Engine/winemac/build.sh): a release needs it."; exit 1
+    echo "Nokcandu-Launcher's Wine Mac driver for Wine $V isn't built (Engine/winemac/build.sh): a release needs it."; exit 1
   else
     echo "Note: no Wine Mac driver for Wine $V here (the resizable window won't be offered on those engines)."
   fi
 done
-# Nokcanlaunch's Wine Mac driver for Apple silicon engines (winenokmac, Engine/winemac/build-metalsharp.sh), one per
+# Nokcandu-Launcher's Wine Mac driver for Apple silicon engines (winenokmac, Engine/winemac/build-metalsharp.sh), one per
 # supported MetalSharp release in Engine/winemac/SUPPORTED_METALSHARP, bundled as Resources/winenokmac/<Wine version>/.
 rm -rf "$APP/Contents/Resources/winenokmac"
 for R in $(cat Engine/winemac/SUPPORTED_METALSHARP 2>/dev/null); do
@@ -114,7 +114,7 @@ for R in $(cat Engine/winemac/SUPPORTED_METALSHARP 2>/dev/null); do
     mkdir -p "$APP/Contents/Resources/winenokmac/$W"
     cp -R "$D/aarch64-unix" "$D/aarch64-windows" "$D/i386-windows" "$D/server-requests" "$D/engine" "$D/wine-version" "$APP/Contents/Resources/winenokmac/$W/"
   elif [ "${NOKCANDU_REQUIRE_WINEMAC:-0}" = 1 ]; then
-    echo "Nokcanlaunch's Wine Mac driver for MetalSharp $R isn't built (Engine/winemac/build-metalsharp.sh): a release needs it."; exit 1
+    echo "Nokcandu-Launcher's Wine Mac driver for MetalSharp $R isn't built (Engine/winemac/build-metalsharp.sh): a release needs it."; exit 1
   else
     echo "Note: no Wine Mac driver for MetalSharp $R here (no resizable window on that Apple silicon engine)."
   fi
@@ -198,8 +198,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
   <key>CFBundleExecutable</key><string>Nokcanlaunch</string>
   <key>CFBundleIdentifier</key><string>io.github.seastwood.nokcanlaunch</string>
-  <key>CFBundleName</key><string>Nokcanlaunch</string>
-  <key>CFBundleDisplayName</key><string>Nokcanlaunch</string>
+  <key>CFBundleName</key><string>Nokcandu-Launcher</string>
+  <key>CFBundleDisplayName</key><string>Nokcandu-Launcher</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>
@@ -213,15 +213,15 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleURLName</key><string>Battle.net sign-in return (forwarded to Battle.net in Wine)</string>
     <key>CFBundleURLSchemes</key><array><string>battlenet</string><string>blizzard</string></array>
   </dict><dict>
-    <key>CFBundleURLName</key><string>Nokcanlaunch game profiles and stores</string>
+    <key>CFBundleURLName</key><string>Nokcandu-Launcher game profiles and stores</string>
     <key>CFBundleURLSchemes</key><array><string>nokcanlaunch</string></array>
   </dict></array>
-  <key>NSMicrophoneUsageDescription</key><string>Games started from Nokcanlaunch can use your microphone for voice chat.</string>
-  <key>NSLocalNetworkUsageDescription</key><string>Games started from Nokcanlaunch can find other computers on your network for LAN play.</string>
-  <key>NSDocumentsFolderUsageDescription</key><string>Nokcanlaunch reads and adjusts some games' settings in your Documents folder.</string>
-  <key>NSDownloadsFolderUsageDescription</key><string>Nokcanlaunch installs games from installers and disc images you choose in Downloads.</string>
-  <key>NSRemovableVolumesUsageDescription</key><string>Nokcanlaunch keeps games and game files on drives you choose, like an external SSD.</string>
-  <key>NSNetworkVolumesUsageDescription</key><string>Nokcanlaunch can install games from a network drive you choose.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Games started from Nokcandu-Launcher can use your microphone for voice chat.</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Games started from Nokcandu-Launcher can find other computers on your network for LAN play.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>Nokcandu-Launcher reads and adjusts some games' settings in your Documents folder.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>Nokcandu-Launcher installs games from installers and disc images you choose in Downloads.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>Nokcandu-Launcher keeps games and game files on drives you choose, like an external SSD.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>Nokcandu-Launcher can install games from a network drive you choose.</string>
 ${NOKCANDU_TEAM_ID:+  <key>NokcanduTrustedTeamID</key><string>${NOKCANDU_TEAM_ID}</string>}
 </dict>
 </plist>
@@ -231,7 +231,7 @@ PLIST
 codesign --force ${HARDEN[@]+"${HARDEN[@]}"} ${SIGN_KC[@]+"${SIGN_KC[@]}"} --sign "$SIGN_ID" "$APP/Contents/Resources/screen-size"
 codesign --force ${HARDEN[@]+"${HARDEN[@]}"} ${SIGN_KC[@]+"${SIGN_KC[@]}"} --sign "$SIGN_ID" "$APP/Contents/Resources/nokcandu-settings"
 # The app's entitlements. With the hardened runtime (Developer ID, needed for notarization), macOS denies the
-# microphone unless the app declares it: games started from Nokcanlaunch use it for voice chat.
+# microphone unless the app declares it: games started from Nokcandu-Launcher use it for voice chat.
 # Virtual controllers on the Mac (CoreHID) need Apple's com.apple.developer.hid.virtual.device entitlement, which only
 # works with an Apple-issued provisioning profile that grants it. Without one macOS kills an app that claims it, so
 # it's added only when NOKCANDU_PROVISIONING_PROFILE points at such a profile (Developer ID signing). A restricted
@@ -257,8 +257,8 @@ echo "Built $(pwd)/$APP"
 if [ "${1:-}" = --install ]; then
   bash scripts/check-signing-continuity.sh "$HOME/Applications/Nokcanlaunch.app" "$APP"
   mkdir -p "$HOME/Applications"
-  # Development only: `touch .quit-for-install` to quit a running Nokcanlaunch (as Cmd-Q does), install, and open
-  # the new one. Without it, installing stops if Nokcanlaunch is running. Games keep running: they are apps of
+  # Development only: `touch .quit-for-install` to quit a running Nokcandu-Launcher (as Cmd-Q does), install, and open
+  # the new one. Without it, installing stops if Nokcandu-Launcher is running. Games keep running: they are apps of
   # their own.
   REOPEN=0
   if [ -e .quit-for-install ] && /usr/bin/pgrep -xq Nokcanlaunch; then
@@ -271,5 +271,5 @@ if [ "${1:-}" = --install ]; then
   fi
   "$APP/Contents/Resources/nokcandu-settings" --install-app "$(pwd)/$APP" "$HOME/Applications/Nokcanlaunch.app"
   echo "Installed ~/Applications/Nokcanlaunch.app"
-  if [ "$REOPEN" = 1 ]; then /usr/bin/open "$HOME/Applications/Nokcanlaunch.app"; echo "Reopened Nokcanlaunch"; fi
+  if [ "$REOPEN" = 1 ]; then /usr/bin/open "$HOME/Applications/Nokcanlaunch.app"; echo "Reopened Nokcandu-Launcher"; fi
 fi

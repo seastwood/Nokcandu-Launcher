@@ -44,7 +44,7 @@ public enum RawMouse {
     /// already mapping the previous inode keep it until their next normal launch.
     @discardableResult
     static func ensureLibrary(contents: URL, source: URL? = nil) throws -> Bool {
-        guard let source = source ?? bundledLibrary else { throw NokError("Nokcanlaunch's audio/input helper is missing from this app. Reinstall Nokcanlaunch.") }
+        guard let source = source ?? bundledLibrary else { throw NokError("Nokcandu-Launcher's audio/input helper is missing from this app. Reinstall Nokcandu-Launcher.") }
         let destination = folder(contents).appendingPathComponent(dylibName)
         guard destination.resolvingSymlinksInPath() == destination else { throw NokError("The audio/input helper path is linked. It was preserved.") }
         let data = try Data(contentsOf: source)
@@ -65,7 +65,7 @@ public enum RawMouse {
 
     @discardableResult
     static func ensureScreenTool(contents: URL, source: URL? = nil) throws -> Bool {
-        guard let source = source ?? NokPaths.bundledResource("screen-size") else { throw NokError("The screen helper is missing from Nokcanlaunch.") }
+        guard let source = source ?? NokPaths.bundledResource("screen-size") else { throw NokError("The screen helper is missing from Nokcandu-Launcher.") }
         let dst = folder(contents).appendingPathComponent("screen-size")
         guard dst.resolvingSymlinksInPath() == dst else { throw NokError("The screen helper is linked; it was preserved.") }
         let data = try Data(contentsOf: source), sha = try Hashing.sha256(file: source)

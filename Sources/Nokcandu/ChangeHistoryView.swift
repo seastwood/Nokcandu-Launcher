@@ -29,7 +29,7 @@ struct ChangeHistorySection: View {
         if embedded {
             if entries.isEmpty { Text("No changes yet.").font(.callout).foregroundStyle(.secondary) } else { rows }
         } else if !entries.isEmpty {
-            SettingsSection(title: "Recent Changes", info: "What Nokcanlaunch changed for this game, newest first.") { rows }
+            SettingsSection(title: "Recent Changes", info: "What Nokcandu-Launcher changed for this game, newest first.") { rows }
         }
         }
         .task(id: "\(game.id)-\(model.libraryRevision)") {
@@ -91,7 +91,7 @@ struct HistoryRestoreSection: View {
     @State private var hasBackups = false
 
     var body: some View {
-        SettingsSection(title: "History & Restore", info: "Recent Changes lists what Nokcanlaunch changed for this game, newest first: a fix can be undone here, other changes are changed back where they were made (the arrow takes you there). Restore points bring back the whole game app as it was. Settings backups are earlier copies of the game's own settings files.") {
+        SettingsSection(title: "History & Restore", info: "Recent Changes lists what Nokcandu-Launcher changed for this game, newest first: a fix can be undone here, other changes are changed back where they were made (the arrow takes you there). Restore points bring back the whole game app as it was. Settings backups are earlier copies of the game's own settings files.") {
             Text("Recent Changes").font(.subheadline.bold())
             ChangeHistorySection(game: game, embedded: true)
             if RestorePoints.hostApp(for: game) != nil {

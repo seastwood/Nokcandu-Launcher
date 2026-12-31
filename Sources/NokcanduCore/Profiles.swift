@@ -163,9 +163,9 @@ public struct GameProfile: Codable, Hashable {
             body = String(text[r]).replacingOccurrences(of: #"^```(?:json)?\s*\n"#, with: "", options: .regularExpression)
                 .replacingOccurrences(of: "\n```", with: "")
         }
-        guard let d = body.data(using: .utf8) else { throw NokError("That isn't a Nokcanlaunch profile.") }
+        guard let d = body.data(using: .utf8) else { throw NokError("That isn't a Nokcandu-Launcher profile.") }
         do { return try JSONDecoder().decode(GameProfile.self, from: d) }
-        catch { throw NokError("That isn't a valid Nokcanlaunch profile: \(error.localizedDescription)") }
+        catch { throw NokError("That isn't a valid Nokcandu-Launcher profile: \(error.localizedDescription)") }
     }
 }
 

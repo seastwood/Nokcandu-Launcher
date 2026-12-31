@@ -14,7 +14,7 @@ struct ExternalEnginesSection: View {
     @State private var addingSource = false
 
     var body: some View {
-        SettingsSection(title: "Other Wine engines (preview)", info: "Engines from other projects. Apple silicon ones are Wine built for Apple silicon, with an x86 emulator (FEX) that runs Intel Windows programs instead of Rosetta, which macOS 28 mostly removes. These come from other projects and are kept exactly as their makers built them, so some of Nokcanlaunch's features that work by adjusting the engine aren't available with them: raw mouse input from Nokcanlaunch's helper, the resizable game window, the audio buffer setting, and the game's own name in the Dock. Pick one in a game's Wine settings: it downloads then, and Roll Back returns to the previous engine. Here you can add other sources, or any Wine engine you've downloaded (\"Add Engine From File…\"), Intel or Apple silicon, and remove installed ones. An engine that isn't signed by its makers is copied in, and Nokcanlaunch's own features work with it as with its usual engines.") {
+        SettingsSection(title: "Other Wine engines (preview)", info: "Engines from other projects. Apple silicon ones are Wine built for Apple silicon, with an x86 emulator (FEX) that runs Intel Windows programs instead of Rosetta, which macOS 28 mostly removes. These come from other projects and are kept exactly as their makers built them, so some of Nokcandu-Launcher's features that work by adjusting the engine aren't available with them: raw mouse input from Nokcandu-Launcher's helper, the resizable game window, the audio buffer setting, and the game's own name in the Dock. Pick one in a game's Wine settings: it downloads then, and Roll Back returns to the previous engine. Here you can add other sources, or any Wine engine you've downloaded (\"Add Engine From File…\"), Intel or Apple silicon, and remove installed ones. An engine that isn't signed by its makers is copied in, and Nokcandu-Launcher's own features work with it as with its usual engines.") {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(installed, id: \.id) { e in
                     HStack(alignment: .firstTextBaseline) {
@@ -90,7 +90,7 @@ struct AddEngineSourceSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Add an Engine Source").font(.title3.bold())
-            Text("A GitHub project that publishes Apple silicon Wine builds. Nokcanlaunch installs its newest release whose file name matches the pattern and has a published SHA-256.")
+            Text("A GitHub project that publishes Apple silicon Wine builds. Nokcandu-Launcher installs its newest release whose file name matches the pattern and has a published SHA-256.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             TextField("Name", text: $name)
             TextField("Repository (owner/name)", text: $repo)

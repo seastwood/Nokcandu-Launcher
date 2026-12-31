@@ -121,12 +121,12 @@ public enum HostedSettings {
         let current = try String(contentsOf: launcher, encoding: .utf8), old = load(game)
         guard current == PCLaunchers.legacyLauncherScript(link) || current == PCLaunchers.launcherScript(link, legacyProcessDetection: true) ||
                 old.launcherSHA == Hashing.sha256(data: Data(current.utf8)) else {
-            throw NokError("This game's launcher was edited outside Nokcanlaunch, so it was kept. Restore the generated launcher before changing settings.")
+            throw NokError("This game's launcher was edited outside Nokcandu-Launcher, so it was kept. Restore the generated launcher before changing settings.")
         }
     }
     public static func save(_ settings: Settings, for game: InstalledGame) throws {
         let launcher = game.launcherURL ?? game.contents.appendingPathComponent("MacOS/\(CustomGames.launcherName)")
-        guard let link = game.hosted else { throw NokError("Choose an EA or Ubisoft game added to Nokcanlaunch.") }
+        guard let link = game.hosted else { throw NokError("Choose an EA or Ubisoft game added to Nokcandu-Launcher.") }
         if GameLauncher.runState(of: game) != .notRunning { throw NokError("Quit this game before changing its launch settings.") }
         var value = settings
         try validateLauncher(game)
@@ -152,10 +152,10 @@ public enum HostedSettings {
         let stamp = folder.appendingPathComponent("owned-helpers.json")
         var known = ((try? Data(contentsOf: stamp)).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) }) ?? [:]
         for (name, ext) in [("launcher", "exe"), ("window", "dll")] {
-            guard let source = NokPaths.bundledResource("borderless-\(arch).\(ext)") else { throw NokError("Nokcanlaunch's borderless helper is missing. Update Nokcanlaunch first.") }
+            guard let source = NokPaths.bundledResource("borderless-\(arch).\(ext)") else { throw NokError("Nokcandu-Launcher's borderless helper is missing. Update Nokcandu-Launcher first.") }
             let target = folder.appendingPathComponent(name + "." + ext), want = try Hashing.sha256(file: source)
             let current = try? Hashing.sha256(file: target)
-            guard current == nil || current == want || current == known[target.lastPathComponent] else { throw NokError("The borderless helper was edited outside Nokcanlaunch; it was kept unchanged.") }
+            guard current == nil || current == want || current == known[target.lastPathComponent] else { throw NokError("The borderless helper was edited outside Nokcandu-Launcher; it was kept unchanged.") }
             try NokPaths.ensure(folder)
             if current != want { try Data(contentsOf: source).write(to: target, options: .atomic) }
             known[target.lastPathComponent] = want

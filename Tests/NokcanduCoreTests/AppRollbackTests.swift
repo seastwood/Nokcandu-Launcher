@@ -65,10 +65,18 @@ final class AppRollbackTests: XCTestCase {
         let current = try app("Nokcandu's App", version: "2")
         let a = try AppRollback.archive(current, in: archives), b = try AppRollback.archive(current, in: archives)
         XCTAssertEqual(a.id, b.id)
-        let command = a.folder(in: archives).appendingPathComponent("Restore Nokcanlaunch.command")
+        let command = a.folder(in: archives).appendingPathComponent("Restore Nokcandu-Launcher.command")
         XCTAssertTrue(FileManager.default.fileExists(atPath: command.path))
         XCTAssertTrue(try Shell.run("/bin/bash", ["-n", command.path]).ok)
         XCTAssertTrue(try String(contentsOf: command).contains(CustomGames.shellQuote(current.path)))
+    }
+    func testCopySavedBeforeTheRenameIsStillReused() throws {
+        let current = try app("Renamed", version: "2")
+        let a = try AppRollback.archive(current, in: archives)
+        let folder = a.folder(in: archives)
+        try FileManager.default.moveItem(at: folder.appendingPathComponent("Restore Nokcandu-Launcher.command"),
+                                         to: folder.appendingPathComponent("Restore Nokcanlaunch.command"))
+        XCTAssertEqual(try AppRollback.archive(current, in: archives).id, a.id)
     }
     func testDisplacedDestinationCollisionAndBackupTamperPreserveCurrent() throws {
         let current = try app("Current", version: "2"), old = try app("Old", version: "1", code: 1)
@@ -99,7 +107,7 @@ final class AppRollbackTests: XCTestCase {
         XCTAssertTrue(result.ok, result.combined)
         let saved = try XCTUnwrap(AppRollback.saved(in: archives).first)
         XCTAssertEqual(saved.version, "2")
-        XCTAssertTrue(FileManager.default.isExecutableFile(atPath: saved.folder(in: archives).appendingPathComponent("Restore Nokcanlaunch.command").path))
+        XCTAssertTrue(FileManager.default.isExecutableFile(atPath: saved.folder(in: archives).appendingPathComponent("Restore Nokcandu-Launcher.command").path))
         XCTAssertEqual(try AppRollback.info(current).0, "1")
     }
 
