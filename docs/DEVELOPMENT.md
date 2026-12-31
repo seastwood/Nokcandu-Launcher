@@ -86,7 +86,7 @@ Repository secrets this repository needs (separate from Nokcandu's; GitHub doesn
 | `NOKCANDU_SIGNING_P12`, `NOKCANDU_SIGNING_PASSWORD` | The self-made "Nokcandu Signing" identity from `scripts/make-signing-identity.sh` (base64 .p12 and its password). The release workflow refuses to publish without it or a Developer ID. Nokcandu-Launcher uses the same identity as Nokcandu. |
 | `HOMEBREW_TAP_TOKEN` | Optional: lets the Homebrew workflow write `Casks/nokcandu-launcher.rb` to the tap after a full release (see `packaging/homebrew/README.md`). |
 
-Push a release tag when no other `xcode-27` run (Nokcandu or Nokcandu-Launcher CI) is queued; the `Runner retry` workflow re-runs CI or Release runs that GitHub dropped while waiting for a runner, up to attempt 3.
+Push a release tag when no other `xcode-27` run (Nokcandu or Nokcandu-Launcher CI) is queued; the `Runner retry` workflow re-runs CI, Release or Homebrew runs that GitHub dropped while waiting for a runner, up to attempt 3.
 
 ## Notarized releases (optional)
 

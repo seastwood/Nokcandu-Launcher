@@ -528,8 +528,8 @@ first 0.17.1 DMG should reinstall 0.17.1 or take the next release. Undo: not app
 ## Homebrew cask description must not name the platform (December 24, 2026)
 
 The Homebrew job after the 0.17.1 release failed at `brew style`: rule `Cask/Desc` rejects a description that names
-the platform ("Mac"), so the cask was never installed, tested or written. `packaging/homebrew/nokcanlaunch.rb.in` now reads
-"Game installer and launcher with Wine support"; `brew style` and `brew audit --online --strict` pass
+the platform ("Mac"), so the cask was never installed, tested or written. `packaging/homebrew/nokcanlaunch.rb.in`
+(now `nokcandu-launcher.rb.in`) reads "Game installer and launcher with Wine support"; `brew style` and `brew audit --online --strict` pass
 with it against the published 0.17.1 DMG on a test Mac. Nokcandu's cask description already passed. Writing the cask
 to the tap also needs the `HOMEBREW_TAP_TOKEN` secret, which this repository did not have at the 0.17.1 release, so
 `brew install --cask seastwood/tap/nokcanlaunch` does not work until this template change is on `main`, the secret is added and the Homebrew
